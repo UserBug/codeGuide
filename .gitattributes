@@ -1,0 +1,2 @@
+# Shell scripts with Windows line endings do not start on macOS and Linux.
+.githooks/** text eol=lf

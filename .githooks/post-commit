@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node .githooks/agentMentions/replaceAgentAuthor.mjs

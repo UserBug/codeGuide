@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node .githooks/agentMentions/cleanCommitMessage.mjs "$1"
