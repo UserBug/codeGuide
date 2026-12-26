@@ -24,8 +24,8 @@ test('Display children on Load', () => {
 ```javascript
 test('Display children on Load', () => {
     const myComponent = mount(<MyComponent />);
-    myComponent.find('[data-testid="load-button"]').first().simulate('click');
-    expect(myComponent.find('[data-testid="list"]').children().length).toBe(2);
+    myComponent.getByTestId("Load-button").first().simulate('click');
+    expect(myComponent.find("List").children().length).toBe(2);
 });
 ```
 

@@ -7,12 +7,16 @@ To clearly identify the variables working with the state, we should use prefixes
 
 ```javascript
 const [count, setCount] = useState(0);
+const element = useRef();
+const theme = useContext(ThemeContext);
 ```
 
 ##### ✔ GOOD
 
 ```javascript
 const [stateCount, setStateCount] = useState(0);
+const refElement = useRef();
+const contextTheme = useContext(ThemeContext);
 ```
 
 ---

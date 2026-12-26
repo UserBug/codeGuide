@@ -5,8 +5,12 @@ This practice will allow you not only to make functional testing more convenient
 but also to easily distinguish component blocks in html.
 
 ```javascript
-const myBlock = () => (
-  <div data-testid="component-myBlock">Block</div>
+const MyBlockWeb = () => (
+  <div data-testid="MyBlockWeb">Block</div>
+);
+
+const MyBlockNative = () => (
+  <View testID="MyBlockNative">Block</View>
 );
 ```
 

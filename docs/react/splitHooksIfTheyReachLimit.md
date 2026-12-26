@@ -6,6 +6,20 @@ Signs that the hook should be divided into several parts:
 * Imports more than 4 files
 * Contains over 400 lines of code
 
+##### ❌ BAD
+
+```javascript
+const myHook = (arg1, arg2, arg3, arg4) => {
+  // hook code
+};
+```
+
+##### ✔ GOOD
+
+```javascript
+
+```
+
 Related: [Code Guide - Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/sliceLongFunctions.md)  
 
 ---

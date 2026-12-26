@@ -36,11 +36,6 @@ const MyForm = (props) => {
 ##### ✔ GOOD
 
 ```javascript
-/**
- * @param {String} defaultItemName
- * @param {String} [prefix]
- * @return {[String, Function]}
- */
 const useStateItemName = ({defaultItemName, prefix = ''}) => {
     const [stateItemName, setStateItemName] = useState(defaultItemName);
     const setItemName = useCallback((stringFromInput) => {

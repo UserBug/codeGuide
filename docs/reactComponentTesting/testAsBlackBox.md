@@ -52,8 +52,8 @@ test('Can be hidden', () => {
 
 test('Display children on Load', () => {
     const myComponent = mount(<MyComponent />);
-    myComponent.find('.load-button').first().simulate('click');
-    expect(myComponent.find('.list').children().length).toBe(2);
+    myComponent.getByTestId('LoadButton').first().simulate('click');
+    expect(myComponent.getByTestId('List').children().length).toBe(2);
 });
 ```
 
