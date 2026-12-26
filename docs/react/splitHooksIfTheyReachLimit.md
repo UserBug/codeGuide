@@ -2,31 +2,43 @@
 
 Signs that the hook should be divided into several parts:
 
-* Has more than 3 arguments
+* Has more than 3 arguments (or more than 3 fields in the object with named arguments)
 * Imports more than 4 files
-* Contains over 400 lines of code
+* Contains over 100 lines of code. Hook is a function, so it has the same limit as other functions.
 
 ##### ❌ BAD
 
-```javascript
-const myHook = (arg1, arg2, arg3, arg4) => {
-  // hook code
+```typescript
+// One hook loads the user, filters orders and works with the form
+const useOrdersPage = ({ userId, orderStatus, defaultComment, onSubmit }: OrdersPageParams) => {
+  // more than 100 lines of code
 };
 ```
 
 ##### ✔ GOOD
 
-```javascript
-
+```typescript
+const useUser = ({ userId }: { userId: string }) => { /* ... */ };
+const useOrders = ({ userId, orderStatus }: OrdersParams) => { /* ... */ };
+const useCommentForm = ({ defaultComment, onSubmit }: CommentFormParams) => { /* ... */ };
 ```
 
-Related: [Code Guide - Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/sliceLongFunctions.md)  
+**Automation:** ESLint (partially). The number of fields in named arguments and imports is checked during code review.
+
+```javascript
+"max-lines-per-function": ["error", { max: 100, skipBlankLines: true, skipComments: true }],
+"max-params": ["error", { max: 3 }],
+```
+
+[eslint - max-params](https://eslint.org/docs/latest/rules/max-params)
+
+Related: [Code Guide - Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)
 
 ---
 
-[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
+[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

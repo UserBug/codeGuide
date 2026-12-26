@@ -8,7 +8,7 @@ Benefits:
 * Immediately adds the ability to localize the product.
 * Allows you to easily edit any output text without changing the code.
 * Reduces the size of the bundle.
-* Comments in English show respect for all other developers.
+* Comments in English show respect for all other engineers.
 
 ##### ❌ BAD
 
@@ -42,9 +42,9 @@ const renderWarning = () => (
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
 Copyright © 2017 Stanislav Kochenkov 

@@ -9,7 +9,7 @@ Using 3 levels of abstraction for style variables allows you to:
 * It becomes possible to see all values at once
 * Easier to understand the system in styles
 * Easy to change values for design author
-* It's hard for a developer to hide their nonstandard styles.
+* It's hard for an engineer to hide their nonstandard styles.
 * Inconsistencies or a wide variety of meanings are immediately visible.
 
 #### Level 1 - Values
@@ -213,14 +213,14 @@ const ERROR_POPUP_STYLE = {
   // Level 3 - Components
   color: COLOR.ERROR_TEXT_COLOR,
   borderColor: COLOR.ERROR_FRAMING_COLOR,
-}
+};
 ```
 
 ---
 
-[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v2/docs/styles)
+[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
 Copyright © 2017 Stanislav Kochenkov 

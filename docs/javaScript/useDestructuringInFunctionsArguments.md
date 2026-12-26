@@ -1,48 +1,68 @@
-## JavaScript - Use destructuring in functions arguments
+## JavaScript - Use named arguments
 
-If function accept more than one argument use destructuring.
+If function accept more than one argument use destructuring: pass one object and take its fields by name.
 
 Benefits:
 
 * Eliminates dependence on order of arguments
 * Arguments become named
+* The function shows exactly which fields it needs
+
+Do not pass a large object if the function needs only two of its fields.  
+See [Interface Segregation Principle](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#interface-segregation-principle).
+
+Related:  
+[Code Guide - JavaScript - Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/avoidNestedDestruction.md)  
+[Code Guide - React - Destructure props on one level](https://github.com/UserBug/codeGuide/tree/v3/docs/react/destructurePropsOnOneLevel.md)
 
 ##### ❌ BAD
 
-```javascript
-const IN_BOX = 6;
-const calculatePrice = (itemPrice, count, discount = 1, balance = 0) => (
-    (itemPrice * count * discount) - balance
+```typescript
+const calculatePrice = (itemPrice: number, count: number, discount = 1, balance = 0) => (
+  (itemPrice * count * discount) - balance
 );
 
-const price = calculatePrice(
-    5,
-    IN_BOX,
-    1,
-    10
-);
+const price = calculatePrice(5, 6, 1, 10);
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const IN_BOX = 6;
-const calculatePrice = ({itemPrice, count, discount = 1, balance = 0}) => (
-    (itemPrice * count * discount) - balance
+```typescript
+type PriceParams = {
+  itemPrice: number;
+  count: number;
+  discount?: number;
+  balance?: number;
+};
+
+const calculatePrice = ({ itemPrice, count, discount = 1, balance = 0 }: PriceParams) => (
+  (itemPrice * count * discount) - balance
 );
 
 const price = calculatePrice({
-    count: IN_BOX,
-    itemPrice: 6,
-    balance: 10,
+  itemPrice: 5,
+  count: 6,
+  balance: 10,
 });
 ```
 
+**Automation:** ESLint. The rule checks only functions with a name.  
+Callbacks like `reduce((sum, price) => sum + price)` are allowed, because their arguments are defined by the language.
+
+```javascript
+"no-restricted-syntax": ["error", {
+  selector: ":matches(FunctionDeclaration, VariableDeclarator > :function)[params.length>1]",
+  message: "Use named arguments (one destructured object) if the function has more than one argument.",
+}],
+```
+
+[eslint - no-restricted-syntax](https://eslint.org/docs/latest/rules/no-restricted-syntax)
+
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

@@ -3,6 +3,9 @@
 **JSDoc** - is a markup language used to annotate JavaScript source code files.  
 **TypeScript** - is a programming language.
 
+For new projects it is recommended to use [TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/shouldIUseTypeScript.md).  
+JSDoc is a good choice for existing JavaScript projects which can not be moved to TypeScript yet.
+
 Benefits of JSDoc:
 
 * Do not affect JavaScript syntax.
@@ -11,15 +14,15 @@ Benefits of JSDoc:
 
 **JSDoc** allows you to add static typing of the code while staying with **JavaScript**.
 
-[Google - JS Styleguide - JSDoc](https://google.github.io/styleguide/jsguide.html#jsdoc)
-[eslint - require-jsdoc](https://eslint.org/docs/rules/require-jsdoc)  
+[Google - JS Styleguide - JSDoc](https://google.github.io/styleguide/jsguide.html#jsdoc)  
+[eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc)  
 [Type Safe JavaScript and TypeScript with JSDoc](https://medium.com/@trukrs/type-safe-javascript-with-jsdoc-7a2a63209b76)
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

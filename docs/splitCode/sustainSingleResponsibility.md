@@ -14,6 +14,7 @@ Signs that a function violates the single responsibility principle:
 * Contains a direct call to more than 1 third party library or API
 * Contains instructions for performing more than 2 operations
 * You find it hard to come up with a name quickly or the name contains abstract words
+* The name needs the word "and", for example `validateAndSaveUser`
 
 You will definitely not be able to achieve a perfect separation of concerns  
 due to development time constraints and the frequency of business requirement changes.  
@@ -23,14 +24,16 @@ which will greatly facilitate and speed up development.
 [Single-responsibility principle](https://en.wikipedia.org/wiki/Single-responsibility_principle)  
 [W3.org - Modularize - one function per task](https://www.w3.org/wiki/JavaScript_best_practices#Modularize_.E2.80.94_one_function_per_task)
 
+Related: [Code Guide - Software engineering principles - Single Responsibility Principle](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#single-responsibility-principle)
+
 ##### ❌ BAD
 
 ```javascript
-const getPage = async ({pageId}) => {
+const getPage = async (pageId) => {
     console.log('Start read'); // Logging operation
 
     const pageContent = (
-        await fsPromises.readFile( // Direc usage of third party API
+        await fsPromises.readFile( // Direct usage of third party API
             `pagesDir/${pageId}.html`, // Create path operation
             {encoding: 'utf8'} // Store configuration for third party
         )
@@ -45,61 +48,60 @@ const getPage = async ({pageId}) => {
 ##### ✔ GOOD
 
 ```javascript
-// logger.js - Contain logic only about "How to log"
-const writeLog = ({message, data}) => (
-    console.log(message, data)
-);
+// appLogger.js - Contain logic only about "How to log"
+const appLogger = winston.createLogger({ /* settings */ });
+
+export default appLogger;
 ```
 
 ```javascript
 // fileService.js - Contain logic only about "How to work with files"
-const createFilePath = ({ directory, fileName }) => (
-  `${directory}/${fileName}`
+const DEFAULT_FILE_PARAMS = {encoding: 'utf8'};
+
+export const createFilePath = ({directory, fileName}) => (
+    `${directory}/${fileName}`
 );
 
-const DEFAULT_FILE_PARAMS = { encoding: 'utf8' };
-
-const readFile = (filePath) => (
-  fsPromises.readFile(
-    filePath,
-    DEFAULT_FILE_PARAMS
-  )
+export const readFile = (filePath) => (
+    fsPromises.readFile(filePath, DEFAULT_FILE_PARAMS)
 );
 ```
 
 ```javascript
 // pageService.js - Contain logic only about "How to work with Pages"
-const PAGES_DIRECTORY = 'pageDir';
+const PAGES_DIRECTORY = 'pagesDir';
 const PAGES_FILE_FORMAT = 'html';
 
 const createPageFilePath = (pageId) => (
-  createFilePath({
-    directory: PAGES_DIRECTORY,
-    fileName: `${pageId}.${PAGES_FILE_FORMAT}`
-  })
+    createFilePath({
+        directory: PAGES_DIRECTORY,
+        fileName: `${pageId}.${PAGES_FILE_FORMAT}`,
+    })
 );
 
-const readPageContent = (pageId) => (
-  readFile(
-    createPageFilePath(pageId)
-  )
+export const readPageContent = (pageId) => (
+    readFile(createPageFilePath(pageId))
 );
 ```
 
 ```javascript
-// resolver.js - Contain buisness workflow sequence, 
+// getPage.js - Contain business workflow sequence,
 // without implementation details of each step
-const getPage = async ({ pageId }) => {
-  writeLog('Start read');
-  const pageContent = readPageContent(pageId);
-  writeLog('End read');
-  return pageContent;
+const getPage = async (pageId) => {
+    appLogger.info('Start read');
+    const pageContent = await readPageContent(pageId);
+    appLogger.info('End read');
+    return pageContent;
 };
 ```
 
-[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/index.md)
-
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+**Automation:** code review and instructions for code agents (`AGENTS.md`)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 Stanislav Kochenkov

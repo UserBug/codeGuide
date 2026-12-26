@@ -3,21 +3,16 @@
 Inline styles have a big impact on application performance:
 
 * To display them, the browser has to transform the string into a style for each item in each render
+* An object in the `style` property is created again on each render, which breaks memorization of child components
 * Styles are duplicated many times for many elements in DOM
 * The DOM tree increases many times in size
 
-"using the style attribute as the primary means of styling elements is generally not recommended"    
-[reactjs - style](https://reactjs.org/docs/dom-elements.html#style)  
-[reactjs - Are inline styles bad?](https://reactjs.org/docs/faq-styling.html#are-inline-styles-bad)
-
 ##### ❌ BAD
 
-```javascript
-render() {
-    return (
-      <div style={{ color: myColorVar }}/>
-    );
-}
+```tsx
+const Container = ({ isOpen }: ContainerProps) => (
+  <div style={{ color: textColor, display: isOpen ? 'block' : 'none' }} />
+);
 ```
 
 ##### ✔ GOOD
@@ -28,21 +23,28 @@ render() {
 }
 ```
 
-```javascript
-import style from './myComponent.scss';
+```tsx
+import styles from './Container.module.scss';
 
-render() {
-    return (
-      <div className={style.container}/>
-    );
-}
+const Container = ({ isOpen }: ContainerProps) => (
+  <div data-testid="Container" className={styles.container} hidden={!isOpen} />
+);
 ```
 
+### Exceptions
+
+* Values which are known only while the application is running and change very often (coordinates, animation).  
+  Change them directly in the element:
+  [Code Guide - React - Use useRef for transient values](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useRefForTransientValues.md)
+* React Native does not have CSS files. Use `StyleSheet.create` outside the component.
+
+Related: [Code Guide - React - Reduce functions re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
+
 ---
 
-[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v2/docs/styles)
+[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

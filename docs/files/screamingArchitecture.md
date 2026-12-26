@@ -7,49 +7,60 @@ Much more often it is necessary to modify one particular module than all files w
 * Each module becomes independent, and can be implemented using a different architecture that better meets the
   requirements.
 
+The top level folders should show what the product does (profile, billing),  
+and not which technical tools it uses (hooks, services).
+
 [Screaming Architecture - Uncle Bob](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html)
+
+Related:  
+[Code Guide - Software engineering principles - Screaming Architecture](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#screaming-architecture)  
+[Code Guide - Files - Write README.md for each module](https://github.com/UserBug/codeGuide/tree/v3/docs/files/writeReadmeForEachModule.md)
 
 ##### ❌ BAD
 
 ```
-root
+src
     components
-        grid
-        button
-        input
+        ProfileCard.tsx
+        UserAvatar.tsx
+    hooks
+        useUserProfile.ts
+    services
+        fetchProfile.ts
     constants
-        grid
-        button
-        input
-    reducers
-        grid
-        button
-        input
+        profileConstants.ts
 ```
 
 ##### ✔ GOOD
 
 ```
-root
-    grid
-        component
-        constants
-        reducer
-    button
-        component
-        constants
-        reducer
-    input
-        component
-        constants
-        reducer
+src
+    modules
+        profile
+            components
+                ProfileCard.tsx
+                UserAvatar.tsx
+            hooks
+                useUserProfile.ts
+            services
+                fetchProfile.ts
+            constants.ts
+            types.ts
+        authorization
+            login
+            signup
+        billing
+            components
+            services
 ```
 
----
-
-[Back to Code Guide - Files](https://github.com/UserBug/codeGuide/tree/v2/docs/files)
-
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+**Automation:** code review and instructions for code agents (`AGENTS.md`)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Files](https://github.com/UserBug/codeGuide/tree/v3/docs/files)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 Stanislav Kochenkov

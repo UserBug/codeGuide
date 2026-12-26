@@ -25,12 +25,14 @@ than context."
 > After the release of React 16.3, the context became much safer.
 > Despite this, the context should be used only in
 > special exceptional cases.
+> In these cases, add the prefix `context` to the name of the variable:
+> [Naming template for useState, useRef, useContext](https://github.com/UserBug/codeGuide/tree/v3/docs/react/namingTemplateForUseState.md)
 
 ---
 
-[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
+[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
 Copyright © 2017 Stanislav Kochenkov 

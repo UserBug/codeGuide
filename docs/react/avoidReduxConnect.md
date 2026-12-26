@@ -10,9 +10,9 @@ Next, pass the data through the flow of "Props".
 
 ---
 
-[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
+[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
 Copyright © 2017 Stanislav Kochenkov 

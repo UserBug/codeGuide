@@ -1,26 +1,32 @@
 ## React - Reduce functions re-creation
 
-In body of Functional Component each variable will be created again during render.  
-It can lead to child re-renders because they will receipt new function each time.  
-To improve performance, we should not create renderProps inside functional components  
-and avoid re-creation of handlers.
+In body of Functional Component each function, object and array will be created again during render.  
+React compares props by reference, so a new object is always different, even if its content is the same.  
+As a result, memorized child components will render again without a need.
 
-[reactjs.org - useCallback](https://ru.reactjs.org/docs/hooks-reference.html#usecallback)
+* **Static data and functions** - move them outside the component.
+* **Handlers** which depend on props or state - use `useCallback`.
+* **Objects and arrays** which depend on props or state - use `useMemo`.
+* Do not create functions which return markup (render props) inside functional components.
+
+[react.dev - useCallback](https://react.dev/reference/react/useCallback)  
+[react.dev - useMemo](https://react.dev/reference/react/useMemo)
+
+Related: [Code Guide - React - Memorize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
 
 ##### ❌ BAD
 
-```javascript
-const MyComponent = (props) => {
-  const onClick = (e) => (
-    console.log(e)
-  );
-  const renderContent = () => (
-    <span>{props.text}</span>
-  );
+```tsx
+const RoleSelect = ({ userId, onSelect }: RoleSelectProps) => {
+  const handleCancel = () => onSelect(null); // New function on each render
+
   return (
-    <Header
-      onClick={onClick}
-      renderContent={renderContent}
+    <RoleList
+      data-testid="RoleSelect"
+      roles={['Admin', 'User', 'Guest']} // New array on each render
+      filter={{ userId }} // New object on each render
+      onRoleClick={(role) => onSelect(role)} // New function on each render
+      onCancel={handleCancel}
     />
   );
 };
@@ -28,31 +34,40 @@ const MyComponent = (props) => {
 
 ##### ✔ GOOD
 
-```javascript
-const onClick = (e) => (
-  console.log(e)
-);
+```tsx
+const ROLES = ['Admin', 'User', 'Guest'];
 
-const MyComponent = (props) => {
-  const renderContent = useCallback((
-    () => (
-      <span>{props.text}</span>
-    )
-  ), [props.text]);
+const RoleSelect = ({ userId, onSelect }: RoleSelectProps) => {
+  const roleFilter = useMemo(() => ({ userId }), [userId]);
+  const handleCancel = useCallback(() => onSelect(null), [onSelect]);
+
   return (
-    <Header
-      onClick={onClick}
-      renderContent={renderContent}
+    <RoleList
+      data-testid="RoleSelect"
+      roles={ROLES}
+      filter={roleFilter}
+      onRoleClick={onSelect}
+      onCancel={handleCancel}
     />
   );
 };
 ```
 
+**Automation:** ESLint (partially). [React Compiler](https://react.dev/learn/react-compiler) can do it automatically.
+
+```javascript
+"react-perf/jsx-no-new-function-as-prop": "error",
+"react-perf/jsx-no-new-object-as-prop": "error",
+"react-perf/jsx-no-new-array-as-prop": "error",
+```
+
+[eslint-plugin-react-perf](https://github.com/cvazac/eslint-plugin-react-perf)
+
 ---
 
-[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
+[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

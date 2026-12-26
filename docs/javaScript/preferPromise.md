@@ -8,61 +8,63 @@ Callbacks in some cases can create synchronous chains that block the user interf
 
 [MDN - Using microtasks in JavaScript](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide)
 
+Related:  
+[Code Guide - Async](https://github.com/UserBug/codeGuide/tree/v3/docs/async)  
+[Code Guide - Split Code - Move Out Nested callbacks](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/moveOutNestedCallbacks.md)
+
 ##### ❌ BAD
 
 ```javascript
-const someAsyncFunction = ({a, b}, cb) => {
-    const businessLogicValue = a + b;
-    const onEnd = (result, error) => {
-        if (error) {
-            cb(null, error);
+const calculateTotal = ({price, count, onComplete}) => {
+    const orderPrice = price * count;
+    const handleTaxRate = (taxRate, taxRateError) => {
+        if (taxRateError) {
+            onComplete(null, taxRateError);
         } else {
-            cb(businessLogicValue * result);
+            onComplete(orderPrice * taxRate);
         }
     };
-    someCbGlobalIO(businessLogicValue, onEnd)
+    readTaxRateWithCallback(handleTaxRate);
 };
 
-const someAsyncFunction = ({a, b}, cb) => {
-    const businessLogicValue = a + b;
-    someAsyncGlobalIO(businessLogicValue)
-        .then((result) => {
-            cb(businessLogicValue * result);
-        }).catch((error) => {
-        cb(null, error);
-    });
+const calculateTotal = ({price, count, onComplete}) => {
+    fetchTaxRate()
+        .then((taxRate) => {
+            onComplete(price * count * taxRate);
+        })
+        .catch((taxRateError) => {
+            onComplete(null, taxRateError);
+        });
 };
 ```
 
 ##### ✔ GOOD
 
 ```javascript
-const someAsyncFunction = ({a, b}) => (
-    new Promise((res, rej) => {
-        const businessLogicValue = a + b;
-        const onEnd = (result, error) => {
-            if (error) {
-                rej(error);
+// Old API with callbacks is wrapped only once
+const readTaxRate = () => (
+    new Promise((resolve, reject) => {
+        readTaxRateWithCallback((taxRate, taxRateError) => {
+            if (taxRateError) {
+                reject(taxRateError);
             } else {
-                res(businessLogicValue * result);
+                resolve(taxRate);
             }
-        };
-        someCbGlobalIO(businessLogicValue, onEnd)
+        });
     })
 );
 
-const someAsyncFunction = async ({a, b}) => {
-    const businessLogicValue = a + b;
-    const result = await someAsyncGlobalIO(businessLogicValue);
-    return businessLogicValue * result;
+const calculateTotal = async ({price, count}) => {
+    const taxRate = await readTaxRate();
+    return price * count * taxRate;
 };
 ```
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

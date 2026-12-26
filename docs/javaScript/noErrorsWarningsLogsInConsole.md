@@ -1,23 +1,53 @@
 ## JavaScript - No errors, warnings, logs in console
 
 Developer console is a very powerful and helpful tool.  
-It gives information to the developer about the health of the application.  
+It gives information to the engineer about the health of the application.  
 Any message in there requires attention, and usually some action.  
 Errors and warnings are signals about existing bugs in the code.  
 Any ticket cannot be closed if there exist those messages in the console.  
 Showing some debug data in the console it is helpful,  
-but all this logs should be removed before code review and merge.
+but all this logs should be removed before code review and merge.  
+They make it difficult for other engineers to debug the code and can show private data.
 
-[Code Guide - Split Code - Sustain Single Responsibility](../splitCode/sustainSingleResponsibility.md)  
-[Code Guide - Split Code - Use One "third party API" per file](../splitCode/useOneThirdPartyApiPerFile.md)
+If the application really has to save some information, use one common **application logger** instead of the console.  
+It is an adapter: one module which knows where and how messages are saved.  
+It allows you to change the logging tool, turn off messages in production and hide private data in one place.
 
-[eslint - no-console](https://eslint.org/docs/rules/no-console)
+[npm - winston](https://www.npmjs.com/package/winston) (example of a logger for Node.js)
+
+Related:  
+[Code Guide - Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)  
+[Code Guide - Split Code - Use One "third party API" per file](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)
+
+##### ❌ BAD
+
+```typescript
+console.log('Order is saved', order);
+console.error('Order is not saved', saveOrderError);
+```
+
+##### ✔ GOOD
+
+```typescript
+import appLogger from './appLogger';
+
+appLogger.log('Order is saved', { orderId: order.id });
+appLogger.error('Order is not saved', saveOrderError);
+```
+
+**Automation:** ESLint
+
+```javascript
+"no-console": "error",
+```
+
+[eslint - no-console](https://eslint.org/docs/latest/rules/no-console)
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

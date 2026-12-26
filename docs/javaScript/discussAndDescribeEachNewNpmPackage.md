@@ -2,18 +2,18 @@
 
 If your code required some new npm package, you should:
 
-1. Discuss the reasons and need for the package with lead developers.
+1. Discuss the reasons and need for the package with lead engineers.
 2. If the package is approved, add it to file "package.md": date, your name and purpose of this package.
 
 This information allows us to understand all project dependencies.  
-Next developers can understand tools which are already in the project, and not to add new one.  
+Next engineers can understand tools which are already in the project, and not to add new one.  
 If some package will require update or replacement, information will help to find a better solution.
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
 Copyright © 2017 Stanislav Kochenkov 

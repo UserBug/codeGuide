@@ -13,7 +13,7 @@ In queries "undefined" and "null" have different meanings:
 - "null" - The value is set as void
 
 [MDN Web Docs - null](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/null)  
-[eslint - init-declarations](https://eslint.org/docs/rules/init-declarations)
+[eslint - init-declarations](https://eslint.org/docs/latest/rules/init-declarations)
 
 Combination of:  
 [eslint - no-undefined](https://eslint.org/docs/latest/rules/no-undefined)  
@@ -21,37 +21,35 @@ Combination of:
 
 ##### ❌ BAD
 
-```javascript
-let a;
-const obj = {
-    c: undefined,
+```typescript
+let selectedUser;
+const userProfile = {
+  phone: undefined,
 };
 
-console.log(a) // undefined
-console.log(b) // undefined
-console.log(obj.c) // undefined
-console.log(obj.d) // undefined
+// selectedUser        => undefined
+// userProfile.phone   => undefined
+// userProfile.address => undefined, the same value as for the existing "phone"
 ```
 
 ##### ✔ GOOD
 
-```javascript
-let a = null;
-const obj = {
-    c: null,
+```typescript
+let selectedUser: User | null = null;
+const userProfile = {
+  phone: null,
 };
 
-console.log(a); // null
-console.log(b); // undefined
-console.log(obj.c); // null
-console.log(obj.d); // undefined
+// selectedUser        => null
+// userProfile.phone   => null
+// userProfile.address => undefined, because this property does not exist
 ```
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

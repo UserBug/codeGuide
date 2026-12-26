@@ -11,93 +11,90 @@ The asynchronous handler will return a promise that no one is willing to handle 
 Therefore, the handler must remain a synchronous function ``` () => void ```.  
 Any asynchronous code must be able to catch errors inside the handler.
 
+This applies to all handlers: components, DOM elements, timers and event emitters.
+
 [MDN Web Docs - handleEvent](https://developer.mozilla.org/en-US/docs/Web/API/EventListener/handleEvent)  
 [MDN Web Docs - EventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventListener)  
 [Wikipedia - Event driven_programming](https://en.wikipedia.org/wiki/Event-driven_programming)  
 [Wikipedia - Event driven_architecture](https://en.wikipedia.org/wiki/Event-driven_architecture)
 
-##### ❌ BAD
-
-```javascript
-const MyComponent = (props) => {
-    const onClick = useCallback((
-        async () => {
-            await logClick(props.id);
-            await sendMessageToServer(props.id);
-        }
-    ), [props.id]);
-    return (
-        <button onClick={onClick}/>
-    );
-};
-```
+Related: [Code Guide - Async - Handle all promises](https://github.com/UserBug/codeGuide/tree/v3/docs/async/handleAllPromises.md)
 
 ##### ❌ BAD
 
-```javascript
-const onClick = async (event) => {
-    await logClick(event.someDataFromEvent);
-    await sendMessageToServer(event.someDataFromEvent);
-};
+```tsx
+const SaveButton = ({ userId }: SaveButtonProps) => {
+  const handleClick = useCallback(async () => {
+    await logClick({ userId });
+    await sendMessageToServer({ userId });
+  }, [userId]);
 
-domElement.addEventListener('click', onClick);
+  return <button onClick={handleClick}>Save</button>;
+};
+```
+
+##### ❌ BAD
+
+```typescript
+setTimeout(() => callToTheServer(), 1000);
+
+emitter.on('message', async (message) => {
+  await sendMessageToServer(message);
+});
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const MyComponent1 = (props) => {
-    const onClick = useCallback((
-        () => {
-            logClick(props.id)
-                .then(() => (
-                    sendMessageToServer(props.id)
-                ))
-                .catch(catchAnyError);
-        }
-    ), [props.id]);
-    return (
-        <button onClick={onClick}/>
-    );
-};
-```
+```tsx
+const SaveButton = ({ userId }: SaveButtonProps) => {
+  const handleClick = useCallback(() => {
+    logClick({ userId })
+      .then(() => sendMessageToServer({ userId }))
+      .catch(appLogger.error);
+  }, [userId]);
 
-##### ✔ GOOD
-
-```javascript
-const MyComponent2 = (props) => {
-    const onClick = useCallback((
-        () => {
-            (async () => {
-                await logClick(props.id);
-                await sendMessageToServer(props.id);
-            })().catch(catchAnyError)
-        }
-    ), [props.id]);
-    return (
-        <button onClick={onClick}/>
-    );
+  return <button data-testid="SaveButton" onClick={handleClick}>Save</button>;
 };
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const onClick = (event) => {
-    (async () => {
-        await logClick(event.someDataFromEvent);
-        await sendMessageToServer(event.someDataFromEvent);
-    })().catch(catchAnyError)
+```typescript
+setTimeout(() => {
+  callToTheServer().catch(appLogger.error);
+}, 1000);
+
+const saveMessage = async (message: Message) => {
+  await logMessage(message);
+  await sendMessageToServer(message);
 };
 
-domElement.addEventListener('click', onClick);
+emitter.on('message', (message) => {
+  saveMessage(message).catch(appLogger.error);
+});
 ```
+
+**Automation:** ESLint
+
+```javascript
+"@typescript-eslint/no-misused-promises": ["error", {
+  checksVoidReturn: {
+    arguments: true,
+    attributes: true,
+    properties: true,
+    returns: true,
+    variables: true,
+  },
+}],
+```
+
+[typescript-eslint - no-misused-promises](https://typescript-eslint.io/rules/no-misused-promises/)
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

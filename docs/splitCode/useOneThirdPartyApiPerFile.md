@@ -4,15 +4,18 @@ This rule is a strong simplification of one of the principles of Hexagonal archi
 Transferring the direct use of third-party libraries and APIs into separate modules (Adapters)  
 helps to isolate the business logic from the implementation details of the tools.  
 This allows you to do most of the changes and even the replacement of the tool independently  
-and without touching the business logic.
+and without touching the business logic.  
+In unit tests, an adapter can be easily replaced with a simple function.
 
 [Wiki - Hexagonal architecture](https://en.wikipedia.org/wiki/Hexagonal_architecture_(software))  
 [Hexagonal architecture by example](https://blog.allegro.tech/2020/05/hexagonal-architecture-by-example.html)
 
+Related: [Code Guide - Software engineering principles - Dependency Inversion Principle](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#dependency-inversion-principle)
+
 ##### ❌ BAD
 
 ```javascript
-const getPage = async ({pageId}) => {
+const getPage = async (pageId) => {
     console.log('Start read'); // Call of logging API
 
     const pageContent = (
@@ -31,38 +34,39 @@ const getPage = async ({pageId}) => {
 ##### ✔ GOOD
 
 ```javascript
-// logger.js - Adapter for Logging
-const writeLog = ({message, data}) => (
-    console.log(message, data)
-);
+// appLogger.js - Adapter for Logging
+const appLogger = winston.createLogger({ /* settings */ });
+
+export default appLogger;
 ```
 
 ```javascript
-// fileService.js - Adapter for Files operations
+// readPageFile.js - Adapter for Files operations
 const readPageFile = (pageId) => (
     fsPromises.readFile(
-        `pagesDir/${pageOneId}.html`,
+        `pagesDir/${pageId}.html`,
         {encoding: 'utf8'}
     )
 );
+
+export default readPageFile;
 ```
 
 ```javascript
-// resolver.js
-const getPage = async ({pageId}) => {
-    writeLog('Start read');
-
+// getPage.js
+const getPage = async (pageId) => {
+    appLogger.info('Start read');
     const pageContent = await readPageFile(pageId);
-
-    writeLog('End read');
-
+    appLogger.info('End read');
     return pageContent;
 };
 ```
 
-[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/index.md)
+---
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

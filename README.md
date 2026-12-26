@@ -1,29 +1,40 @@
 # Code Guide
-This guide contains a set of guidelines for developers.  
+This guide contains a set of guidelines for engineers.  
 The purpose of which is to identify common patterns of bad coding  
 and suggest a better approach.
 
-### v2
+### v3
 
-* [Naming convention](https://github.com/UserBug/codeGuide/tree/v2/docs/namingConvention)
-* [Files](https://github.com/UserBug/codeGuide/tree/v2/docs/files)
-* [JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)
-* [Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode)
-* [React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
-* [React Component testing](https://github.com/UserBug/codeGuide/tree/v2/docs/reactComponentTesting)
-* [Styles](https://github.com/UserBug/codeGuide/tree/v2/docs/styles)
-* [Git](https://github.com/UserBug/codeGuide/tree/v2/docs/git)
+* [Principles](https://github.com/UserBug/codeGuide/tree/v3/docs/principles)
+* [Naming convention](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention)
+* [Files](https://github.com/UserBug/codeGuide/tree/v3/docs/files)
+* [JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+* [Async](https://github.com/UserBug/codeGuide/tree/v3/docs/async)
+* [Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+* [React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
+* [React Component testing](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting)
+* [Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
+* [Git](https://github.com/UserBug/codeGuide/tree/v3/docs/git)
+* [Exceptions](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions)
+* [Examples](https://github.com/UserBug/codeGuide/tree/v3/examples)
 
 ### Who can use these rules
-If you are a junior or middle developer and want to improve the quality of your code,  
+If you are a junior or middle engineer and want to improve the quality of your code,  
 you can apply all of these rules recklessly. This will definitely bring benefit you now  
 and help you understand the reasons for their existence and how exactly they improve the application in the process.
 
-If you're an experienced developer, the rules can give you some new ideas or tools to automate.  
+If you're an experienced engineer, the rules can give you some new ideas or tools to automate.  
 You can improve the described rules yourself by adapting them better to your needs.  
 
-If you manage teams, these rules will help you easily get a unified set of rules for your developers.  
+If you manage teams, these rules will help you easily get a unified set of rules for your engineers.  
 This unifies the code, makes it more understandable and speeds up development.
+
+### Automation
+Most of the rules contain an ESLint configuration, so they can be checked automatically.  
+Ready configuration: [eslint.config.mjs](https://github.com/UserBug/codeGuide/tree/v3/eslint.config.mjs)  
+Which rules are automated: [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)  
+Other rules can be checked during code review  
+or by code agents. Copy the short version of all rules to your project: [AGENTS.md](https://github.com/UserBug/codeGuide/tree/v3/docs/AGENTS.md)
 
 ### The spirit of the law is above the letter
 Although all rules are written as transparently as possible with clearly defined criteria,  
@@ -39,9 +50,10 @@ Most likely, due to constantly changing product requirements, limited resources 
 you will have to make compromises.
 But if 80% of your code is clean, you are already successful. ([Pareto principle](https://en.wikipedia.org/wiki/Pareto_principle))  
 It is important that the remaining 20% be clearly identifiable   
-and the reasons for exceptions to the rules in them documented.  
+and the reasons for [exceptions](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions) to the rules in them documented.  
 
 ### Old versions
+* [v2 - 2023 - 2026](https://github.com/UserBug/codeGuide/tree/v2)  
 * [v1 - 2017 - 2022](https://github.com/UserBug/codeGuide/tree/v1.0.0)  
 
 ### Tools

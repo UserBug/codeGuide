@@ -12,45 +12,45 @@ import {hasAgentMention} from './hasAgentMention.mjs';
 const IN_PROGRESS_MARKERS = ['rebase-merge', 'rebase-apply', 'CHERRY_PICK_HEAD', 'REVERT_HEAD'];
 
 const runGit = (gitArguments, env = process.env) => (
-    execFileSync('git', gitArguments, {encoding: 'utf8', env}).trim()
+  execFileSync('git', gitArguments, {encoding: 'utf8', env}).trim()
 );
 
 /** Reads the saved settings only, without values from "git -c user.name=...". */
 const readSavedSetting = (name) => {
-    const {GIT_CONFIG_PARAMETERS, GIT_CONFIG_COUNT, ...env} = process.env;
-    return runGit(['config', '--default', '', '--get', name], env);
+  const {GIT_CONFIG_PARAMETERS, GIT_CONFIG_COUNT, ...env} = process.env;
+  return runGit(['config', '--default', '', '--get', name], env);
 };
 
 const isOtherOperationInProgress = () => IN_PROGRESS_MARKERS.some((marker) => (
-    existsSync(runGit(['rev-parse', '--git-path', marker]))
+  existsSync(runGit(['rev-parse', '--git-path', marker]))
 ));
 
 const amendIdentity = ({name, email, isAgentAuthor}) => {
-    // "--only" without paths keeps other staged files out of the commit.
-    const amendArguments = ['commit', '--amend', '--only', '--no-edit', '--no-verify', '--allow-empty', '--quiet'];
-    if (isAgentAuthor) {
-        amendArguments.push(`--author=${name} <${email}>`);
-    }
-    runGit(amendArguments, {...process.env, GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email});
+  // "--only" without paths keeps other staged files out of the commit.
+  const amendArguments = ['commit', '--amend', '--only', '--no-edit', '--no-verify', '--allow-empty', '--quiet'];
+  if (isAgentAuthor) {
+    amendArguments.push(`--author=${name} <${email}>`);
+  }
+  runGit(amendArguments, {...process.env, GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email});
 };
 
 const replaceAgentAuthor = () => {
-    const [author, committer] = runGit(['log', '-1', '--format=%an <%ae>%n%cn <%ce>']).split('\n');
-    const isAgentAuthor = hasAgentMention(author);
+  const [author, committer] = runGit(['log', '-1', '--format=%an <%ae>%n%cn <%ce>']).split('\n');
+  const isAgentAuthor = hasAgentMention(author);
 
-    if (isAgentAuthor || hasAgentMention(committer)) {
-        const name = readSavedSetting('user.name');
-        const email = readSavedSetting('user.email');
+  if (isAgentAuthor || hasAgentMention(committer)) {
+    const name = readSavedSetting('user.name');
+    const email = readSavedSetting('user.email');
 
-        if (!name || !email || hasAgentMention(`${name} <${email}>`)) {
-            console.warn('Commit author: a code agent is the author, but Git "user.name" and "user.email" do not contain a person.');
-        } else if (isOtherOperationInProgress()) {
-            console.warn('Commit author: a code agent is the author. It was not changed, because a rebase, cherry-pick or revert is in progress.');
-        } else {
-            amendIdentity({name, email, isAgentAuthor});
-            console.log(`Commit author: replaced a code agent with ${name} <${email}>.`);
-        }
+    if (!name || !email || hasAgentMention(`${name} <${email}>`)) {
+      console.warn('Commit author: a code agent is the author, but Git "user.name" and "user.email" do not contain a person.');
+    } else if (isOtherOperationInProgress()) {
+      console.warn('Commit author: a code agent is the author. It was not changed, because a rebase, cherry-pick or revert is in progress.');
+    } else {
+      amendIdentity({name, email, isAgentAuthor});
+      console.log(`Commit author: replaced a code agent with ${name} <${email}>.`);
     }
+  }
 };
 
 replaceAgentAuthor();

@@ -28,7 +28,7 @@ All approaches described here are aimed at reducing the overall complexity in ea
 
 ### Move Out Nested callbacks
 
-[Move Out Nested callbacks - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/moveOutNestedCallbacks.md)  
+[Move Out Nested callbacks - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/moveOutNestedCallbacks.md)  
 It is recommended to allow only 1 level of nesting.
 Deeper nesting can be fixed by
 [Dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) through
@@ -38,25 +38,26 @@ Deeper nesting can be fixed by
 
 ### Reduce Heavy nesting
 
-[Reduce Heavy nesting - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/reduceHeavyNesting.md)  
-It is recommended to allow only 2 level of nesting,  
-move the logic into separate new functions and methods.
+[Reduce Heavy nesting - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/reduceHeavyNesting.md)  
+It is recommended to allow only 3 levels of nesting,  
+move the logic into separate new functions and methods, and check wrong conditions at the beginning of the function.
 
 ---
 
 ### Remove Duplicates
 
-[Remove Duplicates - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/removeDuplicates.md)  
+[Remove Duplicates - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/removeDuplicates.md)  
 It is recommended to immediately move duplicated blocks into separate functions.  
-And strive to reduce the metric indicating the number of duplicates.
+And strive to reduce the metric indicating the number of duplicates.  
+The same business rule should be described only in one place.
 
 ---
 
 ### Shorten Files
 
-[Shorten Files - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/shortenFiles.md)  
+[Shorten Files - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/shortenFiles.md)  
 The number of lines of code can serve as a trigger for the need to split a file.  
-It is recommended to shorten files to a maximum length of 250 lines.  
+It is recommended to shorten files to a maximum length of 400 lines.  
 To do this, you can turn larger files into folders,  
 moving all independent functions into new small files.
 
@@ -64,16 +65,16 @@ moving all independent functions into new small files.
 
 ### Slice Long Functions
 
-[Slice Long Functions - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/sliceLongFunctions.md)  
+[Slice Long Functions - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)  
 It can be difficult to understand the long chain of sequential instructions.
 It is recommended to separate sequential instructions into logical blocks  
-and bring them into separate functions.
+and bring them into separate functions with a maximum length of 100 lines.
 
 ---
 
 ### Use One "third party API" per file
 
-[Use One "third party API" per file - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/useOneThirdPartyApiPerFile.md)  
+[Use One "third party API" per file - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)  
 Transferring the direct use of third-party libraries and APIs into separate modules (Adapters)  
 helps to isolate the business logic from the implementation details of the tools.
 
@@ -81,7 +82,7 @@ helps to isolate the business logic from the implementation details of the tools
 
 ### Sustain Single Responsibility
 
-[Sustain Single Responsibility - read more](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/sustainSingleResponsibility.md)  
+[Sustain Single Responsibility - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)  
 By creating and dedicating one simple and clear task to each function, you simultaneously:
 
 * Make it easier to understand
@@ -126,83 +127,76 @@ const compareTwoPages = async ({pageOneId, pageTwoId}) => {
 ##### ✔ GOOD
 
 ```javascript
-// logger
-const writeLog = ({message, data}) => (
-    console.log(message, data)
-);
+// appLogger.js - adapter for logging
+const appLogger = winston.createLogger({ /* settings */ });
 
-const writeError = ({message, error}) => (
-    console.log(message, error)
-);
+export default appLogger;
 ```
 
 ```javascript
-// array helpers
-const isAllInArrayAreEqual = (arr) => (
-    arr.every((element) => element === arr[0])
+// checkAreAllEqual.js - array helper
+const checkAreAllEqual = (elements) => (
+    elements.every((element) => element === elements[0])
 );
+
+export default checkAreAllEqual;
 ```
 
 ```javascript
-// file service
+// fileService.js
 const DEFAULT_FILE_PARAMS = {encoding: 'utf8'};
 
-const createFilePath = ({directory, fileName}) => (
+export const createFilePath = ({directory, fileName}) => (
     `${directory}/${fileName}`
 );
 
-const readFileContent = async (filePath) => (
-    await fsPromises.readFile(
-        filePath,
-        DEFAULT_FILE_PARAMS
-    )
+export const readFileContent = (filePath) => (
+    fsPromises.readFile(filePath, DEFAULT_FILE_PARAMS)
 );
-````
+```
 
 ```javascript
-// pages service
-const PAGES_DIRECTORY = 'pageDir';
+// pageService.js
+const PAGES_DIRECTORY = 'pagesDir';
 const PAGES_FILE_FORMAT = 'html';
 
 const createPageFilePath = (pageId) => (
     createFilePath({
         directory: PAGES_DIRECTORY,
-        fileName: `${pageId}.${PAGES_FILE_FORMAT}`
+        fileName: `${pageId}.${PAGES_FILE_FORMAT}`,
     })
 );
+
+export const readPageContent = async (pageId) => {
+    const filePath = createPageFilePath(pageId);
+
+    try {
+        const pageContent = await readFileContent(filePath);
+        appLogger.info(`File read: ${filePath}`);
+        return pageContent;
+    } catch (readError) {
+        appLogger.error(`Cant read file: ${filePath}`, readError);
+        throw new Error(`Cant read page: ${pageId}`, {cause: readError});
+    }
+};
 ```
 
 ```javascript
-// compareTwoPages resolver
-const handlePageReadError = ({filePath, error}) => {
-    writeError({message: `Cant read file: pagesDir/${filePath}.html`, error})
-    throw new Error(`Cant read page: ${filePath}`);
-};
-
-const readPageContent = (pageId) => {
-    const filePath = createPageFilePath(pageId);
-
-    writeLog(`File read: ${filePath}`);
-
-    return readFileContent(filePath).catch((error) => {
-        handlePageReadError({filePath, error});
-    });
-};
-
+// compareTwoPages.js
 const compareTwoPages = async ({pageOneId, pageTwoId}) => {
-    const pagesArray = [pageOneId, pageTwoId];
+    const pageIds = [pageOneId, pageTwoId];
 
-    writeLog({message: `Start read pages: ${pagesArray.join('; ')}`});
+    appLogger.info(`Start read pages: ${pageIds.join('; ')}`);
 
-    return await isAllInArrayAreEqual(
-        await Promise.all(
-            pagesArray.map(readPageContent)
-        )
-    );
-}
+    const pages = await Promise.all(pageIds.map((pageId) => readPageContent(pageId)));
+
+    return checkAreAllEqual(pages);
+};
 ```
-  
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+
+---
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
 Copyright © 2017 Stanislav Kochenkov 

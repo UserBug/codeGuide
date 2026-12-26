@@ -1,28 +1,134 @@
 ## Git - Recommended workflow for Feature
 
-1. The task is taken for development in the current iteration.
-2. __Developer__ creates a feature branch through issue tracking systems (JIRA) from develop branch.
-3. __Developer__ writes the code and unit tests only in the feature branch.
-4. __Developer__ merges all new changes from develop branch into his feature branch and resolve all conflicts.
-5. __Developer__ do smoke testing.
-6. __Developer__ create in Pull Request to develop branch, and add at least one __Reviewer__.
-7. __Developer__ informs the __Reviewer__ that Pull Request is pending approval for feature branch.
-8. __Tester__ checks all acceptance criteria for the task,  
-   and performs integration testing of the features.  
-   Launches automated tests.
-9. __Reviewer__ looks through the code and with the help of comments in the Pull Request can leave comments on improving
-   the code.  
-   The __Reviewer__ informs the __Developer__ that the review is complete.
-   If necessary, __Developer__ makes edits and returns to step #3
-10. __Developer__ merges feature branch into the development branch and squash commits.
-11. __Tester__ creates a task to complete automated end-to-end testing and performs it in an independent workflow.  
-    (Steps #7 and #8 can be executed in parallel or reversed.)
+Routine work is done by a code agent, decisions are made by people.  
+An agent can perform a step without a risk, if its result is easy to check and easy to undo.
+
+| Role               | Responsibility                                                                                  |
+|--------------------|-------------------------------------------------------------------------------------------------|
+| __Agent__          | Collects context, creates branches, writes code and tests, runs checks, creates Pull Requests   |
+| __Agent reviewer__ | A separate agent, which looks for problems but does not change the code                         |
+| __Engineer__       | Makes technical decisions and is responsible for all code in the branch, also for generated code |
+| __Reviewer__       | A person with good knowledge of this area, makes the final decision about the code              |
+| __Tester__         | Confirms that the product works as described in the requirements                                |
+
+The __Engineer__ can do any step of the __Agent__ manually, but not the other way around.
+
+### Preparation
+
+1. __Agent__ reads the task, collects context (code, documentation, related tasks) and prepares a list of open questions.
+2. __Engineer__ checks the context, answers the questions and makes technical decisions.
+3. __Agent__ prepares a plan: small steps, expected behavior, constraints and test scenarios.  
+   Test scenarios are based on the requirements, and not on the future code.
+4. __Engineer__ corrects and approves the plan.
+5. __Agent__ creates a feature branch from develop branch.  
+   [Name of the branch](https://github.com/UserBug/codeGuide/tree/v3/docs/git/featureBranchNameShouldStartWithTicketId.md)
+   contains the ticket id, so the issue tracking system can connect them automatically.
+
+### Development
+
+6. __Agent__ writes the code and unit tests, and creates a commit after each step of the plan.
+7. __Agent__ merges all new changes from develop branch into the feature branch and resolves simple conflicts.  
+   If a conflict affects business logic, the __Engineer__ decides how to resolve it.
+8. __Agent__ runs automated checks (linter, type check, tests) and fixes errors.
+9. __Engineer__ reads every line of the changes and checks the main scenario in the running application.
+   * Small mistakes: return to step #6.
+   * The solution is wrong: return to step #2.
+
+### Review
+
+10. __Agent__ creates a Pull Request to develop branch, describes the changes and adds at least one __Reviewer__.  
+    Automated checks start for each Pull Request and must be successful before the review.
+11. __Agent reviewer__ checks the changes in a new session and returns a list of findings.
+12. __Engineer__ validates each finding and decides which of them should be fixed.
+13. __Agent__ fixes only confirmed problems and runs automated checks again. __Engineer__ checks the fixes.
+14. __Reviewer__ looks through the code and approves it or leaves comments in the Pull Request.  
+    __Reviewer__ pays special attention to things which an agent can not see:  
+    business goals, architecture, history of the project and risks.
+15. __Tester__ checks all acceptance criteria and approves the result.  
+    __Agent__ can prepare and run automated tests for it.  
+    (Steps #14 and #15 can be executed in parallel or reversed.)
+16. If edits are necessary, return to step #6.
+
+### Completion
+
+17. __Agent__ merges feature branch into develop branch with squash of commits, and removes the feature branch, if:
+    * all automated checks are successful,
+    * there are no open issues with Critical or High priority,
+    * the __Reviewer__ and the __Tester__ have approved the changes.
+18. __Agent__ prepares automated end-to-end tests in a separate task. __Tester__ approves their scenarios.
+
+### Limits for agents
+
+These limits should be controlled by settings of the repository and access rights, and not only by instructions.  
+An agent must not:
+
+* push changes directly to develop or main branch,
+* rewrite published history or remove branches of other people,
+* approve a Pull Request instead of a person,
+* turn off checks or change expected results of tests to make them successful.
 
 ---
 
-[Back to Code Guide - Git](https://github.com/UserBug/codeGuide/tree/v2/docs/git)
+### Rules for review
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+These rules are the same for people and agents.
+
+* **Compare with standards, not with personal taste.**  
+  If the code is clear and follows the rules of the project, it does not need to be changed.
+* **Do not check manually what a tool can check.** Use linters, type checks and tests for it.
+* **Review independently.** The agent which wrote the code should not review it in the same session.  
+  Give the reviewer the task, code, constraints, standards and results of tests,  
+  but not the history of generation or the opinion of the author.
+* **Show evidence.** Each finding needs a test, a requirement, a measurement or a scenario which repeats the problem.  
+  "No findings" is a normal result of a review.
+* **Separate search for problems from fixing them.** The reviewer describes the problem.  
+  The author decides how to fix it, and runs the tests after that.
+
+Each finding should have a type and a priority:
+
+| Type        | Meaning                                                                      |
+|-------------|------------------------------------------------------------------------------|
+| Issue       | A real problem: an error, a violated requirement, a security or reliability risk |
+| Improvement | The code works, but it can be better                                         |
+| Code style  | The code does not follow the agreed style                                    |
+
+| Priority | Meaning                                                                |
+|----------|------------------------------------------------------------------------|
+| Critical | Loss of data, a critical vulnerability or failure of the system        |
+| High     | A significant problem with functionality or an important requirement   |
+| Medium   | A noticeable problem with a limited effect                             |
+| Low      | A minor problem or a suggestion                                        |
+
+### How many reviewers are needed
+
+| Changes                                                     | Review                                                                                                      |
+|-------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| Small, for example a correction in documentation            | Automated checks and one reviewer. It can be an agent, if the team has agreed on it                         |
+| Regular feature                                             | Automated checks, one agent and one person                                                                  |
+| Important: authorization, payments, migration of data       | Automated checks, several independent agents and a Senior Engineer                                          |
+
+Choose an agent which is good at finding problems in this area.  
+If several models are equally good, use a model from a different family than the author of the code:  
+similar models often miss the same mistakes.
+
+Findings of several reviewers are combined, not voted on.  
+If only one of them has found a real vulnerability, it still has to be fixed.
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+Read more:  
+[How to Make Code Review More Effective in the AI Era](https://github.com/UserBug/software-development-handbook/blob/main/en/articles/code-review-best-practices.md)
+
+Related:  
+[Code Guide - Principles - Wise Agents Usage](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/wiseAgentsUsage.md)  
+[Code Guide - Git - Recommended workflow for Integration](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForIntegration.md)  
+[Code Guide - Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
+
+---
+
+[Back to Code Guide - Git](https://github.com/UserBug/codeGuide/tree/v3/docs/git)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 Stanislav Kochenkov

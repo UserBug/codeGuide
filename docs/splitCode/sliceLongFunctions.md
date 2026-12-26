@@ -5,7 +5,11 @@ Long functions most often indicate the presence of a sequence of
 it can be difficult to understand the long chain of sequential instructions.
 It is recommended to separate sequential instructions into logical blocks  
 and bring them into separate functions.  
+The maximum length of a function is 100 lines, but most functions should be much shorter.  
 You can choose the number that best suits your project, but the number must be hard-defined.
+
+**Exception:** test files (`*.test.ts`, `*.test.tsx`, `*.test.js`) do not have this limit.  
+Blocks `describe` and `it` often need long preparation, which is easier to read in one place.
 
 Clean Code by [Robert C. Martin](https://en.wikipedia.org/wiki/Robert_C._Martin):
 _In the eighties we used to say that a function should be no bigger than a screen-full.  
@@ -17,55 +21,82 @@ Lines should not be 150 characters long.
 Functions should not be 100 lines long.  
 Functions should hardly ever be 20 lines long._
 
-`max-lines-per-function: ["error", { "max": 50, "skipBlankLines": true, "skipComments": true }]`  
-[eslint - max-lines-per-function](https://eslint.org/docs/latest/rules/max-lines-per-function)
-
 ##### ❌ BAD
 
-```javascript
-const updateCalendar = (timestamp) => {
-    const date = new Date(timestamp);
+```typescript
+const processOrder = ({ order, user }: OrderParams) => {
+  // Validation
+  if (!user.email || !user.address) throw new Error('User contacts are not set');
+  if (order.products.length === 0) throw new Error('Order is empty');
 
-    document.getElementById('day').innerHTML = date.getDate();
-    document.getElementById('month').innerHTML = date.getMonth();
-    document.getElementById('year').innerHTML = date.getFullYear();
-    /* ... more repitable operations ... */
-    document.getElementById('second').innerHTML = date.getSeconds();
-    document.getElementById('minute').innerHTML = date.getMinutes();
-    document.getElementById('hour').innerHTML = date.getHours();
-    // more than 50 lines
+  // Calculation
+  let subtotal = 0;
+  for (const product of order.products) {
+    subtotal += product.price * product.quantity;
+  }
+  const tax = subtotal * 0.2;
+  const shipping = subtotal > 100 ? 0 : 15;
+
+  // Formatting
+  return {
+    orderId: order.id,
+    customer: user.name,
+    total: subtotal + tax + shipping,
+  };
 };
 ```
 
 ##### ✔ GOOD
 
-```javascript
-// A small function containing a set of sequential commands combined logically
-const updateDateAtCalendar = (date) => {
-    document.getElementById('day').innerHTML = date.getDate();
-    document.getElementById('month').innerHTML = date.getMonth();
-    document.getElementById('year').innerHTML = date.getFullYear();
+```typescript
+// Each logical block is moved to a separate function with a clear name
+const validateOrder = ({ order, user }: OrderParams) => {
+  if (!user.email || !user.address) throw new Error('User contacts are not set');
+  if (order.products.length === 0) throw new Error('Order is empty');
 };
 
-// A small function containing a set of sequential commands combined logically
-const updateTimeAtCalendar = (date) => {
-    document.getElementById('second').innerHTML = date.getSeconds();
-    document.getElementById('minute').innerHTML = date.getMinutes();
-    document.getElementById('hour').innerHTML = date.getHours();
+const calculateOrderTotal = ({ products }: { products: Product[] }) => {
+  const subtotal = products.reduce((sum, { price, quantity }) => sum + price * quantity, 0);
+  const tax = subtotal * TAX_RATE;
+  const shipping = subtotal > FREE_SHIPPING_LIMIT ? 0 : SHIPPING_PRICE;
+  return subtotal + tax + shipping;
 };
 
-const updateCalendar = (timestamp) => {
-    const date = new Date(timestamp);
+// The main function only describes the sequence of steps
+const processOrder = ({ order, user }: OrderParams) => {
+  validateOrder({ order, user });
 
-    // Larger blocks of lines are moved to separate functions, reducing the original
-    updateDateAtCalendar(date);
-    updateTimeAtCalendar(date);
+  return {
+    orderId: order.id,
+    customer: user.name,
+    total: calculateOrderTotal({ products: order.products }),
+  };
 };
 ```
 
-[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/index.md)
+**Automation:** ESLint
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+```javascript
+{
+  rules: {
+    "max-lines-per-function": ["error", { max: 100, skipBlankLines: true, skipComments: true }],
+  },
+},
+{
+  files: ["**/*.test.{js,ts,tsx}"],
+  rules: { "max-lines-per-function": "off" },
+},
+```
+
+[eslint - max-lines-per-function](https://eslint.org/docs/latest/rules/max-lines-per-function)
+
+Related: [Code Guide - Exceptions - Handle large blocks of legacy code](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions/README.md#handle-large-blocks-of-legacy-code)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 Stanislav Kochenkov

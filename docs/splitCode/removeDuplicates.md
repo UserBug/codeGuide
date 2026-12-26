@@ -11,49 +11,57 @@ it makes maintenance much more difficult later on.
 It is recommended to immediately move repeating blocks into separate functions.  
 And strive to reduce the metric indicating the number of duplicates.
 
-[SonarQube - Metric - Duplications](https://docs.sonarqube.org/latest/user-guide/metric-definitions/#duplications)
+### Duplicate of knowledge is more important than duplicate of lines
+
+* The same business rule in two places is a duplicate, even if the code looks different.
+* Two functions with the same code are not duplicates, if they describe different business rules  
+  that only look the same today.
+
+Ask yourself: if this one fact changes, will I have to update more than one place?
+
+Related: [Code Guide - Software engineering principles - Don't Repeat Yourself](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#dont-repeat-yourself)
 
 ##### ❌ BAD
 
-```javascript
-const compareTwoPages = async ({pageOneId, pageTwoId}) => {
+```typescript
+const createClient = ({ firstName, lastName }: PersonName) => {
+  const fullName = `${firstName.trim()} ${lastName.trim()}`;
+  return { type: 'client', name: fullName.toUpperCase() };
+};
 
-    const fileOnePromise = fsPromises.readFile(
-        `pagesDir/${pageOneId}.html`,
-        {encoding: 'utf8'}
-    );
-
-    const fileTwoPromise = fsPromises.readFile(
-        `pagesDir/${pageTwoId}.html`,
-        {encoding: 'utf8'}
-    );
-
-    return (await fileOnePromise) === (await fileTwoPromise);
+const createVendor = ({ firstName, lastName }: PersonName) => {
+  const fullName = `${firstName.trim()} ${lastName.trim()}`;
+  return { type: 'vendor', name: fullName.toUpperCase() };
 };
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const readPageFile = (pageId) => (
-    fsPromises.readFile(
-        `pagesDir/${pageOneId}.html`,
-        {encoding: 'utf8'}
-    )
+```typescript
+const formatFullName = ({ firstName, lastName }: PersonName) => (
+  `${firstName.trim()} ${lastName.trim()}`.toUpperCase()
 );
 
-const compareTwoPages = async ({pageOneId, pageTwoId}) => {
+const createClient = ({ firstName, lastName }: PersonName) => ({
+  type: 'client',
+  name: formatFullName({ firstName, lastName }),
+});
 
-    const fileOnePromise = readPageFile(pageOneId);
-    const fileTwoPromise = readPageFile(pageTwoId);
-
-    return (await fileOnePromise) === (await fileTwoPromise);
-};
+const createVendor = ({ firstName, lastName }: PersonName) => ({
+  type: 'vendor',
+  name: formatFullName({ firstName, lastName }),
+});
 ```
 
-[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/index.md)
+**Automation:** SonarQube
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[SonarQube - Metric - Duplications](https://docs.sonarqube.org/latest/user-guide/metric-definitions/#duplications)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 Stanislav Kochenkov

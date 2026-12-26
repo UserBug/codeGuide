@@ -5,30 +5,39 @@ has a number of undesirable consequences:
 
 * Finding the paths used to get values from Objects in a project is very difficult.
 * Creation of scripts for analyzing and modifying the codebase is difficult.
+* If one of the levels is empty, the code fails with an error.
+
+Destructure one level at a time and use optional chaining (`?.`) for deep paths.
 
 ##### ❌ BAD
 
-```javascript
-import someVeryLargeAndMultilevelObject from 'strangeObjectsCollection';
-
-const {varFromLevel1: {varFromLevel2: {varFromLevel3: {varFromLevel4}}}} = someVeryLargeAndMultilevelObject;
-
-const myObj = {varFromLevel1: {varFromLevel2: 111}};
+```typescript
+const { user: { profile: { address: { city, street } } } } = userResponse;
 ```
 
 ##### ✔ GOOD
 
-```javascript
-import someVeryLargeAndMultilevelObject from 'strangeObjectsCollection';
-
-const varFromLevel4 = someVeryLargeAndMultilevelObject.varFromLevel1.varFromLevel2.varFromLevel3.varFromLevel4;
+```typescript
+const { user } = userResponse;
+const { city, street } = user?.profile?.address || {};
 ```
-  
+
+**Automation:** ESLint
+
+```javascript
+"no-restricted-syntax": ["error", {
+  selector: "ObjectPattern > Property > :matches(ObjectPattern, AssignmentPattern[left.type='ObjectPattern'])",
+  message: "Avoid nested destructuring. Destructure one level at a time or use optional chaining (?.).",
+}],
+```
+
+[eslint - no-restricted-syntax](https://eslint.org/docs/latest/rules/no-restricted-syntax)
+
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v2/docs/javaScript)  
-  
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)  
+[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov

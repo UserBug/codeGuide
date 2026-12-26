@@ -12,65 +12,65 @@ What benefits from it:
 * Such an implementation is a declarative programming approach that  
   helps to separate actions from their implementation practices.
 
-Related: [Code Guide - Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/sustainSingleResponsibility.md)
+Related: [Code Guide - Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)
 
 ##### ❌ BAD
 
-```javascript
-const MyForm = (props) => {
-    const [stateItemName, setStateItemName] = useState(props.defaultItemName);
-    const setItemName = useCallback((stringFromInput) => {
-        setStateItemName(
-            props.prefix && String(stringFromInput).indexOf(props.prefix) !== 0 ? (
-                `${props.prefix}${stringFromInput}`
-            ) : (stringFromInput)
-        );
-    }, [props.prefix]);
+```tsx
+const UserProfile = ({ userId }: UserProfileProps) => {
+  const [stateUser, setStateUser] = useState<User | null>(null);
+  const [stateIsLoading, setStateIsLoading] = useState(true);
 
-    return (
-        <input value={stateItemName} onChange={setItemName}/>
-    );
+  useEffect(() => {
+    fetchUser({ userId })
+      .then(setStateUser)
+      .catch(appLogger.error)
+      .finally(() => setStateIsLoading(false));
+  }, [userId]);
+
+  return <div data-testid="UserProfile">{stateIsLoading ? 'Loading...' : stateUser?.name}</div>;
 };
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const useStateItemName = ({defaultItemName, prefix = ''}) => {
-    const [stateItemName, setStateItemName] = useState(defaultItemName);
-    const setItemName = useCallback((stringFromInput) => {
-        setStateItemName(
-            prefix && String(stringFromInput).indexOf(prefix) !== 0 ? (
-                `${prefix}${stringFromInput}`
-            ) : (stringFromInput)
-        );
-    }, [prefix]);
+```tsx
+// useUserProfile.ts
+const useUserProfile = ({ userId }: { userId: string }) => {
+  const [stateUser, setStateUser] = useState<User | null>(null);
+  const [stateIsLoading, setStateIsLoading] = useState(true);
 
-    return [stateItemName, setItemName];
+  useEffect(() => {
+    fetchUser({ userId })
+      .then(setStateUser)
+      .catch(appLogger.error)
+      .finally(() => setStateIsLoading(false));
+  }, [userId]);
+
+  return { stateUser, stateIsLoading };
 };
 
-export default useStateItemName;
+export default useUserProfile;
 ```
 
-```javascript
-import useStateItemName from './useStateItemName';
+```tsx
+// UserProfile.tsx
+import useUserProfile from './useUserProfile';
 
-const MyForm = (props) => {
-    const [itemName, setItemName] = useStateItemName({
-        defaultItemName: props.defaultItemName,
-        prefix: props.prefix,
-    });
-    return (
-        <input value={itemName} onChange={setItemName}/>
-    );
+const UserProfile = ({ userId }: UserProfileProps) => {
+  const { stateUser, stateIsLoading } = useUserProfile({ userId });
+
+  return <div data-testid="UserProfile">{stateIsLoading ? 'Loading...' : stateUser?.name}</div>;
 };
 ```
+
+**Automation:** code review and instructions for code agents (`AGENTS.md`)
 
 ---
 
-[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
+[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 Stanislav Kochenkov
