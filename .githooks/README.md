@@ -21,4 +21,4 @@ git config core.hooksPath .githooks
 * The author is not changed during a rebase, cherry-pick or revert.
 * Commits created on the GitHub website do not run these hooks.
 * A person whose name is Claude or Devin is treated as an agent.
-  The list of names is in `agentMentions/hasAgentMention.mjs`.
+  The list of names is in `agentMentions/checkHasAgentMention.mjs`.

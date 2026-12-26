@@ -1,4 +1,4 @@
-import {hasAgentMention} from './hasAgentMention.mjs';
+import {checkHasAgentMention} from './checkHasAgentMention.mjs';
 
 const LINE_BREAK = /\r?\n/u;
 // Git ignores everything below this line (it is added by "git commit --verbose").
@@ -19,9 +19,9 @@ export const removeAgentLines = (message) => {
   const lines = scissorsIndex === -1 ? allLines : allLines.slice(0, scissorsIndex);
   const titleIndex = lines.findIndex((line) => line.trim() !== '');
   const title = lines[titleIndex] ?? '';
-  const isAgentInTitle = hasAgentMention(title) && !CREDIT_LINE.test(title);
+  const isAgentInTitle = checkHasAgentMention(title) && !CREDIT_LINE.test(title);
   const keptLines = lines.filter((line, index) => (
-    !hasAgentMention(line) || (index === titleIndex && isAgentInTitle)
+    !checkHasAgentMention(line) || (index === titleIndex && isAgentInTitle)
   ));
 
   return {

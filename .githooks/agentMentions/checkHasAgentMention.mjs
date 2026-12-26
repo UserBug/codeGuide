@@ -14,4 +14,4 @@ const AGENT_CREDIT = /\b(?:co-authored-by|signed-off-by|assisted-by|(?:generated
  * @param {string} text
  * @returns {boolean}
  */
-export const hasAgentMention = (text) => AGENT_NAME.test(text) || AGENT_CREDIT.test(text);
+export const checkHasAgentMention = (text) => AGENT_NAME.test(text) || AGENT_CREDIT.test(text);
