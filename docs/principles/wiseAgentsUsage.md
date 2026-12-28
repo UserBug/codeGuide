@@ -153,7 +153,7 @@ Auto-generated code that has not been carefully reviewed by its author must neve
 
 Related:  
 [Code Guide - Exceptions](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions)  
-[Code Guide - Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
+[Code Guide - Standards automation - Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
 

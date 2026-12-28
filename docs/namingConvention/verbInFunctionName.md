@@ -35,7 +35,7 @@ const validateForm = () => {};
 const checkIsFormValid = () => {};
 ```
 
-**Automation:** ESLint (partially), see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
+**Automation:** ESLint (partially), see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
 

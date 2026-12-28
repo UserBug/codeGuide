@@ -4,29 +4,12 @@ Each module should have one `README.md` file in its root folder.
 It explains what the module does and what can be used from it, so nobody has to read the code to find this out.  
 It helps new team members, reviewers and code agents to find the right module and use it correctly.
 
-### What is a module folder
+### What is a module
 
-* It handles one single flow.
-* It contains functions and data structures with the same purpose.
-* Code outside the module imports only what the module exports.
+A module is a folder with code that serves one purpose, for example `profile/` or `billing/`.  
+Other parts of the application use only its public exports.
 
-| Type of module        | Example                             |
-|-----------------------|-------------------------------------|
-| Feature               | `src/modules/profile/`              |
-| Infrastructure module | `src/infrastructure/appLogger/`     |
-| Reusable component    | `src/components/Button/`            |
-| Service               | `src/services/payment/`             |
-| Shared types          | `packages/types/src/order/`         |
-| Script                | `scripts/checkOrderQueue/`          |
-
-### What is not a module folder
-
-Never add `README.md` to these folders:
-
-* Files grouped by type or role: `reducers/`, `utils/`.
-* A layer inside a module: `src/modules/profile/services/`.
-* A parent folder that contains modules: `src/modules/`.
-* Test folders: `__tests__/`, `__mocks__/`, `fixtures/`.
+Folders that only group files, such as `utils/`, `hooks/` or `modules/`, are not modules and do not need a `README.md`.
 
 ### What to write
 
@@ -34,8 +17,6 @@ Never add `README.md` to these folders:
 * **Public exports** - only the exports that should be used outside the module, not every `export` in the code.  
   Give the file and the name of the function or data structure for each of them.
 * **Behavior** - a short list with the main logic: what the module does and what it allows the user to do.
-
-For a script, add the **Setup** section, and write the command to run it in **Public exports**.
 
 ### What not to write
 

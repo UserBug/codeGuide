@@ -28,7 +28,8 @@ const CALCULATE_PRICE = () => {};
 const MAX_RETRIES = 5;
 const API_URL = 'https://api.example.com';
 const IS_DEBUG_MODE = true;
-const DEFAULT_ROLES = ['Admin', 'User', 'Guest'];
+// Object.freeze protects the array from changes
+const DEFAULT_ROLES = Object.freeze(['Admin', 'User', 'Guest']);
 const userSettings = loadUserSettings();
 const calculatePrice = () => {};
 ```

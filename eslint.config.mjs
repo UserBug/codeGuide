@@ -1,5 +1,6 @@
 // ESLint configuration for the Code Guide.
-// List of automated rules: rulesAutomation.md. Installation: docs/typeScript/respectAllEslintRules.md
+// List of automated rules: docs/standardsAutomation/rulesAutomation.md
+// Installation: docs/standardsAutomation/howToUseConfigurations.md
 import path from "node:path";
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments";
 import stylistic from "@stylistic/eslint-plugin";

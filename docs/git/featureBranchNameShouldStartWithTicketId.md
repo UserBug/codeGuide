@@ -1,8 +1,17 @@
 ## Git - Feature branch name should start with type and ticket ID
 
-A ticket ID in the name of the feature branch  
-allows people and issue tracking systems (Jira) to find the branch and show valid links to it in the Git repository.  
-The type of the branch shows the purpose of changes and allows you to automatically add labels to the Pull Request.  
+A **ticket ID** in the name of the feature branch helps:
+
+* people and issue tracking systems (Jira) to find the branch and show valid links to it in the Git repository,
+* a code agent to find the task, read its context (description, acceptance criteria, comments) and update its status,  
+  if the agent has access to the issue tracking system.
+
+The **type** of the branch shows the purpose of changes and helps:
+
+* to add labels to the Pull Request automatically,
+* to start only the related parts of Continuous Integration and Continuous Delivery (CI/CD).  
+  For example, `hotfix` can start a faster release process, and `feature` can start the full set of tests.
+
 A code agent can create the branch if it knows the ticket ID and this template.
 
 __Template__: `type/TICKET-ID-short-description`

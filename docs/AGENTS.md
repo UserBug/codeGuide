@@ -53,22 +53,16 @@ priority over this file.
 
 - Write one `README.md` in the root folder of each module. Update it when public
   exports or behavior change.
-- A module folder handles one single flow, contains functions and data
-  structures with the same purpose, and other code imports only what it exports.
-  Examples: `src/modules/profile/`, `src/components/Button/`,
-  `src/services/payment/`, `packages/types/src/order/`.
-- NEVER add a `README.md` to folders that are not modules:
-  - files grouped by type or role: `reducers/`, `utils/`;
-  - a layer inside a module: `profile/services/`;
-  - a parent folder of modules: `src/modules/`;
-  - test folders: `__tests__/`, `__mocks__/`, `fixtures/`.
+- A module is a folder with code that serves one purpose, for example `profile/`
+  or `billing/`. Other code uses only its public exports.
+- NEVER add a `README.md` to folders that only group files, such as `utils/`,
+  `hooks/`, or `modules/`.
 - Content:
   - Description: the purpose of the module.
   - `## Public exports`: only exports intended for use outside the module. Give
     the file and the function or data structure for each one.
   - `## Behavior`: a short list of what the module does and what it allows the
     user to do.
-  - Scripts: also add `## Setup`, and give the command in `## Public exports`.
 - Do NOT describe internal structure, separate files, edge cases, error
   handling, or planned work.
 

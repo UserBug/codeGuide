@@ -1,7 +1,7 @@
-## Rules automation
+## Standards automation - Rules automation
 
 How each rule of the guide can be checked automatically.  
-Installation of the ESLint configuration: [How to use configurations from this guide](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md#how-to-use-configurations-from-this-guide)
+Installation of the ESLint configuration: [How to use configurations from this guide](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/howToUseConfigurations.md)
 
 * **In ESLint** - the rule is checked by [eslint.config.mjs](https://github.com/UserBug/codeGuide/tree/v3/eslint.config.mjs).
   * **yes** - ESLint finds typical violations of the rule.
@@ -9,7 +9,7 @@ Installation of the ESLint configuration: [How to use configurations from this g
   * **no** - the rule cannot be checked with a simple ESLint rule.
 * **In AGENTS.md** - the rule is included in the instructions for code agents: [AGENTS.md](https://github.com/UserBug/codeGuide/tree/v3/docs/AGENTS.md).
 
-Total: 87 rules. ESLint checks 29 of them, 22 are checked partially, and 36 are not checked.
+Total: 89 rules. ESLint checks 29 of them, 22 are checked partially, and 38 are not checked.
 
 ### Naming convention
 
@@ -141,6 +141,13 @@ Total: 87 rules. ESLint checks 29 of them, 22 are checked partially, and 36 are 
 | [Recommended workflow for Feature](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForFeature.md) | no | - | partially |
 | [Recommended workflow for Integration](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForIntegration.md) | no | - | partially |
 
+### Workflows
+
+| Rule name | In ESLint | ESLint rule name | In AGENTS.md |
+|---|---|---|---|
+| [Feature workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/featureWorkflow.md) | no | - | partially |
+| [Review workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/reviewWorkflow.md) | no | - | no |
+
 ### Exceptions
 
 | Rule name | In ESLint | ESLint rule name | In AGENTS.md |
@@ -149,6 +156,8 @@ Total: 87 rules. ESLint checks 29 of them, 22 are checked partially, and 36 are 
 | [Handle large blocks of legacy code](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions/README.md#handle-large-blocks-of-legacy-code) | partially | `custom/todo-format` | yes |
 
 ---
+
+[Back to Code Guide - Standards automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

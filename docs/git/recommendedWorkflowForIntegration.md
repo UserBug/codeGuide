@@ -4,8 +4,10 @@ It is recommended to use an integration branch
 if several engineers develop changes in parallel  
 and these changes must be released together.
 
-Roles, limits for agents and rules for review are the same as in the
-[workflow for Feature](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForFeature.md).  
+Roles and limits for agents are the same as in the
+[Feature workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/featureWorkflow.md).  
+Rules for review are the same as in the
+[Review workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/reviewWorkflow.md).  
 __Lead__ is additionally responsible for the common technical design and for the result of the integration.
 
 ### Preparation
@@ -22,7 +24,7 @@ __Lead__ is additionally responsible for the common technical design and for the
 ### Development
 
 6. Each task goes through the full
-   [workflow for Feature](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForFeature.md),
+   [Feature workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/featureWorkflow.md),
    including the review, but with the __integration__ branch instead of the develop branch.
 7. __Agent__ regularly merges all new changes from the develop branch into the integration branch,  
    resolves simple conflicts and runs automated checks.  
@@ -58,6 +60,8 @@ Read more:
 
 Related:  
 [Code Guide - Principles - Wise Agent Usage](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/wiseAgentsUsage.md)  
+[Code Guide - Workflows - Feature workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/featureWorkflow.md)  
+[Code Guide - Workflows - Review workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/reviewWorkflow.md)  
 [Code Guide - Git - Recommended workflow for Feature](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForFeature.md)
 
 ---

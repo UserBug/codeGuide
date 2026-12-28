@@ -63,7 +63,7 @@ const TodoList = () => {
 };
 ```
 
-**Automation:** ESLint, see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
+**Automation:** ESLint, see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 Related: [Code Guide - React - Reduce function re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
 

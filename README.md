@@ -15,6 +15,8 @@ and suggest a better approach.
 * [React Component testing](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting)
 * [Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
 * [Git](https://github.com/UserBug/codeGuide/tree/v3/docs/git)
+* [Workflows](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows)
+* [Standards automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation)
 * [Exceptions](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions)
 * [Examples](https://github.com/UserBug/codeGuide/tree/v3/examples)
 
@@ -37,7 +39,7 @@ This unifies the code, makes it more understandable and speeds up development.
 ### Automation
 Most of the rules contain an ESLint configuration, so they can be checked automatically.  
 Ready configuration: [eslint.config.mjs](https://github.com/UserBug/codeGuide/tree/v3/eslint.config.mjs)  
-Which rules are automated: [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)  
+Which rules are automated: [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)  
 Other rules can be checked during code review  
 or by code agents. Copy the short version of all rules to your project: [AGENTS.md](https://github.com/UserBug/codeGuide/tree/v3/docs/AGENTS.md)
 
