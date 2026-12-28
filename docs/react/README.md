@@ -34,7 +34,7 @@
 * [Preload pages without blocking](https://github.com/UserBug/codeGuide/tree/v3/docs/react/preloadPagesWithoutBlocking.md)
 
 It is recommended to use as a common rules:  
-[Airbnb React Style Guide](https://airbnb.io/javascript/react/)
+[Airbnb React Style Guide](https://github.com/airbnb/javascript/tree/master/react)
 
 ---
 

@@ -413,7 +413,7 @@ As a result, engineers are afraid to improve the code, and its quality goes down
 
 * [React Component testing - Test as “black box”](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/testAsBlackBox.md)
 * [React Component testing - Do not test Snapshots](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/doNotTestSnapshots.md)
-* [React Component testing - Use "data-testid"](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/useDataTestid.md)
+* [React Component testing - Use at least "data-testid"](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/useDataTestid.md)
 
 **Read more:** [Wikipedia - Black-box testing](https://en.wikipedia.org/wiki/Black-box_testing);  
 [testing-library - Guiding Principles](https://testing-library.com/docs/guiding-principles)

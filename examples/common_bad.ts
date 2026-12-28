@@ -106,7 +106,7 @@ export const getCity = ({ customer: { address } }: any) => address.city;
 export const getErrorText = () => "Заказ не найден";
 
 // [ESLint] Reduce heavy nesting: 5 levels of nesting, high complexity
-// [Review] Prefer single return: 8 different places with "return"
+// [Review] Return early: conditions wrap the whole function instead of a check at the beginning
 export const getDeliveryPrice = (order: any) => {
   if (order) {
     if (order.address) {

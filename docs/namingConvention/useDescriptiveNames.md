@@ -16,7 +16,7 @@ Do not use abbreviations that are ambiguous or unfamiliar to readers outside you
 and do not abbreviate by deleting letters within a word.  
 Do not use words that fit any value, such as "data", "info" or "item".
 
-[Google - JS Styleguide - Naming rules common to all identifiers](https://google.github.io/styleguide/jsguide.html#naming-rules-common-to-all-identifiers)  
+[Google - TS Styleguide - Descriptive names](https://google.github.io/styleguide/tsguide.html#descriptive-names)  
 [Airbnb - JS Styleguide - Naming descriptive](https://github.com/airbnb/javascript#naming--descriptive)
 
 Related:  

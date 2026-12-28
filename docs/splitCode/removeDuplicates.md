@@ -55,7 +55,7 @@ const createVendor = ({ firstName, lastName }: PersonName) => ({
 
 **Automation:** SonarQube
 
-[SonarQube - Metric - Duplications](https://docs.sonarqube.org/latest/user-guide/metric-definitions/#duplications)
+[SonarQube - Metric - Duplications](https://docs.sonarsource.com/sonarqube-server/user-guide/code-metrics/metrics-definition#duplication)
 
 ---
 

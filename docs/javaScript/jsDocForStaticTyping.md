@@ -14,7 +14,7 @@ Benefits of JSDoc:
 
 **JSDoc** allows you to add static typing of the code while staying with **JavaScript**.
 
-[Google - JS Styleguide - JSDoc](https://google.github.io/styleguide/jsguide.html#jsdoc)  
+[TypeScript - JSDoc Reference](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html)  
 [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc)  
 [Type Safe JavaScript and TypeScript with JSDoc](https://medium.com/@trukrs/type-safe-javascript-with-jsdoc-7a2a63209b76)
 

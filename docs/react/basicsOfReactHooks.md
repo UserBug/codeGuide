@@ -1,7 +1,7 @@
 ## React - Basics of React Hooks
 
-As a first step please read article from Facebook:  
-[reactjs - Hooks rules](https://reactjs.org/docs/hooks-rules.html)
+As a first step please read the article from the React documentation:  
+[react.dev - Rules of Hooks](https://react.dev/reference/rules/rules-of-hooks)
 
 * Don’t call Hooks inside loops, conditions, or nested functions.
 * Only Call Hooks from React Functions

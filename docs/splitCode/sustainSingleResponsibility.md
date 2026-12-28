@@ -21,8 +21,12 @@ due to development time constraints and the frequency of business requirement ch
 However, if 80% of your functions are pure, this is the ideal result,  
 which will greatly facilitate and speed up development.
 
+The numbers in this rule (2 operations, 80% of functions) are recommendations of this guide,  
+and not a part of the original principle. Adapt them to your project.
+
 [Single-responsibility principle](https://en.wikipedia.org/wiki/Single-responsibility_principle)  
-[W3.org - Modularize - one function per task](https://www.w3.org/wiki/JavaScript_best_practices#Modularize_.E2.80.94_one_function_per_task)
+[Robert C. Martin - The Single Responsibility Principle](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)  
+[Martin Fowler - Extract Function](https://refactoring.com/catalog/extractFunction.html)
 
 Related: [Code Guide - Software engineering principles - Single Responsibility Principle](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#single-responsibility-principle)
 
@@ -49,7 +53,7 @@ const getPage = async (pageId) => {
 
 ```javascript
 // appLogger.js - Contain logic only about "How to log"
-const appLogger = winston.createLogger({ /* settings */ });
+const appLogger = pino({ /* settings */ });
 
 export default appLogger;
 ```

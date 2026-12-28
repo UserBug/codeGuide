@@ -19,10 +19,9 @@ But keeping 80% of your code clean is more than great and will allow you to save
 An objective metric for identifying refactoring sites can be "Cognitive Complexity".
 Its high scores clearly indicate files that need improvement.
 All approaches described here are aimed at reducing the overall complexity in each file.  
-[CodeClimate - Cognitive Complexity](https://docs.codeclimate.com/docs/cognitive-complexity)  
 [G. Ann Campbell - SonarSource - Cognitive Complexity](https://www.sonarsource.com/docs/CognitiveComplexity.pdf)  
-[eslint-plugin-sonarjs - cognitive-complexity](https://github.com/SonarSource/eslint-plugin-sonarjs/blob/master/docs/rules/cognitive-complexity.md)  
-[JetBrains - plugin - CognitiveComplexity](https://plugins.jetbrains.com/plugin/12024-cognitivecomplexity)
+[eslint-plugin-sonarjs - cognitive-complexity](https://github.com/SonarSource/SonarJS/blob/master/packages/analysis/src/jsts/rules/README.md)  
+[JetBrains - plugin - Code Complexity](https://plugins.jetbrains.com/plugin/21667-code-complexity)
 
 ---
 
@@ -128,7 +127,12 @@ const compareTwoPages = async ({pageOneId, pageTwoId}) => {
 
 ```javascript
 // appLogger.js - adapter for logging
-const appLogger = winston.createLogger({ /* settings */ });
+const pinoLogger = pino({ /* settings */ });
+
+const appLogger = {
+    info: (message) => pinoLogger.info(message),
+    error: (message, error) => pinoLogger.error(error, message), // Pino expects an error first
+};
 
 export default appLogger;
 ```

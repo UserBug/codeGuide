@@ -135,7 +135,7 @@ const calculateProductsPrice = (products: Product[]) => (
   products.reduce((total, { price, count }) => total + price * count, 0)
 );
 
-// Prefer single return: a guard clause is allowed only at the beginning of the function
+// Return early: no calculations are needed for an empty list
 export const calculateDiscount = (products: Product[]) => {
   if (products.length === 0) return 0;
 

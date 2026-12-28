@@ -9,7 +9,7 @@
 * [Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useDestructuringInFunctionsArguments.md)
 * [Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/avoidNestedDestruction.md)
 * [Use arrow functions](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useArrowFunctions.md)
-* [Prefer single return](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferSingleReturn.md)
+* [Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/returnEarly.md)
 * [Use public class fields syntax](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/usePublicClassFieldsSyntax.md)
 * [Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferPromise.md)
 * [Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/eventHandlerShouldNotReturnAPromise.md)

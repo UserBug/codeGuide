@@ -9,7 +9,7 @@ Installation of the ESLint configuration: [How to use configurations from this g
   * **no** - the rule can not be checked with a simple ESLint rule.
 * **In AGENTS.md** - the rule is included in the instructions for code agents: [AGENTS.md](https://github.com/UserBug/codeGuide/tree/v3/docs/AGENTS.md).
 
-Total: 88 rules. ESLint checks 30 of them, 22 are checked partially, and 36 are not checked.
+Total: 87 rules. ESLint checks 29 of them, 22 are checked partially, and 36 are not checked.
 
 ### Naming convention
 
@@ -29,7 +29,6 @@ Total: 88 rules. ESLint checks 30 of them, 22 are checked partially, and 36 are 
 
 | Rule name | In ESLint | ESLint rule name | In AGENTS.md |
 |---|---|---|---|
-| [Don't use JSX extension](https://github.com/UserBug/codeGuide/tree/v3/docs/files/donTUseJsxExtension.md) | yes | `no-restricted-syntax` | yes |
 | [Screaming Architecture](https://github.com/UserBug/codeGuide/tree/v3/docs/files/screamingArchitecture.md) | no | - | yes |
 | [Write README.md for each module](https://github.com/UserBug/codeGuide/tree/v3/docs/files/writeReadmeForEachModule.md) | no | - | yes |
 | [Self described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md) | partially | `unicorn/filename-case`<br>`unicorn/no-empty-file`<br>`custom/default-export-matches-filename`<br>`no-restricted-syntax` | yes |
@@ -51,7 +50,7 @@ Total: 88 rules. ESLint checks 30 of them, 22 are checked partially, and 36 are 
 | [Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useDestructuringInFunctionsArguments.md) | partially | `no-restricted-syntax` | yes |
 | [Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/avoidNestedDestruction.md) | yes | `no-restricted-syntax` | yes |
 | [Use arrow functions](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useArrowFunctions.md) | yes | `prefer-arrow-functions/prefer-arrow-functions` | yes |
-| [Prefer single return](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferSingleReturn.md) | no | - | yes |
+| [Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/returnEarly.md) | no | - | yes |
 | [Use public class fields syntax](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/usePublicClassFieldsSyntax.md) | partially | `unicorn/prefer-class-fields`<br>`no-restricted-syntax` | yes |
 | [Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferPromise.md) | no | - | yes |
 | [Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/eventHandlerShouldNotReturnAPromise.md) | yes | `@typescript-eslint/no-misused-promises` | yes |
@@ -116,7 +115,7 @@ Total: 88 rules. ESLint checks 30 of them, 22 are checked partially, and 36 are 
 | [Use describe and test](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/useDescribeAndTest.md) | yes | `jest/require-top-level-describe`<br>`jest/consistent-test-it` | yes |
 | [Test as “black box”](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/testAsBlackBox.md) | partially | `testing-library/no-container`<br>`testing-library/no-node-access` | yes |
 | [Do not test Snapshots](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/doNotTestSnapshots.md) | yes | `jest/no-restricted-matchers` | yes |
-| [Use "data-testid"](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/useDataTestid.md) | partially | `testing-library/no-container`<br>`testing-library/no-node-access` | yes |
+| [Use at least "data-testid"](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/useDataTestid.md) | partially | `testing-library/no-container`<br>`testing-library/no-node-access` | yes |
 | [Root element of each component should have "data-testid"](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/rootElementOfEachComponentShouldHaveDataTestid.md) | partially | `no-restricted-syntax` | yes |
 
 ### Styles

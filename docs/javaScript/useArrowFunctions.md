@@ -3,8 +3,8 @@
 in all cases when you don't need context of this particular function.
 
 [npm - eslint-plugin-prefer-arrow-functions](https://www.npmjs.com/package/eslint-plugin-prefer-arrow-functions)  
-[Google - JS Styleguide - Features functions arrow functions](https://google.github.io/styleguide/jsguide.html#features-functions-arrow-functions)
-[When should I use Arrow functions in ECMAScript 6?](https://stackoverflow.com/questions/22939130/when-should-i-use-arrow-functions-in-ecmascript-6)
+[MDN - Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)  
+[eslint - prefer-arrow-callback](https://eslint.org/docs/latest/rules/prefer-arrow-callback)
 
 ##### ❌ BAD
 

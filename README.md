@@ -19,6 +19,11 @@ and suggest a better approach.
 * [Examples](https://github.com/UserBug/codeGuide/tree/v3/examples)
 
 ### Who can use these rules
+If you work with AI agents, these rules are a deterministic way to control the quality of the code they generate.  
+They keep the code clean, clear and understandable to people.  
+[AGENTS.md](https://github.com/UserBug/codeGuide/tree/v3/docs/AGENTS.md) guides the agents before they write the code,  
+and the ESLint rules give them consistent feedback afterwards.
+
 If you are a junior or middle engineer and want to improve the quality of your code,  
 you can apply all of these rules recklessly. This will definitely bring benefit you now  
 and help you understand the reasons for their existence and how exactly they improve the application in the process.

@@ -13,8 +13,7 @@ Any asynchronous code must be able to catch errors inside the handler.
 
 This applies to all handlers: components, DOM elements, timers and event emitters.
 
-[MDN Web Docs - handleEvent](https://developer.mozilla.org/en-US/docs/Web/API/EventListener/handleEvent)  
-[MDN Web Docs - EventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventListener)  
+[MDN Web Docs - The event listener callback](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#the_event_listener_callback)  
 [Wikipedia - Event driven_programming](https://en.wikipedia.org/wiki/Event-driven_programming)  
 [Wikipedia - Event driven_architecture](https://en.wikipedia.org/wiki/Event-driven_architecture)
 

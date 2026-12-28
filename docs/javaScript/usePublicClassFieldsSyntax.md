@@ -6,8 +6,8 @@ otherwise define public properties and methods in the class body.
 * Reduce amount of code
 * Autobinding
 
-[React doc - Handling events](https://reactjs.org/docs/handling-events.html)   
-[React doc - Autobinding](https://reactjs.org/docs/react-without-es6.html#autobinding)
+[react.dev - Component constructor](https://react.dev/reference/react/Component#constructor)  
+[MDN - Public class fields](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields)
 
 ##### ❌ BAD
 

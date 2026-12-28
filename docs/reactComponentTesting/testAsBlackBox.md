@@ -19,7 +19,6 @@ but it will still correspond to the interface used in the
 application - the tests will be executed successfully.
 
 [Testing implementation details is a recipe for disaster](https://kentcdodds.com/blog/testing-implementation-details)  
-[Testing React components the right way](https://www.valentinog.com/blog/testing-react/#testing-react-components-testing-react-components-the-right-way)  
 [testing-library - Guiding Principles](https://testing-library.com/docs/guiding-principles)
 
 Related: [Code Guide - Software engineering principles - Black Box Testing](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#black-box-testing)

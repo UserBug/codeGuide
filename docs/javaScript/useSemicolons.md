@@ -11,7 +11,7 @@ Explicitly terminating your statements and
 configuring your linter to catch missing semicolons will help prevent you from encountering issues.
 
 [Airbnb - JS Styleguide - Semicolons required](https://github.com/airbnb/javascript#semicolons--required)  
-[Google - JS Styleguide - Semicolons are required](https://google.github.io/styleguide/jsguide.html#formatting-semicolons-are-required)  
+[Google - TS Styleguide - Automatic semicolon insertion](https://google.github.io/styleguide/tsguide.html#automatic-semicolon-insertion)  
 
 ##### ❌ BAD
 

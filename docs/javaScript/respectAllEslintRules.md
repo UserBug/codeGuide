@@ -75,6 +75,7 @@ npx eslint .
 Good to know:
 
 * The configuration is checked with ESLint 10.17. TypeScript 7 is not supported by `typescript-eslint` yet, so use version 6.
+* `eslint-plugin-prefer-arrow-functions` version 4 requires Node.js 24 or newer. For Node.js 20 and 22 use version 3.10.2.
 * Rules with types need the `tsconfig.json` file, which includes all TypeScript files of the project, also tests.
 * `custom/*` rules are small rules written inside of the configuration file.
 * Add new `no-restricted-syntax` checks to the common list `RESTRICTED_SYNTAX`.

@@ -9,7 +9,7 @@ Uppercase is reserved only for values that never change and have a constant mean
 * **Static lists and settings** (arrays, objects) that are never modified: uppercase is allowed.
 * **Function results** and local variables: camelCase.
 
-[Google - JS Styleguide - Naming constant names](https://google.github.io/styleguide/jsguide.html#naming-constant-names)  
+[Google - TS Styleguide - Constants](https://google.github.io/styleguide/tsguide.html#constants)  
 [Airbnb - JS Styleguide - Naming uppercase](https://github.com/airbnb/javascript#naming--uppercase)
 
 ##### ❌ BAD

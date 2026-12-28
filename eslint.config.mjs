@@ -359,10 +359,6 @@ const config = defineConfig([
     files: ["**/{utils,module,class,hoc,middleware}.{js,jsx,ts,tsx}"],
     rules: createFileRestriction("Name of the file should describe its content."),
   },
-  {
-    files: ["**/*.jsx"],
-    rules: createFileRestriction("Use the .js extension, or .tsx in TypeScript."),
-  },
 
   // Tests
   {

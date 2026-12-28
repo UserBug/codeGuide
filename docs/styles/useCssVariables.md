@@ -6,7 +6,7 @@ This will allow you to:
 * Store style constants in one place
 * Change styles dynamically with css
 
-[mozilla - CSS variables Browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties#Browser_compatibility)
+[MDN - Using CSS custom properties (variables)](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
 
 ```scss
 // theme/colors.scss

@@ -43,7 +43,7 @@ hotfix/JIRA-4444-login-is-not-available
 ^(feature|bug|fix|hotfix)/[A-Z]+-[0-9]+(-[a-z0-9]+)+$
 ```
 
-[bigbrassband.atlassian.net - How to link commits, branches and pull requests to a Jira issue?](https://bigbrassband.atlassian.net/wiki/spaces/GITCLOUD/pages/1503526923)
+[Atlassian - Reference work items in your development spaces](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/)
 
 Related: [Code Guide - Git - Commit message should start with ticket ID](https://github.com/UserBug/codeGuide/tree/v3/docs/git/commitMessageShouldStartWithTicketId.md)
 

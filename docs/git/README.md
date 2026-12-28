@@ -9,7 +9,7 @@ Any branching strategies or approaches adopted in the repository should extend f
 * Help roll back to a specific good point in time
 * Helps share work to: test, get feedback, identify dependencies.
 * Provides context  
-  [GitLab - Commit often and push frequently](https://docs.gitlab.com/ee/topics/gitlab_flow.html#commit-often-and-push-frequently)
+  [GitHub - Commit and push your changes](https://docs.github.com/en/get-started/using-github/github-flow#make-changes)
 
 #### Feature branch serves the engineer.
 
@@ -30,9 +30,10 @@ Any branching strategies or approaches adopted in the repository should extend f
 
 ### Recommended branching strategies:
 
-* [GitLab Flow](https://docs.gitlab.com/ee/topics/gitlab_flow.html)
-* [Git Flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
-* [GitHub flow](https://docs.github.com/en/get-started/quickstart/github-flow)
+* [Microsoft - Git branching guidance](https://learn.microsoft.com/en-us/azure/devops/repos/git/git-branching-guidance)  
+  Feature branches, a stable main branch and separate release branches. Similar to the original GitLab Flow.
+* [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)  
+  The simplest option: only the main branch and feature branches.
 
 ---
 

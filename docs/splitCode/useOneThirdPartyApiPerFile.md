@@ -35,7 +35,7 @@ const getPage = async (pageId) => {
 
 ```javascript
 // appLogger.js - Adapter for Logging
-const appLogger = winston.createLogger({ /* settings */ });
+const appLogger = pino({ /* settings */ });
 
 export default appLogger;
 ```

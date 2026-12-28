@@ -55,7 +55,8 @@ const Dropdown = ({ isOpen }: DropdownProps) => (
 * **Web** - use `content-visibility: auto`.  
   The browser skips drawing of elements until the user scrolls to them.
 * **React Native** - use `FlatList` instead of `ScrollView`.  
-  The `removeClippedSubviews` property additionally detaches elements outside the screen.
+  The `removeClippedSubviews` property additionally detaches elements outside the screen.  
+  **Attention:** it can cause [missing content](https://reactnative.dev/docs/optimizing-flatlist-configuration#removeclippedsubviews), mostly on iOS. If rows disappear, set it to `false`.
 
 ##### ✔ GOOD
 
@@ -78,7 +79,7 @@ const MessageList = ({ messages }: MessageListProps) => (
 );
 ```
 
-[MDN - content-visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility)  
+[MDN - content-visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility)  
 [React Native - FlatList](https://reactnative.dev/docs/flatlist)
 
 **Automation:** code review and instructions for code agents (`AGENTS.md`)

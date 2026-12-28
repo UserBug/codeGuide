@@ -1,6 +1,5 @@
 ## Files
 
-* [Don't use JSX extension](https://github.com/UserBug/codeGuide/tree/v3/docs/files/donTUseJsxExtension.md)
 * [Screaming Architecture](https://github.com/UserBug/codeGuide/tree/v3/docs/files/screamingArchitecture.md)
 * [Write README.md for each module](https://github.com/UserBug/codeGuide/tree/v3/docs/files/writeReadmeForEachModule.md)
 * [Self described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md)

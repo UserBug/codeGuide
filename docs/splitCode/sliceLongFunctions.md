@@ -11,7 +11,7 @@ You can choose the number that best suits your project, but the number must be h
 **Exception:** test files (`*.test.ts`, `*.test.tsx`, `*.test.js`) do not have this limit.  
 Blocks `describe` and `it` often need long preparation, which is easier to read in one place.
 
-Clean Code by [Robert C. Martin](https://en.wikipedia.org/wiki/Robert_C._Martin):
+"Clean Code" by Robert C. Martin, first edition (2008):  
 _In the eighties we used to say that a function should be no bigger than a screen-full.  
 Of course we said that at a time when VT100 screens were 24 lines by 80 columns,  
 and our editors used 4 lines for administrative purposes.  
@@ -20,6 +20,11 @@ you can fit 150 characters on a line and a 100 lines or more on a screen.
 Lines should not be 150 characters long.  
 Functions should not be 100 lines long.  
 Functions should hardly ever be 20 lines long._
+
+The number of lines is only a signal. Extract a function when its name explains the purpose better than the code itself.
+
+[Martin Fowler - Function Length](https://martinfowler.com/bliki/FunctionLength.html)  
+[Robert C. Martin and John Ousterhout - Discussion about method length](https://github.com/johnousterhout/aposd-vs-clean-code#method-length)
 
 ##### ❌ BAD
 

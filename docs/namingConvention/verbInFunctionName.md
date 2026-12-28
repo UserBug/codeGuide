@@ -17,8 +17,6 @@ This will allow you to easily distinguish it in the code and improve your unders
 Prefixes `is`, `has`, `should` and `can` are used for variables with a boolean value.  
 A function which returns this value should start with a verb: `const isActive = checkIsActive();`
 
-[Google - JS Styleguide - Naming method names](https://google.github.io/styleguide/jsguide.html#naming-method-names)
-
 ##### ❌ BAD
 
 ```typescript

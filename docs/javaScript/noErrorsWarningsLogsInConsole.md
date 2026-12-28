@@ -13,7 +13,10 @@ If the application really has to save some information, use one common **applica
 It is an adapter: one module which knows where and how messages are saved.  
 It allows you to change the logging tool, turn off messages in production and hide private data in one place.
 
-[npm - winston](https://www.npmjs.com/package/winston) (example of a logger for Node.js)
+The adapter also hides differences between tools. For example, Pino expects an error as the first argument,  
+and ignores it if it is passed after the message.
+
+[npm - pino](https://www.npmjs.com/package/pino) (example of a logger for Node.js)
 
 Related:  
 [Code Guide - Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)  

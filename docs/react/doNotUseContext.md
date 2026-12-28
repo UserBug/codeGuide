@@ -18,9 +18,9 @@ If you want change something in child Component you should set new Props to it.
 Context does not have these advantages.
 
 Official React documentation say:  
-"If you only want to avoid passing some props through many levels, component composition is often a simpler solution
-than context."  
-[reactjs.org - Before You Use Context](https://reactjs.org/docs/context.html#before-you-use-context)
+"Just because you need to pass some props several levels deep doesn’t mean you should put that information into context."  
+It recommends to start by passing props, or to extract components and pass JSX as `children` to them.  
+[react.dev - Before you use context](https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context)
 
 > After the release of React 16.3, the context became much safer.
 > Despite this, the context should be used only in

@@ -3,7 +3,7 @@
 All definitions of JavaScript classes should use PascalCase.  
 The same format is used for TypeScript types, interfaces, enums, and for React components.
 
-[Google - JS Styleguide - Naming local variable names](https://google.github.io/styleguide/jsguide.html#naming-local-variable-names)  
+[Google - TS Styleguide - Rules by identifier type](https://google.github.io/styleguide/tsguide.html#rules-by-identifier-type)  
 [Airbnb - JS Styleguide - PascalCase](https://github.com/airbnb/javascript#naming--PascalCase)
 
 Related: [Code Guide - JavaScript - Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferTypeAndInterfaceOverEnum.md)

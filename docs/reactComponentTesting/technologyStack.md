@@ -11,7 +11,7 @@ React Testing library - Provides a tool to render the component and interact wit
 https://testing-library.com/docs/react-testing-library/intro
 
 React Native Testing library - The same approach for mobile applications.  
-https://callstack.github.io/react-native-testing-library/
+https://oss.callstack.com/react-native-testing-library/
 
 Enzyme is not recommended. It does not have an official version for React 17 and newer,  
 and gives access to the internal state of components,
@@ -26,7 +26,7 @@ Playwright - Framework for End-to-End testing in different browsers.
 https://playwright.dev/
 
 Maestro - Framework for End-to-End testing of mobile applications.  
-https://maestro.mobile.dev/
+https://docs.maestro.dev/
 
 ---
 

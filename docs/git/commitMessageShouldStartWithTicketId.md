@@ -8,9 +8,9 @@ Pay attention, since all individual commits will be merged with squash,
 the commit text is not important. The engineer himself decides which text is convenient for him.    
 Example of commit: ```[OOR-76] add some component```
 
-[Automating a Ticket ID to Every Git Commit with Git Hooks](http://coderdiaries.com/automating-a-ticket-id-to-every-git-commit-with-git-hooks/)  
+[Atlassian - Git Hooks, prepare-commit-msg](https://www.atlassian.com/git/tutorials/git-hooks)  
 
-[bigbrassband.atlassian.net - Link git commits to Jira issue](https://bigbrassband.atlassian.net/wiki/spaces/GITCLOUD/pages/923238543)
+[Atlassian - Reference work items in your development spaces](https://support.atlassian.com/jira-software-cloud/docs/reference-issues-in-your-development-work/)
 
 Related: [Code Guide - Git - Feature branch name should start with type and ticket id](https://github.com/UserBug/codeGuide/tree/v3/docs/git/featureBranchNameShouldStartWithTicketId.md)
 

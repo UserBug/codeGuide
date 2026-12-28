@@ -12,7 +12,7 @@ In queries "undefined" and "null" have different meanings:
 - "undefined" - Value not set
 - "null" - The value is set as void
 
-[MDN Web Docs - null](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/null)  
+[MDN Web Docs - null](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null)  
 [eslint - init-declarations](https://eslint.org/docs/latest/rules/init-declarations)
 
 Combination of:  

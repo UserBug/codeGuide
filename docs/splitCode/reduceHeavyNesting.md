@@ -12,7 +12,8 @@ It is recommended to allow only 3 levels of nesting:
 * Use guard clauses: check wrong conditions at the beginning of the function and stop it immediately.
 * Use array methods (`filter`, `map`, `forEach`) instead of loops.
 
-[W3.org - Avoid heavy nesting](https://www.w3.org/wiki/JavaScript_best_practices#Avoid_heavy_nesting)
+[SonarSource - 5 Code Quality Tips for Reducing Cognitive Complexity](https://www.sonarsource.com/blog/5-clean-code-tips-for-reducing-cognitive-complexity/)  
+[Martin Fowler - Replace Nested Conditional with Guard Clauses](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html)
 
 ##### ❌ BAD
 
@@ -65,7 +66,7 @@ const processOrders = ({ orders }: { orders: Order[] }) => {
 [eslint - max-depth](https://eslint.org/docs/latest/rules/max-depth)  
 [eslint - complexity](https://eslint.org/docs/latest/rules/complexity)
 
-Related: [Code Guide - JavaScript - Prefer single return](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferSingleReturn.md)
+Related: [Code Guide - JavaScript - Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/returnEarly.md)
 
 ---
 

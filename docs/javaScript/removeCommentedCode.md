@@ -30,7 +30,8 @@ const formatNames = (names: string[]) => (
 "sonarjs/no-commented-code": "error",
 ```
 
-[eslint-plugin-sonarjs](https://www.npmjs.com/package/eslint-plugin-sonarjs)
+[eslint-plugin-sonarjs](https://www.npmjs.com/package/eslint-plugin-sonarjs)  
+[eslint-plugin-sonarjs - list of rules](https://github.com/SonarSource/SonarJS/blob/master/packages/analysis/src/jsts/rules/README.md)
 
 ---
 

@@ -48,7 +48,6 @@ priority over this file.
 - No barrel files (`export * from`, `export { … } from`). Import directly from
   the source file, also for large libraries: `@mui/material/Button`.
 - Treat import paths as case-sensitive.
-- Use `.tsx` only for files with JSX. Never use `.jsx`.
 
 ## Module README.md
 
@@ -100,8 +99,8 @@ priority over this file.
 - More than one argument: use one destructured object. Accept only the fields
   the function needs.
 - Destructure one level at a time. Use `?.` for deep paths.
-- Use a single return. Guard clauses are allowed only at the beginning of the
-  function.
+- Return early: check conditions at the beginning of the function, and return
+  immediately if no calculations are needed.
 - Initialize empty variables and properties with `null`, not `undefined`.
 - Always use semicolons.
 - In classes, use public fields and arrow methods. Add a constructor only when
@@ -198,7 +197,8 @@ priority over this file.
 - Set `data-testid` (Web) or `testID` (Native) on the root element of each
   component. Default value is the component name. Inner elements:
   `UserCardSaveButton`.
-- Find elements by test id, not by CSS classes or markup structure.
+- Find elements at least by test id. Role or label is better, if the element has
+  a stable one. Never use CSS classes or markup structure.
 
 ## Exceptions
 
