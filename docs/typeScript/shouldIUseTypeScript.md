@@ -4,10 +4,11 @@
 
 ##### ✔ Advantages of TypeScript:
 
+* Helps code agents understand how the code behaves and connect modules correctly in the code they generate.
 * Finds many errors at the time of writing code, before the code is started.
 * Describes the contract of each function and component: which arguments it needs and what it returns.
 * Makes refactoring safer, because the compiler shows all places that should be changed.
-* Gives accurate suggestions to code editors and code agents.
+* Gives accurate suggestions in code editors.
 * Allows ESLint to find more errors, for example, unhandled promises.
 * Most popular tools support it. Node.js 22.18 and newer can run TypeScript files directly,
   if they contain only types that can be simply removed (for example, without `enum`).
