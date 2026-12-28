@@ -1,18 +1,18 @@
-## React - Reduce functions re-creation
+## React - Reduce function re-creation
 
-In body of Functional Component each function, object and array will be created again during render.  
+In the body of a functional component, each function, object, and array is created again during each render.  
 React compares props by reference, so a new object is always different, even if its content is the same.  
-As a result, memorized child components will render again without a need.
+As a result, memoized child components will render again without a need.
 
 * **Static data and functions** - move them outside the component.
-* **Handlers** which depend on props or state - use `useCallback`.
-* **Objects and arrays** which depend on props or state - use `useMemo`.
-* Do not create functions which return markup (render props) inside functional components.
+* **Handlers** that depend on props or state - use `useCallback`.
+* **Objects and arrays** that depend on props or state - use `useMemo`.
+* Do not create functions that return markup (render props) inside functional components.
 
 [react.dev - useCallback](https://react.dev/reference/react/useCallback)  
 [react.dev - useMemo](https://react.dev/reference/react/useMemo)
 
-Related: [Code Guide - React - Memorize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
+Related: [Code Guide - React - Memoize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
 
 ##### ❌ BAD
 
@@ -70,4 +70,4 @@ const RoleSelect = ({ userId, onSelect }: RoleSelectProps) => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

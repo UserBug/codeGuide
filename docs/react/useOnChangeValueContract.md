@@ -1,13 +1,13 @@
 ## React - Use onChange/value contract
 
-Interfaces should be standardized, use properties “onChange” and “value” for the controlled components.  
-Using standard names for the properties of the controlled components helps to better understand their purpose,  
-eliminates duplicates and zoo of property names.  
-For components working with complex entities,
-it is better to specify the form of this entity and return it all in the method “onChange”.
+Interfaces should be standardized: use the “onChange” and “value” properties for controlled components.  
+Standard property names help to better understand the purpose of these properties  
+and prevent a situation where the same property has many different names.  
+For components that work with complex entities,
+it is better to describe the shape of the entity and return the whole entity in “onChange”.
 
-* Data schema of the “value” must be the same as the data schema returned from “onChange” handler.
-* You should put to “value” only data which is the result of User actions or can be changed by the User.
+* The data schema of “value” must be the same as the data schema that “onChange” returns.
+* Put into “value” only data that is the result of user actions or can be changed by the user.
 
 Related:  
 [Code Guide - React - Components must have typed props](https://github.com/UserBug/codeGuide/tree/v3/docs/react/componentsMustHaveTypedProps.md)  
@@ -44,7 +44,7 @@ type EditableProduct = {
 };
 
 type ProductEditorProps = {
-  productType: string; // User cant change productType
+  productType: string; // User cannot change productType
   value: EditableProduct;
   onChange: (value: EditableProduct) => void;
 };
@@ -57,4 +57,4 @@ type ProductEditorProps = {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

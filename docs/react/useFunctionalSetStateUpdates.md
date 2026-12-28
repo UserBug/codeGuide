@@ -5,9 +5,9 @@ If the new state depends on the current state, pass a function to the state sett
 If a handler reads the state variable directly, it creates two problems:
 
 * The handler depends on the state and is created again after each change.  
-  As a result, memorized child components render again.
+  As a result, memoized child components render again.
 * The handler can use an outdated value of the state (**stale closure**),  
-  for example after an asynchronous operation or if the dependency was forgotten.
+  for example, after an asynchronous operation or if the dependency was forgotten.
 
 [react.dev - Updating state based on the previous state](https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state)
 
@@ -17,7 +17,7 @@ If a handler reads the state variable directly, it creates two problems:
 const TodoList = () => {
   const [stateTodos, setStateTodos] = useState<Todo[]>([]);
 
-  // Is created again each time when "stateTodos" is changed
+  // Is created again each time "stateTodos" changes
   const handleAdd = useCallback((todo: Todo) => {
     setStateTodos([...stateTodos, todo]);
   }, [stateTodos]);
@@ -65,7 +65,7 @@ const TodoList = () => {
 
 **Automation:** ESLint, see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
 
-Related: [Code Guide - React - Reduce functions re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
+Related: [Code Guide - React - Reduce function re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
 
 ---
 
@@ -74,4 +74,4 @@ Related: [Code Guide - React - Reduce functions re-creation](https://github.com/
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

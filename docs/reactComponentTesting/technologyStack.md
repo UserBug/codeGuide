@@ -2,7 +2,7 @@
 
 ##### Test runner
 
-Jest - Allows to run and check test results. Created by Facebook.  
+Jest - Allows you to run tests and check their results. Created by Facebook.  
 https://jestjs.io/
 
 ##### Unit tests for React Components
@@ -15,9 +15,9 @@ https://oss.callstack.com/react-native-testing-library/
 
 Enzyme is not recommended. It does not have an official version for React 17 and newer,  
 and gives access to the internal state of components,
-which contradicts the rule [Test as “black box”](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/testAsBlackBox.md).
+which contradicts the rule [Test as a “black box”](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/testAsBlackBox.md).
 
-##### End to End (Functional) testing of React Components
+##### End-to-End (Functional) testing of React Components
 
 Cypress - Framework for End-to-End testing of React Applications.  
 https://www.cypress.io/
@@ -35,4 +35,4 @@ https://docs.maestro.dev/
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

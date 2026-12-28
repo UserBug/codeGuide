@@ -2,7 +2,7 @@
 
 The way you hide and show elements affects the speed of the page and memory usage.
 
-### Large components which are toggled often
+### Large components that are toggled often
 
 For example: menus, tabs, modal windows.  
 Conditional rendering (`isOpen ? <Menu /> : null`) removes the component and creates it again each time.  
@@ -53,7 +53,7 @@ const Dropdown = ({ isOpen }: DropdownProps) => (
 ### Long lists
 
 * **Web** - use `content-visibility: auto`.  
-  The browser skips drawing of elements until the user scrolls to them.
+  The browser skips drawing elements until the user scrolls to them.
 * **React Native** - use `FlatList` instead of `ScrollView`.  
   The `removeClippedSubviews` property additionally detaches elements outside the screen.  
   **Attention:** it can cause [missing content](https://reactnative.dev/docs/optimizing-flatlist-configuration#removeclippedsubviews), mostly on iOS. If rows disappear, set it to `false`.
@@ -93,4 +93,4 @@ Related: [Code Guide - Styles - Do not use inline styles](https://github.com/Use
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

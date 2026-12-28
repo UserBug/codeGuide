@@ -1,6 +1,6 @@
 ## Async - Prevent waterfall chains
 
-**Waterfall** is a chain of operations, where each one waits for the previous one without a real need.
+**Waterfall** is a chain of operations where each one waits for the previous one without a real need.
 
 * Start independent operations immediately, even if you need their results later.
 * Wait for independent operations together with the help of `Promise.all`.
@@ -52,4 +52,4 @@ Related: [Code Guide - Async - Avoid await in loop](https://github.com/UserBug/c
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

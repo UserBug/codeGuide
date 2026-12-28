@@ -1,17 +1,17 @@
 ## React - Use useRef for transient values
 
-**Transient value** is a value which changes very often and is not needed to build the markup,  
-for example mouse position, scroll position or timer ID.  
+A **transient value** is a value that changes very often and is not needed to build the markup,  
+for example, mouse position, scroll position or timer ID.  
 Store such values in `useRef` instead of `useState`.
 
 Each change of the state starts a new render of the component.  
-For events like `mousemove` or `scroll` it can happen many times per second and make the page slow.  
-Change of a ref does not start a render.
+For events like `mousemove` or `scroll`, it can happen many times per second and make the page slow.  
+Changing a ref does not start a render.
 
 Use `useRef` for:
 
-* Values which change very often (animation, coordinates).
-* Values which are used only inside handlers (timer ID, flags).
+* Values that change very often (animation, coordinates).
+* Values that are used only inside handlers (timer ID, flags).
 * Direct changes of a DOM element, when a render on each change is too slow.
 
 If the user should see the value in the markup, use `useState`.  
@@ -70,4 +70,4 @@ Related: [Code Guide - React - Naming template for useState, useRef, useContext]
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

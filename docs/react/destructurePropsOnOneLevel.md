@@ -6,7 +6,7 @@ Take them by name in the first line, in the same way as in any other function:
 
 Benefits:
 
-* The first line shows all data which the component receives from outside.
+* The first line shows all data that the component receives from outside.
 * Default values are set in the same place. React 19 does not support `defaultProps` in functional components.
 * Dependencies of hooks become exact: `[onChange]` instead of `[props]`.
 * It is easy to see that the component has too many props and should be divided.
@@ -59,7 +59,7 @@ const CountButton = ({ label = translate('COUNT'), onChange }: CountButtonProps)
 ```
 
 **Automation:** ESLint, nested destructuring is checked by the configuration from
-[Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)
+[Avoid nested destructuring](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)
 
 ---
 
@@ -68,4 +68,4 @@ const CountButton = ({ label = translate('COUNT'), onChange }: CountButtonProps)
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

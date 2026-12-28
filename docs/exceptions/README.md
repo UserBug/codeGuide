@@ -11,9 +11,9 @@ This document describes what to do in such situations, so that each exception is
 
 ### Bypass an ESLint rule for a valid reason
 
-`eslint-disable` is allowed only in rare cases, when a rule can not be met because of external limits.  
+`eslint-disable` is allowed only in rare cases, when a rule cannot be met because of external limits.  
 Follow the requirements from
-[Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md#disable-a-rule-only-as-an-exception):  
+[Respect all ESLint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md#disable-a-rule-only-as-an-exception):  
 one specific rule, the smallest part of the code, and an explanation.
 
 For example, an external API requires names in snake_case, but our rule requires camelCase.
@@ -39,9 +39,9 @@ Create one [adapter](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode
 
 ### Handle large blocks of legacy code
 
-Sometimes you need to change only a couple of lines in an old file,  
-which already breaks the rules (for example, a file of more than 400 lines or a function of more than 100 lines).  
-Full refactoring of this file is usually out of scope of the current task.
+Sometimes you need to change only a couple of lines in an old file  
+that already breaks the rules (for example, a file of more than 400 lines or a function of more than 100 lines).  
+Full refactoring of this file is usually outside the scope of the current task.
 
 In this case, document the technical debt and create a plan to fix it:
 
@@ -50,7 +50,7 @@ In this case, document the technical debt and create a plan to fix it:
 2. **Add the path** of each affected file to the description of the ticket.
 3. **Add labels** to the ticket, for example `refactor` and `techdebt`.
 4. **Add a TODO and an ignore** to the code: the [TODO](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/todoTemplate.md)
-   contains your full name and ID of the new ticket, the ignore contains the reason.
+   contains your full name and the ID of the new ticket, and the ignore contains the reason.
 
 This exception is only for existing code. New files and functions should follow the rules from the beginning.
 
@@ -73,4 +73,4 @@ Related: [Code Guide - The spirit of the law is above the letter](https://github
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

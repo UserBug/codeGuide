@@ -3,14 +3,14 @@
 * **Web (React)** - use `data-testid`.
 * **Mobile (React Native)** - use `testID`.
 
-Default value should be the same as the name of the component.  
+The default value should be the same as the name of the component.  
 Names of important elements inside should start with the name of the component, for example `UserCardSaveButton`.
 
-This practice will allow you:
+This practice allows you to:
 
-* To easily distinguish component blocks in html during debugging.
-* To search for elements only inside one component, for example the "Save" button inside of "UserCard".
-* To make End to End testing more stable, because tests do not depend on CSS classes and markup.
+* Easily distinguish component blocks in HTML during debugging.
+* Search for elements only inside one component, for example, the "Save" button inside "UserCard".
+* Make End-to-End testing more stable, because tests do not depend on CSS classes and markup.
 
 [testing-library - ByTestId](https://testing-library.com/docs/queries/bytestid/)
 
@@ -61,4 +61,4 @@ Related: [Code Guide - React - Keep Web and Native interfaces identical](https:/
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

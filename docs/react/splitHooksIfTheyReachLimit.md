@@ -1,10 +1,10 @@
-## React - Split Hooks if they reach limit
+## React - Split Hooks if they reach the limit
 
 Signs that the hook should be divided into several parts:
 
-* Has more than 3 arguments (or more than 3 fields in the object with named arguments)
-* Imports more than 4 files
-* Contains over 100 lines of code. Hook is a function, so it has the same limit as other functions.
+* It has more than 3 arguments (or more than 3 fields in the object with named arguments).
+* It imports more than 4 files.
+* It contains more than 100 lines of code. A hook is a function, so it has the same limit as other functions.
 
 ##### ❌ BAD
 
@@ -41,4 +41,4 @@ Related: [Code Guide - Split Code - Slice Long Functions](https://github.com/Use
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

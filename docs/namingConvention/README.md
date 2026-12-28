@@ -1,8 +1,8 @@
 ## Naming convention
 
 * [Use descriptive names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/useDescriptiveNames.md)
-* [Minimal length of names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/minimalLengthOfNames.md)
-* [Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
+* [Minimum length of names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/minimalLengthOfNames.md)
+* [Self-documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
 * [Variables, functions, CSS classes](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/variablesFunctionsCssClasses.md)
 * [TypeScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/typeScriptClasses.md)
 * [Global constants](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/constants.md)
@@ -70,4 +70,4 @@ This rule needs [type information](https://typescript-eslint.io/getting-started/
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

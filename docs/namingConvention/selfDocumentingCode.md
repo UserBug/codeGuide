@@ -1,4 +1,4 @@
-## Naming convention - Self documenting code
+## Naming convention - Self-documenting code
 
 Code should be understandable without external documentation or comments.
 
@@ -55,4 +55,4 @@ const calculateActiveRevenueWithTax = ({ transactions, taxRate }: RevenueParams)
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

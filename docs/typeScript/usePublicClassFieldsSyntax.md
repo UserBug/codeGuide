@@ -3,8 +3,10 @@
 Use the constructor only when necessary,  
 otherwise define public properties and methods in the class body.
 
-* Reduce amount of code
-* Autobinding
+Benefits:
+
+* Less code
+* Methods are automatically bound to `this`
 
 [react.dev - Component constructor](https://react.dev/reference/react/Component#constructor)  
 [MDN - Public class fields](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields)
@@ -45,4 +47,4 @@ class Basket {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

@@ -1,6 +1,6 @@
 ## TypeScript - Use only English in code
 
-To display the text in a local language, use the function translator.
+To display text in a local language, use a translation function.
 
 Benefits:
 
@@ -14,7 +14,7 @@ Benefits:
 
 ```typescript
 /**
- * Показать ошибку если страница недоступна
+ * Показати помилку, якщо сторінка недоступна
  */
 const renderAlert = () => (
         'الصفحة المطلوبة غير متاحة'
@@ -29,7 +29,7 @@ const renderWarning = () => (
 
 ```typescript
 /**
- * Show error if page not available
+ * Show an error if the page is not available
  */
 const renderAlert = () => (
         translate('ERROR_PAGE_NOT_AVAILABLE')
@@ -47,4 +47,4 @@ const renderWarning = () => (
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

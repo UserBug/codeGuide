@@ -2,27 +2,27 @@
 
 ### Basic Foundation
 
-Any branching strategies or approaches adopted in the repository should extend from the Basic Foundation:
+Any branching strategies or approaches adopted in the repository should extend the Basic Foundation:
 
 #### Commit often and push frequently
 
-* Help roll back to a specific good point in time
-* Helps share work to: test, get feedback, identify dependencies.
-* Provides context  
+* Helps to roll back to a specific working version.
+* Helps to share work in order to test it, get feedback, and identify dependencies.
+* Provides context.  
   [GitHub - Commit and push your changes](https://docs.github.com/en/get-started/using-github/github-flow#make-changes)
 
-#### Feature branch serves the engineer.
+#### A feature branch serves the engineer
 
-* It can contain any raw and not ready-made code
-* It is not stable and can be changed or deleted by the engineer at any time
+* It can contain any raw and unfinished code.
+* It is not stable and can be changed or deleted by the engineer at any time.
 * Internal commits should primarily help the engineer.
 
-#### Pull request is a confirmation from the engineer that everything is ready.
+#### A Pull Request is a confirmation from the engineer that everything is ready
 
-* Acceptance criteria met
-* Definition of Done met
-* Tests completed successfully
-* The engineer is ready to receive feedback from the reviewers
+* The acceptance criteria are met.
+* The Definition of Done is met.
+* All tests have passed.
+* The engineer is ready to receive feedback from the reviewers.
 
 #### The main branch of the project should always be tested and stable
 
@@ -40,17 +40,17 @@ Any branching strategies or approaches adopted in the repository should extend f
 ### Feature branch recommendations
 
 * Should have a short life.
-* Should contain only one Feature.
-* Should represent changes from one and only one engineer.
-* Should frequently pull changes from main branch.
-* Should squash all commits before merged into main branch.
-* Should be removed after they are merged into main branch.
+* Should contain only one feature.
+* Should contain changes from only one engineer.
+* Should frequently pull changes from the main branch.
+* Should have all its commits squashed before it is merged into the main branch.
+* Should be removed after it is merged into the main branch.
 
 ---
 
 ### Other rules
 
-* [Feature branch name should start with type and ticket id](https://github.com/UserBug/codeGuide/tree/v3/docs/git/featureBranchNameShouldStartWithTicketId.md) 
+* [Feature branch name should start with type and ticket ID](https://github.com/UserBug/codeGuide/tree/v3/docs/git/featureBranchNameShouldStartWithTicketId.md) 
 * [Commit message should start with ticket ID](https://github.com/UserBug/codeGuide/tree/v3/docs/git/commitMessageShouldStartWithTicketId.md)  
 * [Recommended workflow for Feature](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForFeature.md)  
 * [Recommended workflow for Integration](https://github.com/UserBug/codeGuide/tree/v3/docs/git/recommendedWorkflowForIntegration.md)  
@@ -60,4 +60,4 @@ Any branching strategies or approaches adopted in the repository should extend f
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)  
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

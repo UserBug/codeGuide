@@ -1,12 +1,12 @@
 ## Split Code - Slice Long Functions
 
-Long functions most often indicate the presence of a sequence of
-[Imperative programming](https://en.wikipedia.org/wiki/Imperative_programming) in them,  
-it can be difficult to understand the long chain of sequential instructions.
+Long functions usually contain many sequential instructions
+([Imperative programming](https://en.wikipedia.org/wiki/Imperative_programming)).  
+It can be difficult to understand a long chain of such instructions.
 It is recommended to separate sequential instructions into logical blocks  
-and bring them into separate functions.  
+and move them into separate functions.  
 The maximum length of a function is 100 lines, but most functions should be much shorter.  
-You can choose the number that best suits your project, but the number must be hard-defined.
+You can choose the number that best suits your project, but the number must be fixed.
 
 **Exception:** test files (`*.test.ts`, `*.test.tsx`) do not have this limit.  
 Blocks `describe` and `it` often need long preparation, which is easier to read in one place.
@@ -104,4 +104,4 @@ Related: [Code Guide - Exceptions - Handle large blocks of legacy code](https://
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

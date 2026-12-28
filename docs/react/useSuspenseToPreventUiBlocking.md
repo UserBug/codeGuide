@@ -1,7 +1,7 @@
 ## React - Use Suspense to prevent UI blocking
 
 If a page waits for all data before it returns the markup, the user sees an empty screen.  
-Move loading of data to a small component and wrap it in `Suspense`.  
+Move the loading of data to a small component and wrap it in `Suspense`.  
 The user immediately sees the page, and only one part of it shows that data is loading.
 
 Do not use this approach if:
@@ -12,7 +12,7 @@ Do not use this approach if:
 
 The example below uses asynchronous components.  
 They work only on the server (React Server Components, for example in Next.js).  
-In the browser, use a library which supports `Suspense`, or [lazy](https://react.dev/reference/react/lazy) components.
+In the browser, use a library that supports `Suspense`, or [lazy](https://react.dev/reference/react/lazy) components.
 
 [react.dev - Suspense](https://react.dev/reference/react/Suspense)
 
@@ -60,4 +60,4 @@ Related: [Code Guide - Async - Prevent waterfall chains](https://github.com/User
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

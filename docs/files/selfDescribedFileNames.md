@@ -1,22 +1,22 @@
-## Files - Self described file names
+## Files - Self-described file names
 
-All files and folders should have names that describe content.
+All files and folders should have names that describe their content.
 
 ✔ For example:
 
-* If the file contains a list of constants which is exported, use the name "constants.ts".
-* If there is some helper function which is exported by default, the file should have a name like the name of this
+* If the file contains a list of exported constants, use the name "constants.ts".
+* If the file exports a helper function by default, give the file the same name as this
   function ("calculateTaxAmount.ts").
-* File which export by default TypeScript Class or React component should be named as this Class or component  
+* A file that exports a TypeScript class or a React component by default should have the name of this class or component,  
   with the first letter in uppercase ("UserSession.ts", "UserCard.tsx").
 
 ❌ Don't use common words like:
 
-* "module" (use name of this module),
-* "utils" (use name of the function, such files quickly collect unrelated code),
-* "class" (use name of the class),
-* "hoc" (use name of the higher-order component),
-* "middleware" (use type of middleware or what it do)
+* "module" (use the name of this module),
+* "utils" (use the name of the function, because such files quickly collect unrelated code),
+* "class" (use the name of the class),
+* "hoc" (use the name of the higher-order component),
+* "middleware" (use the type of middleware or what it does).
 
 ##### ❌ BAD
 
@@ -57,4 +57,4 @@ loggingMiddleware.ts
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

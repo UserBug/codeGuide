@@ -2,9 +2,9 @@
 
 A program of any complexity will most likely need to manage several asynchronous operations at various levels of
 concurrency.  
-A common pitfall that is easy to fall into is nesting callbacks, which makes:
+A common mistake is nesting callbacks, which causes these problems:
 
-* Difficult to read code
+* The code is difficult to read.
 * It is difficult to understand from which level data is taken through closures.
 
 Therefore, it is recommended to allow only 1 level of nesting.
@@ -20,15 +20,15 @@ Deeper nesting can be fixed by:
 const addHandlers = (elements: HTMLElement[]) => {
     // Root level
     elements.forEach((element) => {
-        // Nested callback - 1 level
+        // Nested callback - level 1
         const pageId = element.getAttribute('pageId') ?? '';
         element.addEventListener('click', () => {
-            // Nested callback - 2 level
+            // Nested callback - level 2
             getPageText(pageId).then((text) => {
-                // Nested callback - 3 level
+                // Nested callback - level 3
                 renderPageText({pageId, text});
             }).catch((pageError) => {
-                // Nested callback - 3 level
+                // Nested callback - level 3
                 appLogger.error(`Page ${pageId} is not loaded`, pageError);
             });
         });
@@ -48,7 +48,7 @@ const showPage = async (pageId: string) => {
 const createShowPageHandler = (pageId: string) => () => {
     // Function created by a Higher-order function
     showPage(pageId).catch((pageError) => {
-        // Nested callback - 1 level
+        // Nested callback - level 1
         appLogger.error(new Error(`Page ${pageId} is not loaded`, {cause: pageError}));
     });
 };
@@ -56,7 +56,7 @@ const createShowPageHandler = (pageId: string) => () => {
 const addHandlers = (elements: HTMLElement[]) => {
     // Root level
     elements.forEach((element) => {
-        // Nested callback - 1 level
+        // Nested callback - level 1
         const pageId = element.getAttribute('pageId') ?? '';
         element.addEventListener('click', createShowPageHandler(pageId));
     });
@@ -84,4 +84,4 @@ Related: [Code Guide - TypeScript - Prefer Promise](https://github.com/UserBug/c
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

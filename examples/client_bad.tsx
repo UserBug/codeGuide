@@ -4,13 +4,13 @@
 // [ESLint] - the problem is found by eslint.config.mjs
 // [Review] - the problem can be found only during code review
 //
-// [ESLint] Self described file names: the name of the file is in snake_case
-// [Review] Store hooks in separated files: hooks and components are in one file
+// [ESLint] Self-described file names: the name of the file is in snake_case
+// [Review] Store hooks in separate files: hooks and components are in one file
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 // [ESLint] Separate exports: circular import, common_bad.ts also imports this file
 import { getCountries, saveOrders } from "./common_bad";
-// The packages below are not installed, so ESLint also reports that these imports can not be resolved
+// The packages below are not installed, so ESLint also reports that these imports cannot be resolved
 // [ESLint] Avoid barrel files: the import loads the whole library
 import { Button } from "@mui/material";
 // [ESLint] Avoid Redux "connect"
@@ -28,7 +28,7 @@ export const PAGE_TITLE = "Orders";
 const ThemeContext = createContext("light");
 
 // [ESLint] Colors should be specified without opacity
-// [Review] Use css variables. Variables from generic to specific: the color is written directly in the code
+// [Review] Use CSS variables. Variables from generic to specific: the color is written directly in the code
 const SHADOW_COLOR = "rgba(0, 0, 0, 0.5)";
 
 // [Review] Save only plain serializable objects in Redux: Date, Map, and a function
@@ -49,7 +49,7 @@ type CountInputProps = {
 // [ESLint] Destructure props on one level: "props" is not destructured
 // [ESLint] Root element of each component should have "data-testid"
 export const CountInput = (props: CountInputProps) => (
-  // [ESLint] Reduce functions re-creation: the function is created on each render
+  // [ESLint] Reduce function re-creation: the function is created on each render
   <input value={props.count} onChange={(event) => props.onCountUpdated(event.target.value)} />
 );
 
@@ -59,17 +59,17 @@ export const OrderCardNative = ({ orderItem }: any) => <div data-testid="OrderCa
 
 OrderCardNative.propTypes = {};
 
-// [ESLint] Avoid nested destruction
+// [ESLint] Avoid nested destructuring
 export const OrderCard = ({ order: { id, price } }: any) => (
   // [ESLint] Do not use inline styles
-  // [ESLint] Reduce functions re-creation: the object is created on each render
+  // [ESLint] Reduce function re-creation: the object is created on each render
   <div style={{ boxShadow: SHADOW_COLOR }}>
     {id}
     {price}
   </div>
 );
 
-// [Review] Memorize large components: the table is slow, but it renders again after each change of the parent
+// [Review] Memoize large components: the table is slow, but it renders again after each change of the parent
 export const CountriesTable = ({ codes }: any) => (
   <table data-testid="CountriesTable">
     <tbody>
@@ -98,7 +98,7 @@ const OrdersPage = ({ userId, isRtl }: any) => {
       .catch(() => null);
   }, []);
 
-  // [ESLint] Basics of React Hooks: the hook is called inside of a condition
+  // [ESLint] Basics of React Hooks: the hook is called inside a condition
   if (isRtl) {
     useEffect(() => {
       document.title = PAGE_TITLE;
@@ -128,7 +128,7 @@ const OrdersPage = ({ userId, isRtl }: any) => {
   }
 
   return (
-    // [Review] Use global class .RTL and .LTR: the direction is a condition in the markup
+    // [Review] Use global classes .RTL and .LTR: the direction is a condition in the markup
     // [Review] Variables, functions, CSS classes: the class should be "ordersPage"
     <div className={isRtl ? "Orders_Page_RTL" : "Orders_Page"}>
       {/* [Review] Avoid useless nesting: two elements without a purpose */}
@@ -142,7 +142,7 @@ const OrdersPage = ({ userId, isRtl }: any) => {
       <button type="button" onClick={handleSaveClick}>Save</button>
       <Button onClick={handleAddClick}>Add</Button>
       <CountInput count={count} onCountUpdated={(nextCount) => updateCount(Number(nextCount))} />
-      {/* [ESLint] Reduce functions re-creation: the array is created on each render */}
+      {/* [ESLint] Reduce function re-creation: the array is created on each render */}
       <CountriesTable codes={["DE", "AT"]} />
       <button type="button" onClick={() => setStateIsMenuOpen(!stateIsMenuOpen)}>{theme}</button>
       {/* [Review] Optimize visibility and rendering: a large menu is created again after each click */}
@@ -156,7 +156,7 @@ const OrdersPage = ({ userId, isRtl }: any) => {
 
 export const renderForTest = () => shallow(<OrdersPage />);
 
-// [ESLint] Self described file names: the default export has a different name than the file
+// [ESLint] Self-described file names: the default export has a different name than the file
 export default OrdersPage;
 
 // [ESLint] Avoid Redux "connect": this is not a page

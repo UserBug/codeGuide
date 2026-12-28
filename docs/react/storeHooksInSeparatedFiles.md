@@ -1,16 +1,17 @@
-## React - Store hooks in separated files
+## React - Store hooks in separate files
 
-All Hooks should be implemented as independent functions and files.  
-What benefits from it:
+All hooks should be implemented as independent functions in separate files.
 
-* The size of the component has been reduced, which increases its readability.
+Benefits:
+
+* The component becomes smaller and easier to read.
 * Component logic is divided into clear blocks with human-readable names.
-* All dependencies of each logic block are clearly distinguished,  
-  hidden closures become explicit arguments.
-* With the increase in business logic, each hook can be independently scaled.
-* Initially declares the hook as a block of logic that can be reused.
-* Such an implementation is a declarative programming approach that  
-  helps to separate actions from their implementation practices.
+* All dependencies of each logic block are clearly visible,  
+  and hidden closures become explicit arguments.
+* When business logic grows, each hook can be extended independently.
+* From the beginning, the hook is a block of logic that can be reused.
+* This is a declarative programming approach.  
+  It helps to separate actions from the details of their implementation.
 
 Related: [Code Guide - Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)
 
@@ -75,4 +76,4 @@ export default UserProfile;
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

@@ -1,10 +1,10 @@
 ## TypeScript - Use named arguments
 
-If function accept more than one argument use destructuring: pass one object and take its fields by name.
+If a function accepts more than one argument, use destructuring: pass one object and take its fields by name.
 
 Benefits:
 
-* Eliminates dependence on order of arguments
+* The order of arguments is not important
 * Arguments become named
 * The function shows exactly which fields it needs
 
@@ -12,7 +12,7 @@ Do not pass a large object if the function needs only two of its fields.
 See [Interface Segregation Principle](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#interface-segregation-principle).
 
 Related:  
-[Code Guide - TypeScript - Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)  
+[Code Guide - TypeScript - Avoid nested destructuring](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)  
 [Code Guide - React - Destructure props on one level](https://github.com/UserBug/codeGuide/tree/v3/docs/react/destructurePropsOnOneLevel.md)
 
 ##### ❌ BAD
@@ -65,4 +65,4 @@ Callbacks like `reduce((sum, price) => sum + price)` are allowed, because their 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

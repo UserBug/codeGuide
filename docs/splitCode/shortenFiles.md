@@ -1,16 +1,16 @@
 ## Split Code - Shorten Files
 
 Imagine a project in which all the source code is compiled into one file of 25,000 lines.  
-This will make it very difficult:
+This will make it very difficult to:
 
 * Understand the logic
-* Administer the dependencies
+* Manage the dependencies
 * Identify exit points
-* Independently work as a multi-engineer and do PR reviews
+* Work in parallel with other engineers and review Pull Requests
 
-The number of lines of code can serve as a trigger for the need to split a file.  
+The number of lines of code can show that a file needs to be split.  
 It is recommended to shorten files to a maximum length of 400 lines.  
-You can choose the number that best suits your project, but the number must be hard-defined.
+You can choose the number that best suits your project, but the number must be fixed.
 
 To do this, you can turn larger files into folders,  
 moving all independent functions into new small files.
@@ -108,4 +108,4 @@ Related:
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

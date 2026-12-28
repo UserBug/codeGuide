@@ -1,4 +1,4 @@
-## React Component testing - Test as “black box”
+## React Component testing - Test as a “black box”
 
 Components should be tested using the “Black Box” method.  
 This means that a test uses only the public interface of the component and does not know how it works inside.
@@ -9,14 +9,14 @@ This means that a test uses only the public interface of the component and does 
 
 __We should not:__
 
-* Check or change internal state of the component.
+* Check or change the internal state of the component.
 * Call internal methods of the component.
 * Search for elements by the structure of the markup.
 
-If in the future the internal implementation of the component changes  
+If the internal implementation of the component changes in the future  
 (for example, `useState` is replaced with `useReducer`),  
-but it will still correspond to the interface used in the  
-application - the tests will be executed successfully.
+but the component still has the same public interface,  
+the tests will pass.
 
 [Testing implementation details is a recipe for disaster](https://kentcdodds.com/blog/testing-implementation-details)  
 [testing-library - Guiding Principles](https://testing-library.com/docs/guiding-principles)
@@ -27,7 +27,7 @@ Related: [Code Guide - Software engineering principles - Black Box Testing](http
 
 ```tsx
 describe('Accordion', () => {
-  it('opens after change of the state', () => {
+  it('opens after a change of the state', () => {
     const accordion = shallow(<Accordion title="Details" />);
 
     accordion.instance().toggleOpen();
@@ -41,7 +41,7 @@ describe('Accordion', () => {
 
 ```tsx
 describe('Accordion', () => {
-  it('opens after click on the header', async () => {
+  it('opens after a click on the header', async () => {
     render(<Accordion title="Details">Hidden content</Accordion>);
     expect(screen.queryByText('Hidden content')).not.toBeInTheDocument();
 
@@ -67,4 +67,4 @@ describe('Accordion', () => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

@@ -46,4 +46,4 @@ Related: [Code Guide - Split Code - Reduce Heavy nesting](https://github.com/Use
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

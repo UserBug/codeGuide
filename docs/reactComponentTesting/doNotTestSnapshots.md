@@ -1,8 +1,8 @@
 ## React Component testing - Do not test Snapshots
 
-Comparing the two parts of the markup can only reveal that they are not the same.  
-In most cases, the user doesn't care about the markup. is it ```<div>``` or ```<span>```.  
-First of all, tests should check the correctness of behavior and logic of interaction with components.  
+Comparing two versions of the markup can only show that they are not the same.  
+In most cases, the user doesn't care if the markup contains ```<div>``` or ```<span>```.  
+First of all, tests should check that components behave correctly and react correctly to user actions.  
 Tests based on Snapshots will fail if a minor change is made,  
 although the behavior of the component remains correct.
 
@@ -21,7 +21,7 @@ describe('Counter', () => {
 
 ```tsx
 describe('Counter', () => {
-  it('increases the value after click', () => {
+  it('increases the value after a click', () => {
     render(<Counter />);
 
     fireEvent.click(screen.getByTestId('CounterIncrementButton'));
@@ -49,4 +49,4 @@ describe('Counter', () => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

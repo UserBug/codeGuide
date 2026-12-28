@@ -43,7 +43,7 @@ const todoFormat = {
   }),
 };
 
-// Files - Self described file names
+// Files - Self-described file names
 const defaultExportMatchesFilename = {
   meta: { type: "suggestion" },
   create: (context) => ({
@@ -82,7 +82,7 @@ const functionalSetState = {
 // ----------------------------------------------------------------------------
 
 const RESTRICTED_SYNTAX = [
-  // TypeScript - Avoid nested destruction. React - Destructure props on one level
+  // TypeScript - Avoid nested destructuring. React - Destructure props on one level
   {
     selector: "ObjectPattern > Property > :matches(ObjectPattern, AssignmentPattern[left.type='ObjectPattern'])",
     message: "Avoid nested destructuring. Destructure one level at a time or use optional chaining (?.).",
@@ -375,7 +375,7 @@ const config = defineConfig([
       "jest/require-top-level-describe": "error",
       "max-lines": "off",
       "max-lines-per-function": "off",
-      // "describe", "it" and one callback inside of the test
+      // "describe", "it" and one callback inside the test
       "max-nested-callbacks": ["error", { max: 3 }],
       "testing-library/no-container": "error",
       "testing-library/no-node-access": "error",

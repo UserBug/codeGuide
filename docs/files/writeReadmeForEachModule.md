@@ -1,7 +1,7 @@
 ## Files - Write README.md for each module
 
 Each module should have one `README.md` file in its root folder.  
-It explains what the module does and what can be used from it, without reading the code.  
+It explains what the module does and what can be used from it, so nobody has to read the code to find this out.  
 It helps new team members, reviewers and code agents to find the right module and use it correctly.
 
 ### What is a module folder
@@ -14,7 +14,7 @@ It helps new team members, reviewers and code agents to find the right module an
 |-----------------------|-------------------------------------|
 | Feature               | `src/modules/profile/`              |
 | Infrastructure module | `src/infrastructure/appLogger/`     |
-| Reused component      | `src/components/Button/`            |
+| Reusable component    | `src/components/Button/`            |
 | Service               | `src/services/payment/`             |
 | Shared types          | `packages/types/src/order/`         |
 | Script                | `scripts/checkOrderQueue/`          |
@@ -25,13 +25,13 @@ Never add `README.md` to these folders:
 
 * Files grouped by type or role: `reducers/`, `utils/`.
 * A layer inside a module: `src/modules/profile/services/`.
-* A parent folder which contains modules: `src/modules/`.
+* A parent folder that contains modules: `src/modules/`.
 * Test folders: `__tests__/`, `__mocks__/`, `fixtures/`.
 
 ### What to write
 
 * **Description** - the purpose of the module in a few sentences.
-* **Public exports** - only the exports which should be used outside the module, and not every `export` in the code.  
+* **Public exports** - only the exports that should be used outside the module, not every `export` in the code.  
   Give the file and the name of the function or data structure for each of them.
 * **Behavior** - a short list with the main logic: what the module does and what it allows the user to do.
 
@@ -85,7 +85,7 @@ Shows the profile of the user and allows the user to edit it.
 
 Related:  
 [Code Guide - Files - Screaming Architecture](https://github.com/UserBug/codeGuide/tree/v3/docs/files/screamingArchitecture.md)  
-[Code Guide - Naming convention - Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)  
+[Code Guide - Naming convention - Self-documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)  
 [Code Guide - Software engineering principles - Modular Programming](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#modular-programming)
 
 ---
@@ -95,4 +95,4 @@ Related:
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

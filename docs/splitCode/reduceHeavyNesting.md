@@ -3,7 +3,7 @@
 Operators that increase the nesting of logic:  
 `if for while switch`  
 Each new level makes it harder to understand the code,  
-forcing you to remember the context of all the nesting boxes.
+forcing you to remember the context of all the outer blocks.
 In addition, it becomes much more difficult to track the scope of `let` and `const`.
 
 It is recommended to allow only 3 levels of nesting:
@@ -20,15 +20,15 @@ It is recommended to allow only 3 levels of nesting:
 ```typescript
 const processOrders = ({ orders }: { orders: Order[] }) => {
   if (orders.length > 0) {
-    // Nested 1 deep
+    // Nesting level 1
     for (const order of orders) {
-      // Nested 2 deep
+      // Nesting level 2
       if (order.status === 'pending') {
-        // Nested 3 deep
+        // Nesting level 3
         if (order.products.length > 0) {
-          // Nested 4 deep
+          // Nesting level 4
           if (checkIsInStock(order)) {
-            // Nested 5 deep
+            // Nesting level 5
             shipOrder(order);
           }
         }
@@ -46,7 +46,7 @@ const processOrder = (order: Order) => {
   if (order.status !== 'pending' || order.products.length === 0) return;
 
   if (checkIsInStock(order)) {
-    // Nested 1 deep
+    // Nesting level 1
     shipOrder(order);
   }
 };
@@ -75,4 +75,4 @@ Related: [Code Guide - TypeScript - Return early](https://github.com/UserBug/cod
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

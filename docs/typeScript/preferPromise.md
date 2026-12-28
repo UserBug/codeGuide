@@ -1,10 +1,10 @@
 ## TypeScript - Prefer Promise
 
-Prefer Promise and Async functions instead of Callbacks.  
-Async functions as a very powerful tool of TypeScript.   
-Each Promise creates a new Microtask which can be executed in the Microtask queue of the Event Loop.   
-This architecture allows split calculations on "independent" tasks and does not block the whole Event Loop.   
-Callbacks in some cases can create synchronous chains that block the user interface.
+Prefer promises and async functions over callbacks.  
+Async functions are a very powerful tool of TypeScript.  
+Each promise creates a new microtask, which is executed in the microtask queue of the Event Loop.  
+This architecture allows you to split calculations into "independent" tasks and does not block the whole Event Loop.  
+In some cases, callbacks can create synchronous chains that block the user interface.
 
 [MDN - Using microtasks in JavaScript](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide)
 
@@ -73,4 +73,4 @@ const calculateTotal = async ({price, count}: {price: number; count: number}) =>
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

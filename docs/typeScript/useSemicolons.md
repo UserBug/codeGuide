@@ -1,14 +1,14 @@
 ## TypeScript - Use Semicolons
 
 When TypeScript encounters a line break without a semicolon,  
-it uses a set of rules called Automatic Semicolon Insertion  
-to determine whether it should regard that line break as the end of a statement,  
-and (as the name implies) place a semicolon into your code before the line break if it thinks so.  
-ASI contains a few eccentric behaviors, though,  
-and your code will break if TypeScript misinterprets your line break.  
-These rules will become more complicated as new features become a part of TypeScript.  
-Explicitly terminating your statements and  
-configuring your linter to catch missing semicolons will help prevent you from encountering issues.
+it uses a set of rules called Automatic Semicolon Insertion (ASI)  
+to decide whether this line break is the end of a statement.  
+If it is, a semicolon is added before the line break automatically.  
+However, these rules sometimes work in an unexpected way,  
+and your code will break if TypeScript understands your line break incorrectly.  
+The rules will become more complicated as new features become a part of TypeScript.  
+To avoid such problems, always end your statements with a semicolon  
+and configure your linter to find missing semicolons.
 
 [Airbnb - JS Styleguide - Semicolons required](https://github.com/airbnb/javascript#semicolons--required)  
 [Google - TS Styleguide - Automatic semicolon insertion](https://google.github.io/styleguide/tsguide.html#automatic-semicolon-insertion)  
@@ -18,7 +18,7 @@ configuring your linter to catch missing semicolons will help prevent you from e
 ```typescript
 type Jedi = {father?: string}
 
-// Raises exception
+// Raises an exception
 const luke: Jedi = {}
 const leia: Jedi = {}
     [luke, leia].forEach((jedi) => jedi.father = 'vader')
@@ -63,4 +63,4 @@ const getFeelings = () => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

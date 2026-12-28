@@ -1,20 +1,20 @@
 ## Split Code - Remove Duplicates
 
-The presence of duplicates in the code indicates  
-that the same operation has been performed several times in the most non-optimal way.
+Duplicates in the code show  
+that the same operation is written several times, which is not optimal.
 Although copying working pieces of code can greatly speed up the development of concepts and projects,  
 it makes maintenance much more difficult later on.
 
-* Changes in a repetitive operation have to be made in many files, it is easy to make a mistake.
+* Changes in a repetitive operation have to be made in many files, and it is easy to make a mistake.
 * It is often difficult to find a specific error location among dozens of copies of an operation.
 
 It is recommended to immediately move repeating blocks into separate functions.  
-And strive to reduce the metric indicating the number of duplicates.
+Also try to reduce the metric that shows the number of duplicates.
 
-### Duplicate of knowledge is more important than duplicate of lines
+### Duplicated knowledge is more important than duplicated lines
 
 * The same business rule in two places is a duplicate, even if the code looks different.
-* Two functions with the same code are not duplicates, if they describe different business rules  
+* Two functions with the same code are not duplicates if they describe different business rules  
   that only look the same today.
 
 Ask yourself: if this one fact changes, will I have to update more than one place?
@@ -64,4 +64,4 @@ const createVendor = ({ firstName, lastName }: PersonName) => ({
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

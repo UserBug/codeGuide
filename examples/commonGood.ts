@@ -48,7 +48,7 @@ const IS_SYNC_ENABLED = true;
 // File: logger/appLogger.ts
 // ----------------------------------------------------------------------------
 
-// No errors, warnings, logs in console: the adapter is the only place which knows how errors are reported
+// No errors, warnings, or logs in the console: the adapter is the only place which knows how errors are reported
 export const appLogger = {
   error: (loggedError: unknown) => {
     globalThis.reportError(loggedError);
@@ -86,7 +86,7 @@ type RequestJsonOptions = {
   body?: unknown;
 };
 
-// Use one "third party API" per file: only this adapter calls fetch()
+// Use one "third-party API" per file: only this adapter calls fetch()
 const requestJson = async <Payload>({ path, method = "GET", body = null }: RequestJsonOptions): Promise<Payload> => {
   const response = await fetch(`${API_URL}${path}`, {
     method,
@@ -121,7 +121,7 @@ const sendPayment = ({ orderId, amount }: SendPaymentArguments) => (
   requestJson<Order>({
     path: "/order-payments",
     method: "POST",
-    // Respect all eslint rules: an exception targets one rule on one line and explains the reason
+    // Respect all ESLint rules: an exception targets one rule on one line and explains the reason
     // eslint-disable-next-line @typescript-eslint/naming-convention -- The payment API requires snake_case
     body: { order_id: orderId, amount },
   })

@@ -1,20 +1,21 @@
 ## Naming convention - TODO template
 
 Each TODO comment must include additional information:  
-Full name of the author and ID of the ticket in which this comment is planned to be corrected.
+the full name of the author and the ID of the ticket in which the problem will be fixed.
+
 Why is it important?
 
-* TODO comments are created for cases when correction is needed,  
+* TODO comments are created for cases when a fix is needed,  
   but these changes are blocked or strongly affect the duration of the task.
-* In most cases, a couple of sentences of text in a commentary is not enough to save and transfer the entire context of
-  the issue that needs to be corrected,  
-  and the author of the commentary is the best carrier of such information.  
-  Having a name allows you to immediately recognize the best person who should be contacted for all questions.
+* In most cases, a couple of sentences in a comment are not enough to save and share the full context of
+  the issue that needs to be fixed,  
+  and the author of the comment knows this context best.  
+  The name immediately shows who is the best person to contact with questions.
 * As a result of many actions in Git, the history of file changes can be lost or overwritten,  
-  in which case it will not reflect the real author of TODO comment.  
-  Therefore, it is important to manually save its name.
+  in which case it will not reflect the real author of the TODO comment.  
+  Therefore, it is important to write the author's name manually.
 * The ticket ID serves as a trigger for action.  
-  If a comment does not have a ticket ID attached, it is unclear when and by whom it will be corrected,  
+  If a comment does not have a ticket ID attached, it is unclear when and by whom it will be fixed,  
   which means it will most likely be forgotten.
 
 __Template__: `TODO(fullName): [TICKET-ID] Description`
@@ -77,4 +78,4 @@ rules: {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

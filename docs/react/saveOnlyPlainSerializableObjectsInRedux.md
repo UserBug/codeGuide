@@ -1,7 +1,7 @@
 ## React - Save only plain serializable objects in Redux
 
-During operation, Redux can compare storage values or save previous copies of the data.  
-Storing reference data can lead to improper operation of reducers and memory leaks.
+While the application is running, Redux can compare values in the store or save previous copies of the data.  
+Storing data that cannot be serialized (converted to text) can make reducers work incorrectly and cause memory leaks.
 
 Do not save functions, promises, instances of classes, `Map`, `Set` or `Date`.  
 For example, save a date as a string or a number.
@@ -30,4 +30,4 @@ dispatch(saveUser({ createdAt: new Date().toISOString() }));
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

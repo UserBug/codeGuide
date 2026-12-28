@@ -21,7 +21,7 @@ Rules about Git, tests, and SCSS files are mostly not shown here.
   * `[Review]` - the problem can be found only during code review.
 
 Do not copy code from the bad examples. Names of these files also break the rule  
-[Self described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md) on purpose.
+[Self-described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md) on purpose.
 
 ### How to check the examples
 
@@ -50,11 +50,11 @@ The command `npm run lint` skips bad examples, because their problems are expect
 Related:
 
 * [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
-* [TypeScript - Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md)
+* [TypeScript - Respect all ESLint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md)
 
 ---
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

@@ -1,6 +1,6 @@
 ## Files - Avoid barrel files
 
-**Barrel file** is a file that only exports again the content of other files,  
+A **barrel file** is a file that only re-exports the content of other files,  
 for example `index.ts` with `export * from './Button'`.  
 Import directly from the source file instead.
 
@@ -8,10 +8,10 @@ Why is it important?
 
 * One import from a barrel file loads all modules listed in it, even if you need only one.
 * Popular libraries of icons and components can have up to 10,000 exports in the main file.  
-  Import of such a library can take 200-800 milliseconds.  
+  Importing such a library can take 200-800 milliseconds.  
   This slows down both development and the first start of the application on the server.
 * Tree Shaking does not always help.  
-  If the library is not included in the bundle, the bundler can not optimize it.  
+  If the library is not included in the bundle, the bundler cannot optimize it.  
   If it is included, the build becomes slower, because the bundler has to analyze all modules.
 * Barrel files often create circular dependencies between modules.
 
@@ -54,4 +54,4 @@ Imports from the main file of a library are checked during code review.
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

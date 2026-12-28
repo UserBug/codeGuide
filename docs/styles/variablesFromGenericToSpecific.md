@@ -1,25 +1,25 @@
 ## Styles - Variables from Generic to Specific
 
-Using 3 levels of abstraction for style variables allows you to:
+Using 3 levels of abstraction for style variables has many benefits:
 
-* Remove the number of duplicate styles
-* Standardize the design system
-* Clearly describe the purpose of each variable
-* Easy to find collected in one place
-* It becomes possible to see all values at once
-* Easier to understand the system in styles
-* Easy to change values for design author
-* It's hard for an engineer to hide their nonstandard styles.
-* Inconsistencies or a wide variety of meanings are immediately visible.
+* There are fewer duplicate styles.
+* The design system is standardized.
+* The purpose of each variable is clearly described.
+* Variables are easy to find, because they are collected in one place.
+* It is possible to see all values at once.
+* The system of styles is easier to understand.
+* It is easy for the designer to change values.
+* It is hard for an engineer to hide nonstandard styles.
+* Inconsistent values, or too many different values, are immediately visible.
 
 #### Level 1 - Values
 
-For encapsulating absolute values only.
+Contains only absolute values.
 
 * Stores only values
 * Variables should NOT be used directly in component styles
 
-__Name pattern__: `Adjective` `What it is ?`
+__Name pattern__: `Adjective` `What is it?`
 
 ```
 MAIN_FONT
@@ -30,12 +30,12 @@ RED_COLOR
 
 #### Level 2 - Purpose
 
-It is intended to describe the purpose.
+Describes the purpose of each value.
 
-* Get values only from "Level 1 - Values"
+* Takes values only from "Level 1 - Values"
 * Variables can be used directly in component styles
 
-__Name pattern__: `Where will be used?` `Adjective` `What it is ?`
+__Name pattern__: `Where will it be used?` `Adjective` `What is it?`
 
 ```
 ROW_MAIN_FONT
@@ -48,10 +48,10 @@ ERROR_TEXT_COLOR
 
 Describes UI component styles.
 
-* Get values only from "Level 2 - Purpose"
+* Takes values only from "Level 2 - Purpose"
 * Variables can be used directly in component styles
 
-__Name pattern__: `Component` `Where will be used?` `Adjective` `What it is ?`
+__Name pattern__: `Component` `Where will it be used?` `Adjective` `What is it?`
 
 ```
 MENU_ROW_MAIN_FONT
@@ -217,4 +217,4 @@ export const ERROR_POPUP_STYLE = {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

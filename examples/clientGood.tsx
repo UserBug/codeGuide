@@ -43,7 +43,7 @@ const replaceProduct = ({ products, changedProduct }: ReplaceProductArguments) =
   products.map((product) => (product.id === changedProduct.id ? changedProduct : product))
 );
 
-// Store hooks in separated files: the component does not know how orders are loaded and changed
+// Store hooks in separate files: the component does not know how orders are loaded and changed
 const useOrders = () => {
   // Naming template for useState. New variables should contain null
   const [stateOrders, setStateOrders] = useState<Order[] | null>(null);
@@ -144,7 +144,7 @@ type OrderCardProps = {
   "data-testid"?: string;
 };
 
-// Memorize large components: an item of a long list often receives the same props
+// Memoize large components: an item of a long list often receives the same props
 const OrderCard = memo(({ order, onProductChange, "data-testid": testId = "OrderCard" }: OrderCardProps) => {
   const orderTotal = useMemo(() => calculateOrderTotal({ products: order.products }), [order.products]);
 
@@ -205,7 +205,7 @@ export const OrdersPage = ({ greetingPromise, "data-testid": testId = "OrdersPag
       <Suspense fallback={translate("ordersLoading")}>
         <CustomerGreeting greetingPromise={greetingPromise} />
       </Suspense>
-      {/* Reduce functions re-creation: "refreshOrders" is the same function on each render */}
+      {/* Reduce function re-creation: "refreshOrders" is the same function on each render */}
       <button data-testid="OrdersPageRefreshButton" onClick={refreshOrders} type="button">
         {translate("ordersRefresh")}
       </button>

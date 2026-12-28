@@ -1,6 +1,6 @@
-## Principles - Wise Agents Usage
+## Principles - Wise Agent Usage
 
-Usage of code agents and generative AI tools is fully encouraged.  
+The use of code agents and generative AI tools is fully encouraged.  
 They bring real, measurable benefits to engineer productivity, and every Engineer can take advantage of them.  
 But a code agent is only a tool: all decisions and the final result remain the responsibility of the Engineer.
 
@@ -73,7 +73,7 @@ the more likely the model is to produce incorrect, inconsistent, or entirely fab
 
 For straightforward boilerplate code, AI assistance can be highly reliable.  
 For complex architectural decisions, unusual edge cases, or domain-specific logic,
-the output requires much more scrutiny.
+the output requires a much more careful review.
 
 ### The context fog
 
@@ -162,4 +162,4 @@ Related:
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

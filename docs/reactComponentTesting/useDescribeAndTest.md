@@ -1,6 +1,6 @@
 ## React Component testing - Use describe and test
 
-All tests should contain root describe function as container for all tests.  
+Each test file should have one root `describe` function as a container for all its tests.  
 It shows which component or function is tested, and groups results in the report.
 
 * Use the name of the component or function as the name of `describe`.
@@ -41,4 +41,4 @@ describe('calculateSum', () => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

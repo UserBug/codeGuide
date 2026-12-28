@@ -1,16 +1,16 @@
 ## TypeScript - New variables should contain null
 
-All created, without any known values, new variables should contain null.  
-This rule helps to easily distinguish non-existent properties and variables from cleaned or already created but not have
-value.
+All new variables that do not have a known value yet should contain null.  
+This rule helps to easily distinguish properties and variables that do not exist  
+from those that were cleared or do not have a value yet.
 
-Object.prototype.hasOwnProperty() cannot be conveniently applied to large objects.
+`Object.prototype.hasOwnProperty()` is not convenient to use with large objects.
 
 It also helps maintain consistency with the server side.  
-In queries "undefined" and "null" have different meanings:
+In queries, "undefined" and "null" have different meanings:
 
-- "undefined" - Value not set
-- "null" - The value is set as void
+- "undefined" - The value is not set
+- "null" - The value is set as empty
 
 [MDN Web Docs - null](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null)  
 [eslint - init-declarations](https://eslint.org/docs/latest/rules/init-declarations)
@@ -52,4 +52,4 @@ const userProfile = {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

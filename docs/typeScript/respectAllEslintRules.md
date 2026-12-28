@@ -1,15 +1,15 @@
-## TypeScript - Respect all eslint rules
+## TypeScript - Respect all ESLint rules
 
-Eslint is a very important tool in the development. It can be distracting in the beginning, but it allow:
+ESLint is a very important development tool. It can be distracting in the beginning, but it allows you to:
 
-* Check correct syntax.
+* Check that the syntax is correct.
 * Perform static type checking.
 * Unify the design of code throughout the project for easy understanding.
-* Automatically fix minor problems, such as tabulation, spaces and quotation marks.
-* Avoid many errors on writing code stage.
+* Automatically fix minor problems, such as indentation, spaces, and quotation marks.
+* Avoid many errors while writing code.
 
-We are using list of Airbnb rules as common base,  
-all clarifications and differences should be approved with lead engineers and added to the document.
+We use the list of Airbnb rules as a common base.  
+All clarifications and differences should be approved by lead engineers and added to the documentation.
 
 ### Disable a rule only as an exception
 
@@ -18,7 +18,7 @@ First try to fix the code. Use `eslint-disable` only when it is really impossibl
 
 * Each ignore must target one specific rule and the smallest possible part of the code.
 * Broad ignores (without the name of a rule) are not allowed.
-* Each ignore must include a comment which describes why the rule cannot be applied.
+* Each ignore must include a comment that describes why the rule cannot be applied.
 
 Why is it important?
 
@@ -76,8 +76,8 @@ Good to know:
 
 * The configuration is checked with ESLint 10.17. TypeScript 7 is not supported by `typescript-eslint` yet, so use version 6.
 * `eslint-plugin-prefer-arrow-functions` version 4 requires Node.js 24 or newer. For Node.js 20 and 22 use version 3.10.2.
-* Rules with types need the `tsconfig.json` file, which includes all TypeScript files of the project, also tests.
-* `custom/*` rules are small rules written inside of the configuration file.
+* Rules with types need the `tsconfig.json` file, which includes all TypeScript files of the project, including tests.
+* `custom/*` rules are small rules written inside the configuration file.
 * Add new `no-restricted-syntax` checks to the common list `RESTRICTED_SYNTAX`.
 * If your framework requires specific names of files (for example, `page.tsx`), turn off rules about file names for these files.
 * CSS and SCSS files are not checked by ESLint. Use [Stylelint](https://stylelint.io/) for them.
@@ -102,4 +102,4 @@ Combine all their options in one place:
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

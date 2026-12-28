@@ -2,12 +2,12 @@
 
 This document was created to define clear criteria and ways to refactor code.  
 Although the principles described are universal in themselves,  
-the absolute meanings described in them may be adapted  
+the exact numbers in them may be adapted  
 depending on the context of the project and development.
 
 Also remember that due to development time constraints and constantly changing business requirements,  
 you will not be able to achieve a perfect result.  
-But keeping 80% of your code clean is more than great and will allow you to save in a project:
+But keeping 80% of your code clean is a great result and will help you keep these qualities in the project:
 
 * [Maintainability](https://en.wikipedia.org/wiki/Maintainability)
 * [Scalability](https://en.wikipedia.org/wiki/Scalability)
@@ -16,7 +16,7 @@ But keeping 80% of your code clean is more than great and will allow you to save
 
 ### Cognitive Complexity
 
-An objective metric for identifying refactoring sites can be "Cognitive Complexity".
+"Cognitive Complexity" is an objective metric that helps to find code that needs refactoring.
 Its high scores clearly indicate files that need improvement.
 All approaches described here are aimed at reducing the overall complexity in each file.  
 [G. Ann Campbell - SonarSource - Cognitive Complexity](https://www.sonarsource.com/docs/CognitiveComplexity.pdf)  
@@ -47,7 +47,7 @@ move the logic into separate new functions and methods, and check wrong conditio
 
 [Remove Duplicates - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/removeDuplicates.md)  
 It is recommended to immediately move duplicated blocks into separate functions.  
-And strive to reduce the metric indicating the number of duplicates.  
+Also try to reduce the metric that shows the number of duplicates.  
 The same business rule should be described only in one place.
 
 ---
@@ -55,7 +55,7 @@ The same business rule should be described only in one place.
 ### Shorten Files
 
 [Shorten Files - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/shortenFiles.md)  
-The number of lines of code can serve as a trigger for the need to split a file.  
+The number of lines of code can show that a file needs to be split.  
 It is recommended to shorten files to a maximum length of 400 lines.  
 To do this, you can turn larger files into folders,  
 moving all independent functions into new small files.
@@ -65,16 +65,16 @@ moving all independent functions into new small files.
 ### Slice Long Functions
 
 [Slice Long Functions - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)  
-It can be difficult to understand the long chain of sequential instructions.
+It can be difficult to understand a long chain of sequential instructions.
 It is recommended to separate sequential instructions into logical blocks  
-and bring them into separate functions with a maximum length of 100 lines.
+and move them into separate functions with a maximum length of 100 lines.
 
 ---
 
-### Use One "third party API" per file
+### Use One "third-party API" per file
 
-[Use One "third party API" per file - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)  
-Transferring the direct use of third-party libraries and APIs into separate modules (Adapters)  
+[Use One "third-party API" per file - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)  
+Moving the direct use of third-party libraries and APIs into separate modules (Adapters)  
 helps to isolate the business logic from the implementation details of the tools.
 
 ---
@@ -82,11 +82,11 @@ helps to isolate the business logic from the implementation details of the tools
 ### Sustain Single Responsibility
 
 [Sustain Single Responsibility - read more](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)  
-By creating and dedicating one simple and clear task to each function, you simultaneously:
+When you give each function one simple and clear task, you also:
 
 * Make it easier to understand
 * Make it reusable in the future
-* Facilitate refactoring and collaboration
+* Simplify refactoring and collaboration
 
 ---
 
@@ -94,7 +94,7 @@ By creating and dedicating one simple and clear task to each function, you simul
 
 ```typescript
 const compareTwoPages = async ({pageOneId, pageTwoId}: {pageOneId: string; pageTwoId: string}) => {
-    console.log(`Start read pages: ${pageOneId}; ${pageTwoId}`);
+    console.log(`Start reading pages: ${pageOneId}; ${pageTwoId}`);
 
     const fileOnePromise = fsPromises.readFile(
         `pagesDir/${pageOneId}.html`,
@@ -103,8 +103,8 @@ const compareTwoPages = async ({pageOneId, pageTwoId}: {pageOneId: string; pageT
         console.log(`File read: pagesDir/${pageOneId}.html`);
         return fileContent;
     }).catch((error) => {
-        console.error(`Cant read file: pagesDir/${pageOneId}.html`, error)
-        throw new Error(`Cant read page: ${pageOneId}`);
+        console.error(`Cannot read file: pagesDir/${pageOneId}.html`, error)
+        throw new Error(`Cannot read page: ${pageOneId}`);
     });
 
     const fileTwoPromise = fsPromises.readFile(
@@ -114,8 +114,8 @@ const compareTwoPages = async ({pageOneId, pageTwoId}: {pageOneId: string; pageT
         console.log(`File read: pagesDir/${pageTwoId}.html`);
         return fileContent;
     }).catch((error) => {
-        console.error(`Cant read file: pagesDir/${pageTwoId}.html`, error)
-        throw new Error(`Cant read page: ${pageTwoId}`);
+        console.error(`Cannot read file: pagesDir/${pageTwoId}.html`, error)
+        throw new Error(`Cannot read page: ${pageTwoId}`);
     });
 
     return (await fileOnePromise) === (await fileTwoPromise);
@@ -179,7 +179,7 @@ const readPageContent = async (pageId: string) => {
         appLogger.log(`File read: ${filePath}`);
         return pageContent;
     } catch (readError) {
-        const pageError = new Error(`Cant read page: ${pageId}`, {cause: readError});
+        const pageError = new Error(`Cannot read page: ${pageId}`, {cause: readError});
         appLogger.error(pageError);
         throw pageError;
     }
@@ -193,7 +193,7 @@ export default readPageContent;
 const compareTwoPages = async ({pageOneId, pageTwoId}: {pageOneId: string; pageTwoId: string}) => {
     const pageIds = [pageOneId, pageTwoId];
 
-    appLogger.log(`Start read pages: ${pageIds.join('; ')}`);
+    appLogger.log(`Start reading pages: ${pageIds.join('; ')}`);
 
     const pages = await Promise.all(pageIds.map((pageId) => readPageContent(pageId)));
 
@@ -208,4 +208,4 @@ export default compareTwoPages;
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

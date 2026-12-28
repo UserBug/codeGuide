@@ -6,19 +6,20 @@
 
 * Finds many errors at the time of writing code, before the code is started.
 * Describes the contract of each function and component: which arguments it needs and what it returns.
-* Makes refactoring safer, because the compiler shows all places which should be changed.
+* Makes refactoring safer, because the compiler shows all places that should be changed.
 * Gives accurate suggestions to code editors and code agents.
-* Allows ESLint to find more errors, for example not handled promises.
+* Allows ESLint to find more errors, for example, unhandled promises.
 * Most popular tools support it. Node.js 22.18 and newer can run TypeScript files directly,
-  if they contain only types which can be simply removed (for example, without `enum`).
+  if they contain only types that can be simply removed (for example, without `enum`).
 
 ##### ❌ Frequent misconceptions about TypeScript:
 
 * Types do not check data while the application is running. There are no type checks in the compiled code.  
   Data from outside (server responses, forms, files) should be validated separately,
   for example with the help of [Zod](https://zod.dev/).
-* TypeScript it is not ECMAScript. There is absolutely no guarantee that the TypeScript features will be included in the
-  next ECMAScript. Therefore, prefer features which only describe types.
+* TypeScript is not ECMAScript (the official standard of JavaScript).  
+  There is no guarantee that TypeScript features will be included in the next version of ECMAScript.  
+  Therefore, prefer features that only describe types.
 
 ##### Existing JavaScript projects
 
@@ -39,4 +40,4 @@ Related:
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

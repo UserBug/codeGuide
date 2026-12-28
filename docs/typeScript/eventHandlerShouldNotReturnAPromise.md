@@ -1,21 +1,21 @@
 ## TypeScript - Event handler should not return a promise
 
-Event-driven the approach implies the presence of an event  
-and queue asynchronous event processing using handlers.  
+The event-driven approach is based on events and a queue.  
+Handlers process events from this queue asynchronously.  
 Each event can create new ones,  
 but the queue does not wait for a specific response from the handler.  
 This means that the return value from the handler must always be void.
 
-At the same time, it is considered a good approach to handle exceptions for each promise.  
-The asynchronous handler will return a promise that no one is willing to handle or catch errors.
+At the same time, it is good practice to handle the errors of each promise.  
+An asynchronous handler returns a promise, but nobody waits for it or catches its errors.  
 Therefore, the handler must remain a synchronous function ``` () => void ```.  
-Any asynchronous code must be able to catch errors inside the handler.
+Errors of any asynchronous code must be caught inside the handler.
 
 This applies to all handlers: components, DOM elements, timers and event emitters.
 
 [MDN Web Docs - The event listener callback](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#the_event_listener_callback)  
-[Wikipedia - Event driven_programming](https://en.wikipedia.org/wiki/Event-driven_programming)  
-[Wikipedia - Event driven_architecture](https://en.wikipedia.org/wiki/Event-driven_architecture)
+[Wikipedia - Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming)  
+[Wikipedia - Event-driven architecture](https://en.wikipedia.org/wiki/Event-driven_architecture)
 
 Related: [Code Guide - Async - Handle all promises](https://github.com/UserBug/codeGuide/tree/v3/docs/async/handleAllPromises.md)
 
@@ -93,4 +93,4 @@ emitter.on('message', (message) => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

@@ -5,10 +5,10 @@ This will allow the bundler to remove unused code (Tree Shaking) and reduce the 
 
 * If the file contains one entity, use `export default` and give the file the name of this entity.
 * Do not combine independent entities into one object for export.
-* Do not export variables which can be changed (`let`).
+* Do not export variables that can be changed (`let`).
 
 Related:  
-[Code Guide - Files - Self described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md)  
+[Code Guide - Files - Self-described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md)  
 [Code Guide - Files - Avoid barrel files](https://github.com/UserBug/codeGuide/tree/v3/docs/files/avoidBarrelFiles.md)
 
 ##### ❌ BAD
@@ -50,4 +50,4 @@ export const removeProduct = () => {};
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

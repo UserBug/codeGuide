@@ -1,14 +1,15 @@
 ## Files - Screaming Architecture - Group files by modules and not by type
 
-Much more often it is necessary to modify one particular module than all files with constants in the project. Therefore:
+You need to change one particular module much more often than all files with constants in the project.  
+Grouping files by modules has these benefits:
 
-* It makes it easier to find all the files associated with the module.
-* Repeatedly simplifies the replacement/modification of structure in the module.
-* Each module becomes independent, and can be implemented using a different architecture that better meets the
+* It is easier to find all the files that belong to the module.
+* It is much easier to replace the module or change its structure.
+* Each module becomes independent and can be implemented using a different architecture that better meets the
   requirements.
 
-The top level folders should show what the product does (profile, billing),  
-and not which technical tools it uses (hooks, services).
+The top-level folders should show what the product does (profile, billing),  
+not which technical tools it uses (hooks, services).
 
 [Screaming Architecture - Uncle Bob](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html)
 
@@ -63,4 +64,4 @@ src
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

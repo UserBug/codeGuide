@@ -1,20 +1,20 @@
-## Git - Feature branch name should start with type and ticket id
+## Git - Feature branch name should start with type and ticket ID
 
-Availability of ticket id in name of the feature branch,  
-allows people and issue tracking systems (JIRA) find and show valid links to the branch in Git repo.  
+A ticket ID in the name of the feature branch  
+allows people and issue tracking systems (Jira) to find the branch and show valid links to it in the Git repository.  
 The type of the branch shows the purpose of changes and allows you to automatically add labels to the Pull Request.  
-A code agent can create the branch, if it knows the ticket id and this template.
+A code agent can create the branch if it knows the ticket ID and this template.
 
 __Template__: `type/TICKET-ID-short-description`
 
 * **type** - `feature`, `bug`, `fix` or `hotfix`
-* **TICKET-ID** - id in uppercase, exactly as in the issue tracking system
-* **short-description** - a few words in the kebab case
+* **TICKET-ID** - the ID in uppercase, exactly as in the issue tracking system
+* **short-description** - a few words in kebab case
 
 ##### ❌ BAD
 
 ```
-// Ticket id is missing
+// Ticket ID is missing
 my-new-feature
 
 // Type is missing
@@ -23,7 +23,7 @@ JIRA-1111-fix-styles
 // Unknown type
 task/JIRA-1111-update-api
 
-// Wrong register or separators
+// Wrong letter case or separators
 Feature/jira-1111-lowercase-id
 hotfix_JIRA-1111_wrong_separators
 ```
@@ -37,7 +37,7 @@ fix/JIRA-3333-typo-in-page-title
 hotfix/JIRA-4444-login-is-not-available
 ```
 
-**Automation:** GitHub Action or another check of the Pull Request, which compares the name with the template:
+**Automation:** GitHub Action or another check of the Pull Request that compares the name with the template:
 
 ```
 ^(feature|bug|fix|hotfix)/[A-Z]+-[0-9]+(-[a-z0-9]+)+$
@@ -54,4 +54,4 @@ Related: [Code Guide - Git - Commit message should start with ticket ID](https:/
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

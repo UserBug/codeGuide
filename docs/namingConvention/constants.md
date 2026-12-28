@@ -1,6 +1,6 @@
 ## Naming convention - Global constants
 
-Global constants should use Snake case naming with all letters in uppercase.
+Global constants should use snake case with all letters in uppercase.
 
 Not every variable declared with `const` is a constant in this sense.  
 Uppercase is reserved only for values that never change and have a constant meaning in the project:
@@ -46,4 +46,4 @@ In this case, move the call inside a function.
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

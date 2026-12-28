@@ -1,13 +1,13 @@
 ## Naming convention - Use descriptive names
 
-Name of:
+This rule applies to the names of each:
 
 * Variable
 * Constant
 * Function
 * Argument
 * Class
-* CssClass
+* CSS class
 
 Give as descriptive a name as possible, within reason.  
 Do not worry about saving horizontal space  
@@ -20,8 +20,8 @@ Do not use words that fit any value, such as "data", "info" or "item".
 [Airbnb - JS Styleguide - Naming descriptive](https://github.com/airbnb/javascript#naming--descriptive)
 
 Related:  
-[Code Guide - Naming convention - Minimal length of names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/minimalLengthOfNames.md)  
-[Code Guide - Naming convention - Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
+[Code Guide - Naming convention - Minimum length of names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/minimalLengthOfNames.md)  
+[Code Guide - Naming convention - Self-documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
 
 ##### ❌ BAD
 
@@ -77,4 +77,4 @@ saveOnServer().catch((saveOnServerError) => {});
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

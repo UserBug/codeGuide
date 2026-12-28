@@ -1,14 +1,14 @@
 ## Files - Separate entities by files
 
 If your logic requires more than 400 lines of code, it's time to think about splitting it into a couple of files.
-For example: move all constants to file "constants.ts", move large functions to separate files, move validations.
+For example: move all constants to the file "constants.ts", move large functions to separate files, move validations.
 
 Benefits:
 
-* The less code the easier it is to understand it.
+* The less code there is, the easier it is to understand.
 * Files with clear names make it easy to navigate the project.
-* Separation of code into small entities makes it easier to write unit tests.
-* Conflicts in small files are easier to resolve when merging into a git.
+* Splitting code into small entities makes it easier to write unit tests.
+* Conflicts in small files are easier to resolve during a merge in Git.
 * It's easier to split code into modules.
 
 ##### ❌ BAD
@@ -59,4 +59,4 @@ Related:
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

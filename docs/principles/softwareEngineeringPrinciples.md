@@ -2,7 +2,7 @@
 
 This document describes the main ideas behind the rules of this guide.  
 If you understand **why** a rule exists, it is easier to follow it  
-and to make the right decision in situations which are not described in the rules.
+and to make the right decision in situations that are not described in the rules.
 
 It will be useful for engineers and technical leaders,  
 and also for product owners who want to understand why the quality of code affects the speed of development.  
@@ -33,7 +33,7 @@ The principles are the same for user interfaces, servers, serverless functions a
 
 * [Black Box Testing](#black-box-testing)
 * [Parallel Execution instead of Waterfall](#parallel-execution-instead-of-waterfall)
-* [Referential Equality and Memorization](#referential-equality-and-memorization)
+* [Referential Equality and Memoization](#referential-equality-and-memoization)
 
 ---
 
@@ -74,7 +74,7 @@ const activeUserNames = users
 
 * [Split Code - Reduce Heavy nesting](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/reduceHeavyNesting.md)
 * [Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)
-* [React - Store hooks in separated files](https://github.com/UserBug/codeGuide/tree/v3/docs/react/storeHooksInSeparatedFiles.md)
+* [React - Store hooks in separate files](https://github.com/UserBug/codeGuide/tree/v3/docs/react/storeHooksInSeparatedFiles.md)
 
 **Read more:** [Wikipedia - Declarative programming](https://en.wikipedia.org/wiki/Declarative_programming);  
 "Concepts, Techniques, and Models of Computer Programming", Peter Van Roy, Seif Haridi (2004)
@@ -88,7 +88,7 @@ Functional programming is based on three ideas:
 * **Pure functions** - the same arguments always give the same result.  
   The function does not change anything outside: no global variables, no requests to the server.
 * **Immutability** - existing data is never changed. A new copy with changes is created instead.
-* **Referential transparency** - a call of a function can be replaced with its result, and nothing will change.  
+* **Referential transparency** - a function call can be replaced with its result, and nothing will change.  
   It is a natural result of the first two ideas.
 
 **Why it matters:** if several parts of the code change the same data, errors are very difficult to find:  
@@ -125,7 +125,7 @@ Classes are not forbidden. Use them if a library requires it, or if an object re
 
 ### Event-Driven Architecture
 
-The order of work is defined by **events**: clicks of the user, requests, messages from a queue.  
+The order of work is defined by **events**: user clicks, requests, messages from a queue.  
 One part of the system creates an event, other parts listen and react to it. They do not need to know about each other.
 
 JavaScript itself works in this way.  
@@ -134,7 +134,7 @@ It has one main thread, and the **Event Loop** takes the next task only when the
 **Why it matters:** nobody waits for the result of an event handler.  
 If the handler returns a promise, its errors are not handled:
 messages are lost, and the page stops responding without any explanation.  
-Understanding of this model also helps to avoid:
+Understanding this model also helps to avoid:
 
 * memory leaks, when listeners are not removed,
 * race conditions, when the code expects a specific order of events,
@@ -155,7 +155,7 @@ Understanding of this model also helps to avoid:
 ## Design of the code structure
 
 The first three principles are a part of [SOLID](https://en.wikipedia.org/wiki/SOLID),
-a set of five principles for design of maintainable code.
+a set of five principles for designing maintainable code.
 
 ### Single Responsibility Principle
 
@@ -175,7 +175,7 @@ Small functions with clear names are easier to read, test and reuse.
 * [Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)
 * [Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)
 * [Files - Separate entities by files](https://github.com/UserBug/codeGuide/tree/v3/docs/files/separateEntitiesByFiles.md)
-* [React - Split Hooks if they reach limit](https://github.com/UserBug/codeGuide/tree/v3/docs/react/splitHooksIfTheyReachLimit.md)
+* [React - Split Hooks if they reach the limit](https://github.com/UserBug/codeGuide/tree/v3/docs/react/splitHooksIfTheyReachLimit.md)
 
 **Read more:** [Wikipedia - Single-responsibility principle](https://en.wikipedia.org/wiki/Single-responsibility_principle);  
 "Agile Software Development, Principles, Patterns, and Practices", Robert C. Martin (2002)
@@ -184,7 +184,7 @@ Small functions with clear names are easier to read, test and reuse.
 
 ### Interface Segregation Principle
 
-The code should not depend on data and methods which it does not use.  
+The code should not depend on data and methods that it does not use.  
 If a function needs only the ID and email of the user, do not pass the whole user with 30 fields.
 
 **Why it matters:** a large argument creates a hidden dependency.  
@@ -213,9 +213,9 @@ const sendInvitation = ({ id, email }: { id: string; email: string }) => { /* ..
 ### Dependency Inversion Principle
 
 Business logic should not depend on technical details: a specific database, a library for requests or a file system.  
-Both of them should depend on an agreement between them (abstraction), for example on a type of a function.
+Both of them should depend on an agreement between them (abstraction), for example on a function type.
 
-**Why it matters:** if business logic directly uses a library, replacement of this library changes dozens of files.  
+**Why it matters:** if business logic directly uses a library, replacing this library affects dozens of files.  
 If the logic receives a ready function, you can replace the tool in one place
 and test the logic without a real database.
 
@@ -226,7 +226,7 @@ const getOrderTotal = async (orderId: string) => {
   return calculateTotal(orderResponse.data);
 };
 
-// Business logic depends only on the agreement: "a function which returns an order"
+// Business logic depends only on the agreement: "a function that returns an order"
 type OrderTotalParams = {
   orderId: string;
   fetchOrder: (orderId: string) => Promise<Order>;
@@ -240,8 +240,8 @@ const getOrderTotal = async ({ orderId, fetchOrder }: OrderTotalParams) => {
 
 **Supported by rules:**
 
-* [Split Code - Use One "third party API" per file](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)
-* [TypeScript - No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/noErrorsWarningsLogsInConsole.md)
+* [Split Code - Use One "third-party API" per file](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)
+* [TypeScript - No errors, warnings, or logs in the console](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/noErrorsWarningsLogsInConsole.md)
 
 **Read more:** [Wikipedia - Dependency inversion principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle);  
 "Agile Software Development, Principles, Patterns, and Practices", Robert C. Martin (2002)
@@ -266,7 +266,7 @@ and **low coupling** (unrelated code does not affect each other).
 **Supported by rules:**
 
 * [Split Code - Sustain Single Responsibility](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sustainSingleResponsibility.md)
-* [React - Store hooks in separated files](https://github.com/UserBug/codeGuide/tree/v3/docs/react/storeHooksInSeparatedFiles.md)
+* [React - Store hooks in separate files](https://github.com/UserBug/codeGuide/tree/v3/docs/react/storeHooksInSeparatedFiles.md)
 * [Styles - Do not use inline styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles/doNotUseInlineStyles.md)
 
 **Read more:** [Wikipedia - Separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns);  
@@ -277,7 +277,7 @@ and **low coupling** (unrelated code does not affect each other).
 
 ### Screaming Architecture
 
-The top level folders of the project should show **what the product does**, and not which technical tools it uses.  
+The top-level folders of the project should show **what the product does**, not which technical tools it uses.  
 A plan of a building immediately shows if it is a library or a hospital.  
 In the same way, folders `orders`, `billing` and `notifications` explain the product
 much better than `controllers`, `services` and `models`.
@@ -288,7 +288,7 @@ When files are grouped by module, the feature can be understood, changed or dele
 **Supported by rules:**
 
 * [Files - Screaming Architecture](https://github.com/UserBug/codeGuide/tree/v3/docs/files/screamingArchitecture.md)
-* [Files - Self described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md)
+* [Files - Self-described file names](https://github.com/UserBug/codeGuide/tree/v3/docs/files/selfDescribedFileNames.md)
 
 **Read more:** [Robert C. Martin - Screaming Architecture](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html) (2011);  
 [Wikipedia - Domain-driven design](https://en.wikipedia.org/wiki/Domain-driven_design)
@@ -299,7 +299,7 @@ When files are grouped by module, the feature can be understood, changed or dele
 
 The program is divided into independent modules.  
 Each module hides its internal implementation and gives access only to a small and stable public part.  
-This idea is called **information hiding**: a decision which can change in the future should be known only to one module.
+This idea is called **information hiding**: a decision that can change in the future should be known only to one module.
 
 **Why it matters:** without modules, one change can break many other places.  
 Modules limit the number of affected files,
@@ -332,15 +332,15 @@ Code should be as easy to read as a well-written text.
   Names of functions are also visible in error reports, and comments are not.
 
 **Why it matters:** engineers read code much more often than they write it.  
-Clear code speeds up code review, search for errors and the start of new team members.
+Clear code speeds up code review, the search for errors, and the onboarding of new team members.
 
 **Supported by rules:**
 
 * [Naming convention - Use descriptive names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/useDescriptiveNames.md)
-* [Naming convention - Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
+* [Naming convention - Self-documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
 * [Naming convention - Verb in Function name](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/verbInFunctionName.md)
 * [Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)
-* [TypeScript - Remove commented code](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/removeCommentedCode.md)
+* [TypeScript - Remove commented-out code](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/removeCommentedCode.md)
 
 **Read more:** [Wikipedia - Code smell](https://en.wikipedia.org/wiki/Code_smell);  
 "Clean Code: A Handbook of Agile Software Craftsmanship", Robert C. Martin (2008)
@@ -350,10 +350,10 @@ Clear code speeds up code review, search for errors and the start of new team me
 ### Don't Repeat Yourself
 
 Each piece of **knowledge** should be described only in one place of the system.  
-The principle is about knowledge, and not only about the same lines of code:
+The principle is about knowledge, not only about identical lines of code:
 
 * The same business rule in the form and on the server is a duplicate, even if the code looks different.
-* Two functions with the same code are not duplicates, if they describe different business rules.
+* Two functions with the same code are not duplicates if they describe different business rules.
 
 **Why it matters:** when a rule is stored in several places, it is easy to forget one of them.  
 Such an error is hard to find, because each separate place looks correct.
@@ -378,17 +378,17 @@ Choose the simplest correct solution. This principle is also known as KISS.
 * Do not create abstractions "for the future".
 * Do not optimize code before you have measured the problem.
 * Do not replace a clear `if` with a "smart" construction only to save a few lines.
-* If a direct call of a function is enough, do not add a queue of messages.
+* If a direct function call is enough, do not add a message queue.
 
 **Why it matters:** each additional layer has to be understood, tested and maintained.  
-This principle balances all others: the goal is a working and maintainable product, and not a perfect diagram.
+This principle balances all others: the goal is a working and maintainable product, not a perfect diagram.
 
 **Supported by rules:**
 
 * [The spirit of the law is above the letter](https://github.com/UserBug/codeGuide/tree/v3#the-spirit-of-the-law-is-above-the-letter)
 * [Split Code - Reduce Heavy nesting](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/reduceHeavyNesting.md)
 * [React - Use Redux only for common data](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useReduxOnlyForCommonData.md)
-* [React - Memorize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
+* [React - Memoize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
 
 **Read more:** [Wikipedia - KISS principle](https://en.wikipedia.org/wiki/KISS_principle);  
 "The Art of Unix Programming", Eric S. Raymond (2003)
@@ -405,13 +405,13 @@ A test checks only input and output, and does not know how the code works inside
 * **Server** - this request should give this response.
 * **Component** - after this action the user should see this text.
 
-**Why it matters:** tests which check the internal implementation fail after each refactoring,
+**Why it matters:** tests that check the internal implementation fail after each refactoring,
 even if everything works correctly.  
 As a result, engineers are afraid to improve the code, and its quality goes down.
 
 **Supported by rules:**
 
-* [React Component testing - Test as “black box”](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/testAsBlackBox.md)
+* [React Component testing - Test as a “black box”](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/testAsBlackBox.md)
 * [React Component testing - Do not test Snapshots](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/doNotTestSnapshots.md)
 * [React Component testing - Use at least "data-testid"](https://github.com/UserBug/codeGuide/tree/v3/docs/reactComponentTesting/useDataTestid.md)
 
@@ -439,7 +439,7 @@ const [user, settings] = await Promise.all([fetchUser(), fetchSettings()]);
 Use `Promise.allSettled` if you need all results, even when some of the operations fail.
 
 **Why it matters:** a page with 5 sequential requests can lose several seconds.  
-In serverless functions, the time of waiting also costs money.  
+In serverless functions, waiting time also costs money.  
 It is one of the easiest ways to make the application faster.
 
 **Supported by rules:**
@@ -453,7 +453,7 @@ It is one of the easiest ways to make the application faster.
 
 ---
 
-### Referential Equality and Memorization
+### Referential Equality and Memoization
 
 JavaScript compares simple values (strings, numbers, booleans) by value,  
 but objects, arrays and functions by **reference**, the place in memory:
@@ -467,22 +467,22 @@ React uses this comparison to decide if props have changed.
 If the parent creates a new object or function on each render,
 the child component receives a "new" value and renders again, although the content is the same.
 
-React has three tools for **memorization** (saving of a previous result):
+React has three tools for **memoization** (saving a previous result):
 
 * `React.memo` - skips the render of a component if its props are the same.
 * `useCallback` - saves a function between renders.
 * `useMemo` - saves a calculated value between renders.
 
 They work together: `React.memo` is useless if the parent always passes new objects and functions.  
-Memorization also uses memory and makes the code more complex, so use it only where it is really needed.
+Memoization also uses memory and makes the code more complex, so use it only where it is really needed.
 
-**Why it matters:** unnecessary renders are one of the most common reasons of slow React applications.  
-The same idea is important outside of React, for example for cache and search for duplicates.
+**Why it matters:** unnecessary renders are one of the most common reasons for slow React applications.  
+The same idea is important outside React, for example, for caching and finding duplicates.
 
 **Supported by rules:**
 
-* [React - Memorize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
-* [React - Reduce functions re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
+* [React - Memoize large components](https://github.com/UserBug/codeGuide/tree/v3/docs/react/memorizeLargeComponents.md)
+* [React - Reduce function re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
 * [React - Use useRef for transient values](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useRefForTransientValues.md)
 
 **Read more:** react.dev - [memo](https://react.dev/reference/react/memo),
@@ -496,4 +496,4 @@ The same idea is important outside of React, for example for cache and search fo
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

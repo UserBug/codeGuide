@@ -1,6 +1,6 @@
 ## React - Naming template for useState, useRef, useContext
 
-To clearly identify the variables working with the state, ref or context, we should use prefixes:
+To clearly identify variables that work with state, refs, or context, we should use prefixes:
 
 * `useState` - `state***` and `setState***`
 * `useRef` - `ref***`
@@ -58,4 +58,4 @@ const useCountInput = () => {
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

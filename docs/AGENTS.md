@@ -87,8 +87,8 @@ priority over this file.
 - Prefer `map`, `filter`, `reduce` over manual loops.
 - Do not duplicate business rules. Keep each rule and constant in one place.
   Do not merge functions that only look the same but have different meaning.
-- Call a third party library or API only from its own adapter file. Business
-  logic uses the adapter. One file works with one third party API.
+- Call a third-party library or API only from its own adapter file. Business
+  logic uses the adapter. One file works with one third-party API.
 
 ## TypeScript
 
@@ -133,7 +133,7 @@ priority over this file.
 - Destructure props in the arguments, one level only. Set default values there.
 - Controlled components use `value` and `onChange` with the same data shape.
 - Web and Native versions of a component have the same name, file structure,
-  props, and test ids. Keep shared types and logic in one place.
+  props, and test IDs. Keep shared types and logic in one place.
 
 ### Hooks
 
@@ -197,7 +197,7 @@ priority over this file.
 - Set `data-testid` (Web) or `testID` (Native) on the root element of each
   component. Default value is the component name. Inner elements:
   `UserCardSaveButton`.
-- Find elements at least by test id. Role or label is better, if the element has
+- Find elements at least by test ID. Role or label is better if the element has
   a stable one. Never use CSS classes or markup structure.
 
 ## Exceptions

@@ -15,7 +15,7 @@ Both are allowed, and both are removed during compilation. For the shape of an o
 In some cases only one of them works:
 
 * Use `type` for a list of possible values and other unions: `"small" | "large"`.
-* Use `interface` to extend types of a third party library.
+* Use `interface` to extend types of a third-party library.
 
 **Attention:** two interfaces with the same name are silently merged into one, which can hide a mistake.
 
@@ -79,4 +79,4 @@ const SaveButton = () => <Button data-testid="SaveButton" size="small" label={tr
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

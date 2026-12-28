@@ -1,8 +1,8 @@
 ## React Component testing - Names and extensions
 
-All tests should be placed in sub-folder `__tests__` of Component.  
-Tests files should have same name as file/function/component and have `.test.tsx` or `.test.ts` in the end.  
-Replacements of real modules and test data (mocks) should be placed in sub-folder `__tests__/__mocks__`.
+All tests should be placed in the `__tests__` subfolder of the component.  
+Test files should have the same name as the tested file, function, or component, and end with `.test.tsx` or `.test.ts`.  
+Replacements of real modules and test data (mocks) should be placed in the `__tests__/__mocks__` subfolder.
 
 [Configuring Jest](https://jestjs.io/docs/configuration)
 
@@ -28,4 +28,4 @@ userCard
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

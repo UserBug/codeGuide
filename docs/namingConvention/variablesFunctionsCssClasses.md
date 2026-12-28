@@ -1,6 +1,6 @@
 ## Naming convention - Variables, functions, CSS classes
 
-Variables, functions, CSS classes should use CamelCase naming with lowercase first letter.
+Variables, functions, and CSS classes should use camelCase: the first letter is always in lowercase.
 
 Exceptions have their own rules:
 
@@ -47,4 +47,4 @@ CSS class names are checked during code review.
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

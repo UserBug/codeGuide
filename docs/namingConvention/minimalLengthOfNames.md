@@ -1,7 +1,7 @@
-## Naming convention - Minimal length of names
+## Naming convention - Minimum length of names
 
 Names of variables, functions and arguments must have a meaningful length.  
-Single letter names hide the intent and make code harder to read and review.
+Single-letter names hide the intent and make code harder to read and review.
 
 * Do not use names shorter than **2 characters**.
 * Prefer full, descriptive words.
@@ -51,4 +51,4 @@ const requestError = new Error('Request failed');
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

@@ -1,7 +1,7 @@
 ## Async - Avoid await in loop
 
-`await` inside a loop starts operations one by one: each next request waits for the previous one.  
-In most cases it is not necessary and makes the code many times slower.  
+`await` inside a loop starts operations one by one: each request waits for the previous one.  
+In most cases, this is not necessary, and it makes the code many times slower.  
 For example, 10 requests of 1 second take 10 seconds instead of 1.
 
 Create a list of promises and wait for all of them together:
@@ -52,4 +52,4 @@ For a very long list, send requests in small groups.
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

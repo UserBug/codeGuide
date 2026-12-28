@@ -1,7 +1,7 @@
 ## Async - Use await only when data is needed
 
 Move `await` to the place where its result is really used.  
-Otherwise the function waits for data even in cases when this data is not needed.
+Otherwise, the function waits for data even in cases when this data is not needed.
 
 ##### ❌ BAD
 
@@ -40,4 +40,4 @@ Related: [Code Guide - Async - Prevent waterfall chains](https://github.com/User
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov
+Copyright © 2017 - 2027 Stas Kochenkov

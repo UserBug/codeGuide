@@ -4,15 +4,15 @@
 // [ESLint] - the problem is found by eslint.config.mjs
 // [Review] - the problem can be found only during code review
 //
-// [ESLint] Self described file names: the name of the file is in snake_case
+// [ESLint] Self-described file names: the name of the file is in snake_case
 // [Review] Separate entities by files: orders, users, countries, and settings are in one file
 
-// [ESLint] Support only case-sensitive path: the real name of the file is "commonGood"
+// [ESLint] Support only case-sensitive paths: the real name of the file is "commonGood"
 import { fetchOrders } from "./commongood";
 // [ESLint] Separate exports: circular import, client_bad.tsx also imports this file
 import { PAGE_TITLE } from "./client_bad";
 // [Review] Discuss and describe each new npm package: nobody approved this package
-// [ESLint] The package is also not installed, so the import can not be resolved
+// [ESLint] The package is also not installed, so the import cannot be resolved
 import moment from "moment";
 
 // [ESLint] Avoid barrel files
@@ -48,27 +48,27 @@ let lastError: any = undefined;
 // [ESLint] TODO template: no author and no ticket
 // TODO fix this later
 
-// [ESLint] Remove commented code
+// [ESLint] Remove commented-out code
 
 // const oldTotal = calculateOldTotal(order);
 // sendOldTotal(oldTotal);
 
-// [ESLint] Respect all eslint rules: the comment disables all rules
+// [ESLint] Respect all ESLint rules: the comment disables all rules
 // eslint-disable-next-line
 const legacyConfig: any = {};
 
-// [ESLint] Respect all eslint rules: no explanation why the rule is disabled
+// [ESLint] Respect all ESLint rules: no explanation why the rule is disabled
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const legacyResponse: any = {};
 
-// [ESLint] Respect all eslint rules: the comment is not needed, the next line does not have this problem
+// [ESLint] Respect all ESLint rules: the comment is not needed, the next line does not have this problem
 // eslint-disable-next-line no-console -- Logs are necessary here
 const legacyOrders = [legacyConfig, legacyResponse];
 
 // [ESLint] Use semicolons
 export const retryDelay = max_retries * 1000
 
-// [ESLint] Use descriptive names: "data" and "newOrder". Minimal length of names: "p"
+// [ESLint] Use descriptive names: "data" and "newOrder". Minimum length of names: "p"
 export const mergeOrder = (data: any) => {
   const p = data.price;
   const newOrder = { ...data, price: p };
@@ -76,7 +76,7 @@ export const mergeOrder = (data: any) => {
 };
 
 // [ESLint] Variables with a boolean value should start with "is", "has", "should", "can"
-// [Review] Self documenting code: the comment explains "what", because names do not explain it
+// [Review] Self-documenting code: the comment explains "what", because names do not explain it
 export const process = (order: any) => {
   // check that order is paid and price is more than 100
   const flag: boolean = order.status === "paid" && order.price > 100;
@@ -99,11 +99,11 @@ export function calculateTotal(price: any, count: any, taxRate: any, discount: a
   return price * count * (1 + taxRate) - discount;
 }
 
-// [ESLint] Avoid nested destruction
+// [ESLint] Avoid nested destructuring
 export const getCity = ({ customer: { address } }: any) => address.city;
 
 // [ESLint] Use only English in code
-export const getErrorText = () => "Заказ не найден";
+export const getErrorText = () => "Замовлення не знайдено";
 
 // [ESLint] Reduce heavy nesting: 5 levels of nesting, high complexity
 // [Review] Return early: conditions wrap the whole function instead of a check at the beginning
@@ -164,10 +164,10 @@ export const readTaxRate = (onComplete: any) => {
 };
 
 // [Review] Sustain single responsibility: the function validates, saves, sends, and logs
-// [Review] Use one "third party API" per file: storage, network, and dates are used in the business logic
+// [Review] Use one "third-party API" per file: storage, network, and dates are used in the business logic
 // [Review] URL: the path should be "/save-order"
 export const validateAndSaveAndSendOrder = async (order: any) => {
-  // [ESLint] No errors, warnings, logs in console
+  // [ESLint] No errors, warnings, or logs in the console
   console.log("Order", order);
   if (!order.id) {
     throw new Error("No id");

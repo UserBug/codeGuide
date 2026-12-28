@@ -1,8 +1,10 @@
-## Styles - Use global class .RTL and .LTR
-to made different style for language direction.
-Style of Components should be separated from they structure.  
-It helps to do less changes in JSX and reuse components.  
-Complicated styles for different languages can be solved only by SCSS
+## Styles - Use global classes .RTL and .LTR
+
+Use these classes to create different styles for each language direction  
+(right-to-left, for example Arabic, and left-to-right, for example English).  
+The styles of components should be separated from their structure.  
+This helps to make fewer changes in JSX and to reuse components.  
+Complex styles for different languages can be implemented with SCSS only.
 
 ##### ❌ BAD
 
@@ -56,4 +58,4 @@ const DirectionIcon = () => (
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

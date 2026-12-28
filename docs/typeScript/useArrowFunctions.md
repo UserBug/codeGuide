@@ -1,6 +1,6 @@
 ## TypeScript - Use arrow functions
 
-in all cases when you don't need context of this particular function.
+Use arrow functions in all cases when you don't need the function's own context (`this`).
 
 [npm - eslint-plugin-prefer-arrow-functions](https://www.npmjs.com/package/eslint-plugin-prefer-arrow-functions)  
 [MDN - Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)  
@@ -17,7 +17,7 @@ function sum({price, tax}: {price: number; tax: number}) {
 ##### ✔ GOOD
 
 ```typescript
-const sum = ({price, tax}: {price: number; tax: number}) => (price + tax); // "sum" is named arrow function which has name in stacktrace
+const sum = ({price, tax}: {price: number; tax: number}) => (price + tax); // "sum" is a named arrow function, so its name is visible in the stack trace
 ```
 
 ---
@@ -27,4 +27,4 @@ const sum = ({price, tax}: {price: number; tax: number}) => (price + tax); // "s
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 
