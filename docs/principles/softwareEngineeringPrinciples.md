@@ -114,7 +114,7 @@ Classes are not forbidden. Use them if a library requires it, or if an object re
 
 **Supported by rules:**
 
-* [JavaScript - Use arrow functions](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useArrowFunctions.md)
+* [TypeScript - Use arrow functions](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useArrowFunctions.md)
 * [React - Use functional setState updates](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useFunctionalSetStateUpdates.md)
 * [React - Save only plain serializable objects in Redux](https://github.com/UserBug/codeGuide/tree/v3/docs/react/saveOnlyPlainSerializableObjectsInRedux.md)
 
@@ -142,8 +142,8 @@ Understanding of this model also helps to avoid:
 
 **Supported by rules:**
 
-* [JavaScript - Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/eventHandlerShouldNotReturnAPromise.md)
-* [JavaScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferPromise.md)
+* [TypeScript - Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/eventHandlerShouldNotReturnAPromise.md)
+* [TypeScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferPromise.md)
 * [Async - Handle all promises](https://github.com/UserBug/codeGuide/tree/v3/docs/async/handleAllPromises.md)
 * [Split Code - Move Out Nested callbacks](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/moveOutNestedCallbacks.md)
 
@@ -201,7 +201,7 @@ const sendInvitation = ({ id, email }: { id: string; email: string }) => { /* ..
 
 **Supported by rules:**
 
-* [JavaScript - Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useDestructuringInFunctionsArguments.md)
+* [TypeScript - Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useDestructuringInFunctionsArguments.md)
 * [React - Destructure props on one level](https://github.com/UserBug/codeGuide/tree/v3/docs/react/destructurePropsOnOneLevel.md)
 * [React - Components must have typed props](https://github.com/UserBug/codeGuide/tree/v3/docs/react/componentsMustHaveTypedProps.md)
 
@@ -241,7 +241,7 @@ const getOrderTotal = async ({ orderId, fetchOrder }: OrderTotalParams) => {
 **Supported by rules:**
 
 * [Split Code - Use One "third party API" per file](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/useOneThirdPartyApiPerFile.md)
-* [JavaScript - No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/noErrorsWarningsLogsInConsole.md)
+* [TypeScript - No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/noErrorsWarningsLogsInConsole.md)
 
 **Read more:** [Wikipedia - Dependency inversion principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle);  
 "Agile Software Development, Principles, Patterns, and Practices", Robert C. Martin (2002)
@@ -340,7 +340,7 @@ Clear code speeds up code review, search for errors and the start of new team me
 * [Naming convention - Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
 * [Naming convention - Verb in Function name](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/verbInFunctionName.md)
 * [Split Code - Slice Long Functions](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/sliceLongFunctions.md)
-* [JavaScript - Remove commented code](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/removeCommentedCode.md)
+* [TypeScript - Remove commented code](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/removeCommentedCode.md)
 
 **Read more:** [Wikipedia - Code smell](https://en.wikipedia.org/wiki/Code_smell);  
 "Clean Code: A Handbook of Agile Software Craftsmanship", Robert C. Martin (2008)

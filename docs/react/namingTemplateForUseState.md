@@ -17,9 +17,12 @@ const theme = useContext(ThemeContext);
 ##### ✔ GOOD
 
 ```tsx
-const [stateCount, setStateCount] = useState(0);
-const refInput = useRef<HTMLInputElement>(null);
-const contextTheme = useContext(ThemeContext);
+const useCountInput = () => {
+  const [stateCount, setStateCount] = useState(0);
+  const refInput = useRef<HTMLInputElement>(null);
+  const contextTheme = useContext(ThemeContext);
+  // ...
+};
 ```
 
 **Automation:** ESLint

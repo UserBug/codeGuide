@@ -1,4 +1,4 @@
-## JavaScript - Respect all eslint rules
+## TypeScript - Respect all eslint rules
 
 Eslint is a very important tool in the development. It can be distracting in the beginning, but it allow:
 
@@ -97,7 +97,7 @@ Combine all their options in one place:
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

@@ -1,4 +1,4 @@
-## JavaScript - Should I use TypeScript?
+## TypeScript - Should I use TypeScript?
 
 **Summary:** Yes, use TypeScript for all new code.
 
@@ -29,12 +29,12 @@ If TypeScript is not possible in the project, use JSDoc.
 [Node.js - TypeScript](https://nodejs.org/api/typescript.html)
 
 Related:  
-[Code Guide - JavaScript - Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferTypeAndInterfaceOverEnum.md)  
-[Code Guide - JavaScript - JSDoc for static typing](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/jsDocForStaticTyping.md)
+[Code Guide - TypeScript - Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferTypeAndInterfaceOverEnum.md)  
+[Code Guide - TypeScript - JSDoc for static typing](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/jsDocForStaticTyping.md)
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

@@ -60,10 +60,12 @@ const SimpleForm = ({ value, onChange, onSubmit }: SimpleFormProps) => {
   return (
     <div data-testid="SimpleForm">
       <input data-testid="SimpleFormInput" value={value} onChange={handleInputChange} />
-      <button data-testid="SimpleFormSubmit" onClick={onSubmit}>Submit</button>
+      <button data-testid="SimpleFormSubmit" onClick={onSubmit}>{translate('SUBMIT')}</button>
     </div>
   );
 };
+
+export default SimpleForm;
 ```
 
 ```tsx
@@ -72,10 +74,12 @@ const SimpleForm = ({ value, onChange, onSubmit }: SimpleFormProps) => (
   <View testID="SimpleForm">
     <TextInput testID="SimpleFormInput" value={value} onChangeText={onChange} />
     <Pressable testID="SimpleFormSubmit" onPress={onSubmit}>
-      <Text>Submit</Text>
+      <Text>{translate('SUBMIT')}</Text>
     </Pressable>
   </View>
 );
+
+export default SimpleForm;
 ```
 
 **Automation:** code review. Common types from `types.ts` are checked by TypeScript.

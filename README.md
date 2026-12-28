@@ -8,7 +8,7 @@ and suggest a better approach.
 * [Principles](https://github.com/UserBug/codeGuide/tree/v3/docs/principles)
 * [Naming convention](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention)
 * [Files](https://github.com/UserBug/codeGuide/tree/v3/docs/files)
-* [JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+* [TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 * [Async](https://github.com/UserBug/codeGuide/tree/v3/docs/async)
 * [Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
 * [React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)

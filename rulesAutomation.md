@@ -1,7 +1,7 @@
 ## Rules automation
 
 How each rule of the guide can be checked automatically.  
-Installation of the ESLint configuration: [How to use configurations from this guide](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/respectAllEslintRules.md#how-to-use-configurations-from-this-guide)
+Installation of the ESLint configuration: [How to use configurations from this guide](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md#how-to-use-configurations-from-this-guide)
 
 * **In ESLint** - the rule is checked by [eslint.config.mjs](https://github.com/UserBug/codeGuide/tree/v3/eslint.config.mjs).
   * **yes** - ESLint finds typical violations of the rule.
@@ -19,7 +19,7 @@ Total: 87 rules. ESLint checks 29 of them, 22 are checked partially, and 36 are 
 | [Minimal length of names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/minimalLengthOfNames.md) | yes | `id-length` | yes |
 | [Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md) | no | - | yes |
 | [Variables, functions, CSS classes](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/variablesFunctionsCssClasses.md) | partially | `@typescript-eslint/naming-convention` | yes |
-| [JavaScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/javaScriptClasses.md) | yes | `@typescript-eslint/naming-convention`<br>`new-cap` | yes |
+| [TypeScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/typeScriptClasses.md) | yes | `@typescript-eslint/naming-convention`<br>`new-cap` | yes |
 | [Global constants](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/constants.md) | yes | `@typescript-eslint/naming-convention` | yes |
 | [Verb in Function name](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/verbInFunctionName.md) | partially | `no-restricted-syntax`<br>`@typescript-eslint/naming-convention` | yes |
 | [URL](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/url.md) | no | - | yes |
@@ -37,27 +37,27 @@ Total: 87 rules. ESLint checks 29 of them, 22 are checked partially, and 36 are 
 | [Avoid barrel files](https://github.com/UserBug/codeGuide/tree/v3/docs/files/avoidBarrelFiles.md) | partially | `no-barrel-files/no-barrel-files`<br>`no-restricted-imports` | yes |
 | [Support only case-sensitive path](https://github.com/UserBug/codeGuide/tree/v3/docs/files/supportOnlyCaseSensitivePath.md) | yes | `import-x/no-unresolved` | yes |
 
-### JavaScript
+### TypeScript
 
 | Rule name | In ESLint | ESLint rule name | In AGENTS.md |
 |---|---|---|---|
-| [Should I use TypeScript?](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/shouldIUseTypeScript.md) | no | - | yes |
-| [Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferTypeAndInterfaceOverEnum.md) | yes | `no-restricted-syntax` | yes |
-| [JSDoc for static typing](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/jsDocForStaticTyping.md) | no | - | yes |
-| [Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/respectAllEslintRules.md) | yes | `@eslint-community/eslint-comments/no-unlimited-disable`<br>`@eslint-community/eslint-comments/require-description` | yes |
-| [Use Semicolons](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useSemicolons.md) | yes | `@stylistic/semi` | yes |
-| [New variables should contain null](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/newVariablesShouldContainNull.md) | yes | `@typescript-eslint/init-declarations`<br>`no-undefined`<br>`no-undef-init` | yes |
-| [Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useDestructuringInFunctionsArguments.md) | partially | `no-restricted-syntax` | yes |
-| [Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/avoidNestedDestruction.md) | yes | `no-restricted-syntax` | yes |
-| [Use arrow functions](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useArrowFunctions.md) | yes | `prefer-arrow-functions/prefer-arrow-functions` | yes |
-| [Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/returnEarly.md) | no | - | yes |
-| [Use public class fields syntax](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/usePublicClassFieldsSyntax.md) | partially | `unicorn/prefer-class-fields`<br>`no-restricted-syntax` | yes |
-| [Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferPromise.md) | no | - | yes |
-| [Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/eventHandlerShouldNotReturnAPromise.md) | yes | `@typescript-eslint/no-misused-promises` | yes |
-| [No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/noErrorsWarningsLogsInConsole.md) | yes | `no-console` | yes |
-| [Use only English in code](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useOnlyEnglishInCode.md) | partially | `i18next/no-literal-string`<br>`no-restricted-syntax` | yes |
-| [Remove commented code](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/removeCommentedCode.md) | yes | `sonarjs/no-commented-code` | yes |
-| [Discuss and describe each new npm package](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/discussAndDescribeEachNewNpmPackage.md) | no | - | yes |
+| [Should I use TypeScript?](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/shouldIUseTypeScript.md) | no | - | yes |
+| [Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferTypeAndInterfaceOverEnum.md) | yes | `no-restricted-syntax` | yes |
+| [JSDoc for static typing](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/jsDocForStaticTyping.md) | no | - | yes |
+| [Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md) | yes | `@eslint-community/eslint-comments/no-unlimited-disable`<br>`@eslint-community/eslint-comments/require-description` | yes |
+| [Use Semicolons](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useSemicolons.md) | yes | `@stylistic/semi` | yes |
+| [New variables should contain null](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/newVariablesShouldContainNull.md) | yes | `@typescript-eslint/init-declarations`<br>`no-undefined`<br>`no-undef-init` | yes |
+| [Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useDestructuringInFunctionsArguments.md) | partially | `no-restricted-syntax` | yes |
+| [Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md) | yes | `no-restricted-syntax` | yes |
+| [Use arrow functions](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useArrowFunctions.md) | yes | `prefer-arrow-functions/prefer-arrow-functions` | yes |
+| [Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/returnEarly.md) | no | - | yes |
+| [Use public class fields syntax](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/usePublicClassFieldsSyntax.md) | partially | `unicorn/prefer-class-fields`<br>`no-restricted-syntax` | yes |
+| [Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferPromise.md) | no | - | yes |
+| [Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/eventHandlerShouldNotReturnAPromise.md) | yes | `@typescript-eslint/no-misused-promises` | yes |
+| [No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/noErrorsWarningsLogsInConsole.md) | yes | `no-console` | yes |
+| [Use only English in code](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useOnlyEnglishInCode.md) | partially | `i18next/no-literal-string`<br>`no-restricted-syntax` | yes |
+| [Remove commented code](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/removeCommentedCode.md) | yes | `sonarjs/no-commented-code` | yes |
+| [Discuss and describe each new npm package](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/discussAndDescribeEachNewNpmPackage.md) | no | - | yes |
 
 ### Async
 

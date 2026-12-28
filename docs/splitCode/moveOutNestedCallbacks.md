@@ -16,12 +16,12 @@ Deeper nesting can be fixed by:
 
 ##### ❌ BAD
 
-```javascript
-const addHandlers = (elements) => {
+```typescript
+const addHandlers = (elements: HTMLElement[]) => {
     // Root level
     elements.forEach((element) => {
         // Nested callback - 1 level
-        const pageId = element.getAttribute('pageId');
+        const pageId = element.getAttribute('pageId') ?? '';
         element.addEventListener('click', () => {
             // Nested callback - 2 level
             getPageText(pageId).then((text) => {
@@ -38,27 +38,26 @@ const addHandlers = (elements) => {
 
 ##### ✔ GOOD
 
-```javascript
-const showPage = async (pageId) => {
+```typescript
+const showPage = async (pageId: string) => {
     // Root level
-    try {
-        const text = await getPageText(pageId);
-        renderPageText({pageId, text});
-    } catch (pageError) {
-        appLogger.error(`Page ${pageId} is not loaded`, pageError);
-    }
+    const text = await getPageText(pageId);
+    renderPageText({pageId, text});
 };
 
-const createShowPageHandler = (pageId) => () => {
+const createShowPageHandler = (pageId: string) => () => {
     // Function created by a Higher-order function
-    void showPage(pageId); // All errors are handled inside
+    showPage(pageId).catch((pageError) => {
+        // Nested callback - 1 level
+        appLogger.error(new Error(`Page ${pageId} is not loaded`, {cause: pageError}));
+    });
 };
 
-const addHandlers = (elements) => {
+const addHandlers = (elements: HTMLElement[]) => {
     // Root level
     elements.forEach((element) => {
         // Nested callback - 1 level
-        const pageId = element.getAttribute('pageId');
+        const pageId = element.getAttribute('pageId') ?? '';
         element.addEventListener('click', createShowPageHandler(pageId));
     });
 };
@@ -76,7 +75,7 @@ In tests the limit is 3, because `describe` and `it` use two levels.
 [eslint - max-nested-callbacks](https://eslint.org/docs/latest/rules/max-nested-callbacks)  
 [eslint-plugin-unicorn - consistent-function-scoping](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-function-scoping.md)
 
-Related: [Code Guide - JavaScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferPromise.md)
+Related: [Code Guide - TypeScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferPromise.md)
 
 ---
 

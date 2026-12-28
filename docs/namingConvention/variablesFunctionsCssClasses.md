@@ -5,7 +5,7 @@ Variables, functions, CSS classes should use CamelCase naming with lowercase fir
 Exceptions have their own rules:
 
 * [Global constants](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/constants.md)
-* [JavaScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/javaScriptClasses.md) (including React components)
+* [TypeScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/typeScriptClasses.md) (including React components)
 
 [Google - TS Styleguide - Rules by identifier type](https://google.github.io/styleguide/tsguide.html#rules-by-identifier-type)  
 [Mozilla - JS Styleguide - Variable names](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript#variable_names)
@@ -26,10 +26,11 @@ const SEND_ORDER = () => {};
 ##### ✔ GOOD
 
 ```typescript
-const orderTotal = calculateOrderTotal();
 const shippingAddress = { city: 'Paris' };
 let userName = 'Default name, which will be replaced';
-const sendOrder = () => {};
+const sendOrder = () => {
+  const orderTotal = calculateOrderTotal();
+};
 ```
 
 ```css

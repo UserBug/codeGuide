@@ -50,7 +50,7 @@ The command `npm run lint` skips bad examples, because their problems are expect
 Related:
 
 * [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/rulesAutomation.md)
-* [JavaScript - Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/respectAllEslintRules.md)
+* [TypeScript - Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md)
 
 ---
 

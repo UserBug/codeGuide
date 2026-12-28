@@ -1,4 +1,4 @@
-## JavaScript - Use only English in code
+## TypeScript - Use only English in code
 
 To display the text in a local language, use the function translator.
 
@@ -12,7 +12,7 @@ Benefits:
 
 ##### ❌ BAD
 
-```javascript
+```typescript
 /**
  * Показать ошибку если страница недоступна
  */
@@ -27,7 +27,7 @@ const renderWarning = () => (
 
 ##### ✔ GOOD
 
-```javascript
+```typescript
 /**
  * Show error if page not available
  */
@@ -42,7 +42,7 @@ const renderWarning = () => (
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

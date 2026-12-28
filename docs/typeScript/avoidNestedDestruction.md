@@ -1,4 +1,4 @@
-## JavaScript - Avoid nested destruction
+## TypeScript - Avoid nested destruction
 
 Retrieving a value from a deep level of an object using destructuring syntax  
 has a number of undesirable consequences:
@@ -35,7 +35,7 @@ const { city, street } = user?.profile?.address || {};
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

@@ -4,7 +4,7 @@
 * [Minimal length of names](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/minimalLengthOfNames.md)
 * [Self documenting code](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/selfDocumentingCode.md)
 * [Variables, functions, CSS classes](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/variablesFunctionsCssClasses.md)
-* [JavaScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/javaScriptClasses.md)
+* [TypeScript Classes and types](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/typeScriptClasses.md)
 * [Global constants](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/constants.md)
 * [Verb in Function name](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/verbInFunctionName.md)
 * [URL](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/url.md)

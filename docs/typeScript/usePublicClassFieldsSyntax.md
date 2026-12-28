@@ -1,4 +1,4 @@
-## JavaScript - Use public class fields syntax
+## TypeScript - Use public class fields syntax
 
 Use the constructor only when necessary,  
 otherwise define public properties and methods in the class body.
@@ -11,14 +11,16 @@ otherwise define public properties and methods in the class body.
 
 ##### ❌ BAD
 
-```javascript
+```typescript
 class Basket {
+    count: number;
+
     constructor() {
         this.count = 0;
         this.handleAdd = this.handleAdd.bind(this);
     }
 
-    handleAdd({add}) {
+    handleAdd({add}: {add: number}) {
         this.count += add;
     }
 }
@@ -26,11 +28,11 @@ class Basket {
 
 ##### ✔ GOOD
 
-```javascript
+```typescript
 class Basket {
     count = 0;
 
-    handleAdd = ({add}) => {
+    handleAdd = ({add}: {add: number}) => {
         this.count += add;
     };
 }
@@ -38,7 +40,7 @@ class Basket {
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

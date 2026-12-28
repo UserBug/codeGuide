@@ -1,4 +1,4 @@
-## JavaScript - New variables should contain null
+## TypeScript - New variables should contain null
 
 All created, without any known values, new variables should contain null.  
 This rule helps to easily distinguish non-existent properties and variables from cleaned or already created but not have
@@ -47,7 +47,7 @@ const userProfile = {
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

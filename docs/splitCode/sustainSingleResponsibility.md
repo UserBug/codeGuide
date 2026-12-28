@@ -32,8 +32,8 @@ Related: [Code Guide - Software engineering principles - Single Responsibility P
 
 ##### ❌ BAD
 
-```javascript
-const getPage = async (pageId) => {
+```typescript
+const getPage = async (pageId: string) => {
     console.log('Start read'); // Logging operation
 
     const pageContent = (
@@ -51,52 +51,56 @@ const getPage = async (pageId) => {
 
 ##### ✔ GOOD
 
-```javascript
-// appLogger.js - Contain logic only about "How to log"
+```typescript
+// appLogger.ts - Contain logic only about "How to log"
 const appLogger = pino({ /* settings */ });
 
 export default appLogger;
 ```
 
-```javascript
-// fileService.js - Contain logic only about "How to work with files"
-const DEFAULT_FILE_PARAMS = {encoding: 'utf8'};
+```typescript
+// fileService.ts - Contain logic only about "How to work with files"
+const DEFAULT_FILE_PARAMS = {encoding: 'utf8'} as const;
 
-export const createFilePath = ({directory, fileName}) => (
+export const createFilePath = ({directory, fileName}: {directory: string; fileName: string}) => (
     `${directory}/${fileName}`
 );
 
-export const readFile = (filePath) => (
+export const readFile = (filePath: string) => (
     fsPromises.readFile(filePath, DEFAULT_FILE_PARAMS)
 );
 ```
 
-```javascript
-// pageService.js - Contain logic only about "How to work with Pages"
+```typescript
+// readPageContent.ts - Contain logic only about "How to work with Pages"
 const PAGES_DIRECTORY = 'pagesDir';
 const PAGES_FILE_FORMAT = 'html';
 
-const createPageFilePath = (pageId) => (
+const createPageFilePath = (pageId: string) => (
     createFilePath({
         directory: PAGES_DIRECTORY,
         fileName: `${pageId}.${PAGES_FILE_FORMAT}`,
     })
 );
 
-export const readPageContent = (pageId) => (
+const readPageContent = (pageId: string) => (
     readFile(createPageFilePath(pageId))
 );
+
+export default readPageContent;
 ```
 
-```javascript
-// getPage.js - Contain business workflow sequence,
+```typescript
+// getPage.ts - Contain business workflow sequence,
 // without implementation details of each step
-const getPage = async (pageId) => {
+const getPage = async (pageId: string) => {
     appLogger.info('Start read');
     const pageContent = await readPageContent(pageId);
     appLogger.info('End read');
     return pageContent;
 };
+
+export default getPage;
 ```
 
 **Automation:** code review and instructions for code agents (`AGENTS.md`)

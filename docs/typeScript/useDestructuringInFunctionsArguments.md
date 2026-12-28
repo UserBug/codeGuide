@@ -1,4 +1,4 @@
-## JavaScript - Use named arguments
+## TypeScript - Use named arguments
 
 If function accept more than one argument use destructuring: pass one object and take its fields by name.
 
@@ -12,7 +12,7 @@ Do not pass a large object if the function needs only two of its fields.
 See [Interface Segregation Principle](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/softwareEngineeringPrinciples.md#interface-segregation-principle).
 
 Related:  
-[Code Guide - JavaScript - Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/avoidNestedDestruction.md)  
+[Code Guide - TypeScript - Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)  
 [Code Guide - React - Destructure props on one level](https://github.com/UserBug/codeGuide/tree/v3/docs/react/destructurePropsOnOneLevel.md)
 
 ##### ❌ BAD
@@ -39,7 +39,7 @@ const calculatePrice = ({ itemPrice, count, discount = 1, balance = 0 }: PricePa
   (itemPrice * count * discount) - balance
 );
 
-const price = calculatePrice({
+calculatePrice({
   itemPrice: 5,
   count: 6,
   balance: 10,
@@ -60,7 +60,7 @@ Callbacks like `reduce((sum, price) => sum + price)` are allowed, because their 
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

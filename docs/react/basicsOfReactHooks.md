@@ -5,7 +5,7 @@ As a first step please read the article from the React documentation:
 
 * Don’t call Hooks inside loops, conditions, or nested functions.
 * Only Call Hooks from React Functions
-* A custom Hook is a JavaScript function whose name starts with ”use” and that may call other Hooks.
+* A custom Hook is a TypeScript function whose name starts with ”use” and that may call other Hooks.
 
 ---
 

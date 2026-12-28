@@ -8,7 +8,7 @@ and bring them into separate functions.
 The maximum length of a function is 100 lines, but most functions should be much shorter.  
 You can choose the number that best suits your project, but the number must be hard-defined.
 
-**Exception:** test files (`*.test.ts`, `*.test.tsx`, `*.test.js`) do not have this limit.  
+**Exception:** test files (`*.test.ts`, `*.test.tsx`) do not have this limit.  
 Blocks `describe` and `it` often need long preparation, which is easier to read in one place.
 
 "Clean Code" by Robert C. Martin, first edition (2008):  
@@ -88,7 +88,7 @@ const processOrder = ({ order, user }: OrderParams) => {
   },
 },
 {
-  files: ["**/*.test.{js,ts,tsx}"],
+  files: ["**/*.test.{ts,tsx}"],
   rules: { "max-lines-per-function": "off" },
 },
 ```

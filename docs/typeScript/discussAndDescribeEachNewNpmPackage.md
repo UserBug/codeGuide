@@ -1,4 +1,4 @@
-## JavaScript - Discuss and describe each new npm package
+## TypeScript - Discuss and describe each new npm package
 
 If your code required some new npm package, you should:
 
@@ -11,7 +11,7 @@ If some package will require update or replacement, information will help to fin
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

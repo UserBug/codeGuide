@@ -7,7 +7,7 @@ All files and folders should have names that describe content.
 * If the file contains a list of constants which is exported, use the name "constants.ts".
 * If there is some helper function which is exported by default, the file should have a name like the name of this
   function ("calculateTaxAmount.ts").
-* File which export by default JS Class or React component should be named as this Class or component  
+* File which export by default TypeScript Class or React component should be named as this Class or component  
   with the first letter in uppercase ("UserSession.ts", "UserCard.tsx").
 
 ❌ Don't use common words like:

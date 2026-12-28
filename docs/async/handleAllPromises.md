@@ -35,7 +35,7 @@ const updateUserProfile = async ({ userId }: { userId: string }) => {
 // Do not wait for the result, but handle the error
 const handleProfileChange = ({ userId }: { userId: string }) => {
   database.save({ id: userId }).catch((saveError) => {
-    appLogger.error('Profile is not saved', saveError);
+    appLogger.error(new Error('Profile is not saved', { cause: saveError }));
   });
 };
 ```
@@ -48,7 +48,7 @@ const handleProfileChange = ({ userId }: { userId: string }) => {
 
 [typescript-eslint - no-floating-promises](https://typescript-eslint.io/rules/no-floating-promises/)
 
-Related: [Code Guide - JavaScript - Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/eventHandlerShouldNotReturnAPromise.md)
+Related: [Code Guide - TypeScript - Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/eventHandlerShouldNotReturnAPromise.md)
 
 ---
 

@@ -24,7 +24,7 @@ export enum OrderStatus {
   Paid = "paid",
 }
 
-// [ESLint] JavaScript classes and types: the name must be in PascalCase
+// [ESLint] TypeScript classes and types: the name must be in PascalCase
 export interface order_type {
   id: string;
   status: OrderStatus;
@@ -209,7 +209,7 @@ export const startSync = () => {
   });
 };
 
-// [ESLint] JavaScript classes and types: the name must be in PascalCase
+// [ESLint] TypeScript classes and types: the name must be in PascalCase
 class orderStorage {
   orders: any[];
 
@@ -224,7 +224,7 @@ class orderStorage {
   }
 }
 
-// [ESLint] JavaScript classes and types: "new" with a lowercase name
+// [ESLint] TypeScript classes and types: "new" with a lowercase name
 export const storage = new orderStorage();
 
 // [ESLint] Slice long functions: more than 100 lines

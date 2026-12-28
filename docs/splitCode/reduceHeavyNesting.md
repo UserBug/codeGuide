@@ -66,7 +66,7 @@ const processOrders = ({ orders }: { orders: Order[] }) => {
 [eslint - max-depth](https://eslint.org/docs/latest/rules/max-depth)  
 [eslint - complexity](https://eslint.org/docs/latest/rules/complexity)
 
-Related: [Code Guide - JavaScript - Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/returnEarly.md)
+Related: [Code Guide - TypeScript - Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/returnEarly.md)
 
 ---
 

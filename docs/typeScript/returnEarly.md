@@ -1,4 +1,4 @@
-## JavaScript - Return early
+## TypeScript - Return early
 
 Check conditions at the beginning of the function.  
 If no calculations are needed, return the result immediately.
@@ -9,8 +9,8 @@ If no calculations are needed, return the result immediately.
 
 ##### ❌ BAD
 
-```javascript
-const calculateDiscount = (order) => {
+```typescript
+const calculateDiscount = (order: Order | null) => {
     let discount = 0;
     if (order && order.products.length > 0) {
         const productsPrice = calculateProductsPrice(order.products);
@@ -24,8 +24,8 @@ const calculateDiscount = (order) => {
 
 ##### ✔ GOOD
 
-```javascript
-const calculateDiscount = (order) => {
+```typescript
+const calculateDiscount = (order: Order | null) => {
     if (!order || order.products.length === 0) return 0; // No calculations are needed
 
     const productsPrice = calculateProductsPrice(order.products);
@@ -41,7 +41,7 @@ Related: [Code Guide - Split Code - Reduce Heavy nesting](https://github.com/Use
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

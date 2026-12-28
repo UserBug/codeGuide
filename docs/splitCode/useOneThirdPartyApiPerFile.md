@@ -14,8 +14,8 @@ Related: [Code Guide - Software engineering principles - Dependency Inversion Pr
 
 ##### ❌ BAD
 
-```javascript
-const getPage = async (pageId) => {
+```typescript
+const getPage = async (pageId: string) => {
     console.log('Start read'); // Call of logging API
 
     const pageContent = (
@@ -33,16 +33,16 @@ const getPage = async (pageId) => {
 
 ##### ✔ GOOD
 
-```javascript
-// appLogger.js - Adapter for Logging
+```typescript
+// appLogger.ts - Adapter for Logging
 const appLogger = pino({ /* settings */ });
 
 export default appLogger;
 ```
 
-```javascript
-// readPageFile.js - Adapter for Files operations
-const readPageFile = (pageId) => (
+```typescript
+// readPageFile.ts - Adapter for Files operations
+const readPageFile = (pageId: string) => (
     fsPromises.readFile(
         `pagesDir/${pageId}.html`,
         {encoding: 'utf8'}
@@ -52,14 +52,16 @@ const readPageFile = (pageId) => (
 export default readPageFile;
 ```
 
-```javascript
-// getPage.js
-const getPage = async (pageId) => {
+```typescript
+// getPage.ts
+const getPage = async (pageId: string) => {
     appLogger.info('Start read');
     const pageContent = await readPageFile(pageId);
     appLogger.info('End read');
     return pageContent;
 };
+
+export default getPage;
 ```
 
 ---

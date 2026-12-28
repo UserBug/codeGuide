@@ -1,4 +1,4 @@
-## JavaScript - Event handler should not return a promise
+## TypeScript - Event handler should not return a promise
 
 Event-driven the approach implies the presence of an event  
 and queue asynchronous event processing using handlers.  
@@ -47,12 +47,10 @@ emitter.on('message', async (message) => {
 ```tsx
 const SaveButton = ({ userId }: SaveButtonProps) => {
   const handleClick = useCallback(() => {
-    logClick({ userId })
-      .then(() => sendMessageToServer({ userId }))
-      .catch(appLogger.error);
+    Promise.all([logClick({ userId }), sendMessageToServer({ userId })]).catch(appLogger.error);
   }, [userId]);
 
-  return <button data-testid="SaveButton" onClick={handleClick}>Save</button>;
+  return <button data-testid="SaveButton" onClick={handleClick}>{translate('SAVE')}</button>;
 };
 ```
 
@@ -63,10 +61,9 @@ setTimeout(() => {
   callToTheServer().catch(appLogger.error);
 }, 1000);
 
-const saveMessage = async (message: Message) => {
-  await logMessage(message);
-  await sendMessageToServer(message);
-};
+const saveMessage = (message: Message) => (
+  Promise.all([logMessage(message), sendMessageToServer(message)])
+);
 
 emitter.on('message', (message) => {
   saveMessage(message).catch(appLogger.error);
@@ -91,7 +88,7 @@ emitter.on('message', (message) => {
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

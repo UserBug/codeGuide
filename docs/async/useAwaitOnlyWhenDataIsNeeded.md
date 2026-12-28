@@ -22,14 +22,10 @@ const getUserReport = async ({ userId, isReportEnabled }: UserReportParams) => {
 
 ```typescript
 const getUserReport = async ({ userId, isReportEnabled }: UserReportParams) => {
-  let userReport = null;
+  if (!isReportEnabled) return null;
 
-  if (isReportEnabled) {
-    const user = await fetchUser({ userId });
-    userReport = createUserReport({ user });
-  }
-
-  return userReport;
+  const user = await fetchUser({ userId });
+  return createUserReport({ user });
 };
 ```
 

@@ -92,8 +92,8 @@ By creating and dedicating one simple and clear task to each function, you simul
 
 ##### ❌ BAD
 
-```javascript
-const compareTwoPages = async ({pageOneId, pageTwoId}) => {
+```typescript
+const compareTwoPages = async ({pageOneId, pageTwoId}: {pageOneId: string; pageTwoId: string}) => {
     console.log(`Start read pages: ${pageOneId}; ${pageTwoId}`);
 
     const fileOnePromise = fsPromises.readFile(
@@ -125,77 +125,82 @@ const compareTwoPages = async ({pageOneId, pageTwoId}) => {
 
 ##### ✔ GOOD
 
-```javascript
-// appLogger.js - adapter for logging
+```typescript
+// appLogger.ts - adapter for logging
 const pinoLogger = pino({ /* settings */ });
 
 const appLogger = {
-    info: (message) => pinoLogger.info(message),
-    error: (message, error) => pinoLogger.error(error, message), // Pino expects an error first
+    log: (message: string) => pinoLogger.info(message),
+    error: (loggedError: unknown) => pinoLogger.error(loggedError),
 };
 
 export default appLogger;
 ```
 
-```javascript
-// checkAreAllEqual.js - array helper
-const checkAreAllEqual = (elements) => (
+```typescript
+// checkAreAllEqual.ts - array helper
+const checkAreAllEqual = (elements: unknown[]) => (
     elements.every((element) => element === elements[0])
 );
 
 export default checkAreAllEqual;
 ```
 
-```javascript
-// fileService.js
-const DEFAULT_FILE_PARAMS = {encoding: 'utf8'};
+```typescript
+// fileService.ts
+const DEFAULT_FILE_PARAMS = {encoding: 'utf8'} as const;
 
-export const createFilePath = ({directory, fileName}) => (
+export const createFilePath = ({directory, fileName}: {directory: string; fileName: string}) => (
     `${directory}/${fileName}`
 );
 
-export const readFileContent = (filePath) => (
+export const readFileContent = (filePath: string) => (
     fsPromises.readFile(filePath, DEFAULT_FILE_PARAMS)
 );
 ```
 
-```javascript
-// pageService.js
+```typescript
+// readPageContent.ts
 const PAGES_DIRECTORY = 'pagesDir';
 const PAGES_FILE_FORMAT = 'html';
 
-const createPageFilePath = (pageId) => (
+const createPageFilePath = (pageId: string) => (
     createFilePath({
         directory: PAGES_DIRECTORY,
         fileName: `${pageId}.${PAGES_FILE_FORMAT}`,
     })
 );
 
-export const readPageContent = async (pageId) => {
+const readPageContent = async (pageId: string) => {
     const filePath = createPageFilePath(pageId);
 
     try {
         const pageContent = await readFileContent(filePath);
-        appLogger.info(`File read: ${filePath}`);
+        appLogger.log(`File read: ${filePath}`);
         return pageContent;
     } catch (readError) {
-        appLogger.error(`Cant read file: ${filePath}`, readError);
-        throw new Error(`Cant read page: ${pageId}`, {cause: readError});
+        const pageError = new Error(`Cant read page: ${pageId}`, {cause: readError});
+        appLogger.error(pageError);
+        throw pageError;
     }
 };
+
+export default readPageContent;
 ```
 
-```javascript
-// compareTwoPages.js
-const compareTwoPages = async ({pageOneId, pageTwoId}) => {
+```typescript
+// compareTwoPages.ts
+const compareTwoPages = async ({pageOneId, pageTwoId}: {pageOneId: string; pageTwoId: string}) => {
     const pageIds = [pageOneId, pageTwoId];
 
-    appLogger.info(`Start read pages: ${pageIds.join('; ')}`);
+    appLogger.log(`Start read pages: ${pageIds.join('; ')}`);
 
     const pages = await Promise.all(pageIds.map((pageId) => readPageContent(pageId)));
 
     return checkAreAllEqual(pages);
 };
+
+export default compareTwoPages;
 ```
 
 ---

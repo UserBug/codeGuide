@@ -1,5 +1,5 @@
 // ESLint configuration for the Code Guide.
-// List of automated rules: rulesAutomation.md. Installation: docs/javaScript/respectAllEslintRules.md
+// List of automated rules: rulesAutomation.md. Installation: docs/typeScript/respectAllEslintRules.md
 import path from "node:path";
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments";
 import stylistic from "@stylistic/eslint-plugin";
@@ -82,7 +82,7 @@ const functionalSetState = {
 // ----------------------------------------------------------------------------
 
 const RESTRICTED_SYNTAX = [
-  // JavaScript - Avoid nested destruction. React - Destructure props on one level
+  // TypeScript - Avoid nested destruction. React - Destructure props on one level
   {
     selector: "ObjectPattern > Property > :matches(ObjectPattern, AssignmentPattern[left.type='ObjectPattern'])",
     message: "Avoid nested destructuring. Destructure one level at a time or use optional chaining (?.).",
@@ -91,22 +91,22 @@ const RESTRICTED_SYNTAX = [
     selector: ":function > Identifier.params[name='props']",
     message: "Destructure props in the arguments of the component.",
   },
-  // JavaScript - Use named arguments
+  // TypeScript - Use named arguments
   {
     selector: ":matches(FunctionDeclaration, VariableDeclarator > :function)[params.length>1]",
     message: "Use named arguments (one destructured object) if the function has more than one argument.",
   },
-  // JavaScript - Prefer type and interface over enum
+  // TypeScript - Prefer type and interface over enum
   {
     selector: "TSEnumDeclaration",
     message: "Use a type with a list of possible values instead of enum.",
   },
-  // JavaScript - Use public class fields syntax
+  // TypeScript - Use public class fields syntax
   {
     selector: "MethodDefinition[kind='constructor'] CallExpression[callee.property.name='bind']",
     message: "Use an arrow function in a class field instead of bind().",
   },
-  // JavaScript - Use only English in code
+  // TypeScript - Use only English in code
   {
     selector: ":matches(Literal[value=/[\\u0370-\\u1FFF\\u3040-\\uD7AF]/], TemplateElement[value.raw=/[\\u0370-\\u1FFF\\u3040-\\uD7AF]/])",
     message: "Use only English in code. Get the text in a local language from the translation function.",
@@ -234,7 +234,7 @@ const config = defineConfig([
       "unicorn/filename-case": ["error", { cases: { camelCase: true, pascalCase: true } }],
       "unicorn/no-empty-file": "error",
 
-      // JavaScript
+      // TypeScript
       "@eslint-community/eslint-comments/no-unlimited-disable": "error",
       "@eslint-community/eslint-comments/require-description": "error",
       "@stylistic/semi": ["error", "always"],

@@ -18,7 +18,7 @@ Complicated styles for different languages can be solved only by SCSS
 }
 ```
 
-```javascript
+```tsx
 render() {
     return (
       <Icon className={isRTL ? style.rtl : style.ltr} />
@@ -43,12 +43,10 @@ render() {
 }
 ```
 
-```javascript
-render() {
-    return (
-      <Icon className={style.icon} />
-    );
-}
+```tsx
+const DirectionIcon = () => (
+  <Icon data-testid="DirectionIcon" className={styles.icon} />
+);
 ```
 
 ---

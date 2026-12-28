@@ -1,4 +1,4 @@
-## JavaScript - Prefer type and interface over enum
+## TypeScript - Prefer type and interface over enum
 
 In TypeScript, describe data with `type` or `interface`. Do not use `enum`.
 
@@ -58,7 +58,7 @@ export type LinkProps = {
 };
 
 // No additional imports are required
-const SaveButton = () => <Button data-testid="SaveButton" size="small" label="Save" />;
+const SaveButton = () => <Button data-testid="SaveButton" size="small" label={translate('SAVE')} />;
 ```
 
 **Automation:** ESLint
@@ -74,7 +74,7 @@ const SaveButton = () => <Button data-testid="SaveButton" size="small" label="Sa
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

@@ -41,7 +41,7 @@ const UserName = async ({ userId }: UserNameProps) => {
 
 const UserPage = ({ userId }: UserPageProps) => (
   <div data-testid="UserPage">
-    <h1>User profile</h1>
+    <h1>{translate('USER_PROFILE_TITLE')}</h1>
     <Suspense fallback={<Skeleton />}>
       <UserName userId={userId} />
     </Suspense>

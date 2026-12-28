@@ -90,7 +90,7 @@ priority over this file.
 - Call a third party library or API only from its own adapter file. Business
   logic uses the adapter. One file works with one third party API.
 
-## JavaScript And TypeScript
+## TypeScript
 
 - Write new code in TypeScript. Use JSDoc types only in JavaScript projects.
 - Use `type` or `interface`, not `enum`. Describe a list of possible values with

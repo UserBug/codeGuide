@@ -70,6 +70,8 @@ const App = () => {
     </Suspense>
   );
 };
+
+export default App;
 ```
 
 **Automation:** code review and instructions for code agents (`AGENTS.md`)

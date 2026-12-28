@@ -1,9 +1,9 @@
-## JavaScript - JSDoc for static typing
+## TypeScript - JSDoc for static typing
 
 **JSDoc** - is a markup language used to annotate JavaScript source code files.  
 **TypeScript** - is a programming language.
 
-For new projects it is recommended to use [TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/shouldIUseTypeScript.md).  
+For new projects it is recommended to use [TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/shouldIUseTypeScript.md).  
 JSDoc is a good choice for existing JavaScript projects which can not be moved to TypeScript yet.
 
 Benefits of JSDoc:
@@ -20,7 +20,7 @@ Benefits of JSDoc:
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

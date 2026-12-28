@@ -28,7 +28,7 @@ const e = new Error('Request failed');
 ##### ✔ GOOD
 
 ```typescript
-const userName = 'Mark';
+const USER_NAME = 'Mark';
 const requestError = new Error('Request failed');
 ```
 

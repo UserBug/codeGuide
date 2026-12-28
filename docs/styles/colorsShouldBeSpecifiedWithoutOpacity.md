@@ -9,7 +9,7 @@ Therefore, their various combinations can lead to stylistic bugs.
 $DARK_COLOR: rgba(#000000, .6);
 ```
 
-```javascript
+```typescript
 const DARK_COLOR = 'rgba(0, 0, 0, 0.8)';
 ```
 
@@ -19,7 +19,7 @@ const DARK_COLOR = 'rgba(0, 0, 0, 0.8)';
 $DARK_COLOR: #222222;
 ```
 
-```javascript
+```typescript
 const DARK_COLOR = 'rgba(50, 50, 50)';
 ```
 

@@ -29,8 +29,8 @@ Related:
 let val = 42;
 const str = 'Mark';
 const data = { id: 1 };
-const arr = [];
-const cb = (e) => {};
+const arr: string[] = [];
+const cb = (e: Event) => {};
 saveOnServer().catch((err) => {});
 ```
 
@@ -42,10 +42,10 @@ saveOnServer().catch((err) => {});
 
 ```typescript
 let maxAllowedAnswersInForm = 42;
-const userShortNameInTitle = 'Mark';
+const USER_SHORT_NAME_IN_TITLE = 'Mark';
 const userProfile = { id: 1 };
-const userIds = [];
-const handleSubmitButtonClick = (event) => {};
+const userIds: string[] = [];
+const handleSubmitButtonClick = (event: Event) => {};
 saveOnServer().catch((saveOnServerError) => {});
 ```
 

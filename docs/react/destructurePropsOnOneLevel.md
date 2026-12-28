@@ -2,7 +2,7 @@
 
 Props are arguments of the component.  
 Take them by name in the first line, in the same way as in any other function:  
-[Code Guide - JavaScript - Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/useDestructuringInFunctionsArguments.md)
+[Code Guide - TypeScript - Use named arguments](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/useDestructuringInFunctionsArguments.md)
 
 Benefits:
 
@@ -43,7 +43,7 @@ const CountButton = (props: CountButtonProps) => {
 ##### ✔ GOOD
 
 ```tsx
-const CountButton = ({ label = 'Count', onChange }: CountButtonProps) => {
+const CountButton = ({ label = translate('COUNT'), onChange }: CountButtonProps) => {
   const [stateCount, setStateCount] = useState(0);
   const handleClick = useCallback(() => {
     setStateCount((prevCount) => prevCount + 1);
@@ -59,7 +59,7 @@ const CountButton = ({ label = 'Count', onChange }: CountButtonProps) => {
 ```
 
 **Automation:** ESLint, nested destructuring is checked by the configuration from
-[Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/avoidNestedDestruction.md)
+[Avoid nested destruction](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)
 
 ---
 

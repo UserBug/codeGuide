@@ -9,8 +9,8 @@ Rules for asynchronous code: requests to the server, reading files, timers and a
 
 Related:
 
-* [JavaScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferPromise.md)
-* [JavaScript - Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/eventHandlerShouldNotReturnAPromise.md)
+* [TypeScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferPromise.md)
+* [TypeScript - Event handler should not return a promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/eventHandlerShouldNotReturnAPromise.md)
 * [React - Use Suspense to prevent UI blocking](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useSuspenseToPreventUiBlocking.md)
 
 ---

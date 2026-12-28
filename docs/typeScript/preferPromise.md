@@ -1,7 +1,7 @@
-## JavaScript - Prefer Promise
+## TypeScript - Prefer Promise
 
 Prefer Promise and Async functions instead of Callbacks.  
-Async functions as a very powerful tool of JavaScript.   
+Async functions as a very powerful tool of TypeScript.   
 Each Promise creates a new Microtask which can be executed in the Microtask queue of the Event Loop.   
 This architecture allows split calculations on "independent" tasks and does not block the whole Event Loop.   
 Callbacks in some cases can create synchronous chains that block the user interface.
@@ -14,10 +14,16 @@ Related:
 
 ##### ❌ BAD
 
-```javascript
-const calculateTotal = ({price, count, onComplete}) => {
+```typescript
+type CalculateTotalParams = {
+    price: number;
+    count: number;
+    onComplete: (total: number | null, totalError?: unknown) => void;
+};
+
+const calculateTotal = ({price, count, onComplete}: CalculateTotalParams) => {
     const orderPrice = price * count;
-    const handleTaxRate = (taxRate, taxRateError) => {
+    const handleTaxRate = (taxRate: number, taxRateError?: Error) => {
         if (taxRateError) {
             onComplete(null, taxRateError);
         } else {
@@ -27,7 +33,7 @@ const calculateTotal = ({price, count, onComplete}) => {
     readTaxRateWithCallback(handleTaxRate);
 };
 
-const calculateTotal = ({price, count, onComplete}) => {
+const calculateTotal = ({price, count, onComplete}: CalculateTotalParams) => {
     fetchTaxRate()
         .then((taxRate) => {
             onComplete(price * count * taxRate);
@@ -40,10 +46,10 @@ const calculateTotal = ({price, count, onComplete}) => {
 
 ##### ✔ GOOD
 
-```javascript
+```typescript
 // Old API with callbacks is wrapped only once
 const readTaxRate = () => (
-    new Promise((resolve, reject) => {
+    new Promise<number>((resolve, reject) => {
         readTaxRateWithCallback((taxRate, taxRateError) => {
             if (taxRateError) {
                 reject(taxRateError);
@@ -54,7 +60,7 @@ const readTaxRate = () => (
     })
 );
 
-const calculateTotal = async ({price, count}) => {
+const calculateTotal = async ({price, count}: {price: number; count: number}) => {
     const taxRate = await readTaxRate();
     return price * count * taxRate;
 };
@@ -62,7 +68,7 @@ const calculateTotal = async ({price, count}) => {
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

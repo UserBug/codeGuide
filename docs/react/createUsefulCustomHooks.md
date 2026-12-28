@@ -3,19 +3,19 @@
 This list of hooks is recommended for creation and use,  
 as it has proven to be convenient and effective:
 
-```javascript
+```typescript
 useComponentDidMount(callback);
 ```
 
 Will execute argument function only once, when Component did mount.
 
-```javascript
+```typescript
 useComponentWillUnmount(callback);
 ```
 
 Will execute argument function only once, when Component will unmount.
 
-```javascript
+```typescript
 useCallbackOnce(callback);
 ```
 

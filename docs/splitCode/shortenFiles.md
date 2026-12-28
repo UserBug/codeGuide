@@ -18,7 +18,7 @@ moving all independent functions into new small files.
 There is no minimum file size limit.
 A file with one function on one line of code is fine.
 
-**Exception:** test files (`*.test.ts`, `*.test.tsx`, `*.test.js`) do not have this limit.  
+**Exception:** test files (`*.test.ts`, `*.test.tsx`) do not have this limit.  
 Good tests check many cases, and artificial splitting makes them harder to maintain.
 
 ESLint uses a limit of 300 lines by default, and notes that recommendations usually range from 100 to 500 lines:  
@@ -26,13 +26,13 @@ ESLint uses a limit of 300 lines by default, and notes that recommendations usua
 
 ##### ❌ BAD
 
-```javascript
-// File: processPost.js
-const fetchPost = (postId) => { /* ... */ };
-const savePost = (post) => { /* ... */ };
-const formatPost = (post) => { /* ... */ };
+```typescript
+// File: processPost.ts
+const fetchPost = (postId: string) => { /* ... */ };
+const savePost = (post: Post) => { /* ... */ };
+const formatPost = (post: Post) => { /* ... */ };
 
-const processPost = async (postId) => {
+const processPost = async (postId: string) => {
     const post = await fetchPost(postId);
     await savePost(post);
     return formatPost(post);
@@ -44,13 +44,13 @@ export default processPost;
 
 ##### ✔ GOOD
 
-```javascript
-// File: processPost/processPost.js
+```typescript
+// File: processPost/processPost.ts
 import fetchPost from './fetchPost';
 import formatPost from './formatPost';
 import savePost from './savePost';
 
-const processPost = async (postId) => {
+const processPost = async (postId: string) => {
     const post = await fetchPost(postId);
     await savePost(post);
     return formatPost(post);
@@ -61,11 +61,11 @@ export default processPost;
 
 ##### ❌ BAD
 
-```javascript
-// File: utils.js
-export const cloneDeep = (source) => { /* ... */ };
-export const formatToCamelCase = (text) => { /* ... */ };
-export const capitalizeText = (text) => { /* ... */ };
+```typescript
+// File: utils.ts
+export const cloneDeep = (source: object) => { /* ... */ };
+export const formatToCamelCase = (text: string) => { /* ... */ };
+export const capitalizeText = (text: string) => { /* ... */ };
 // More than 400 lines
 ```
 
@@ -73,13 +73,13 @@ export const capitalizeText = (text) => { /* ... */ };
 
 ```
 utils
-    cloneDeep.js
-    formatToCamelCase.js
-    capitalizeText.js
+    cloneDeep.ts
+    formatToCamelCase.ts
+    capitalizeText.ts
 ```
 
-```javascript
-// Import directly from the source file, without the common utils/index.js
+```typescript
+// Import directly from the source file, without the common utils/index.ts
 import capitalizeText from './utils/capitalizeText';
 ```
 
@@ -92,7 +92,7 @@ import capitalizeText from './utils/capitalizeText';
   },
 },
 {
-  files: ["**/*.test.{js,ts,tsx}"],
+  files: ["**/*.test.{ts,tsx}"],
   rules: { "max-lines": "off" },
 },
 ```

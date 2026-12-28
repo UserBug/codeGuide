@@ -1,4 +1,4 @@
-## JavaScript - No errors, warnings, logs in console
+## TypeScript - No errors, warnings, logs in console
 
 Developer console is a very powerful and helpful tool.  
 It gives information to the engineer about the health of the application.  
@@ -34,8 +34,8 @@ console.error('Order is not saved', saveOrderError);
 ```typescript
 import appLogger from './appLogger';
 
-appLogger.log('Order is saved', { orderId: order.id });
-appLogger.error('Order is not saved', saveOrderError);
+appLogger.log(`Order is saved: ${order.id}`);
+appLogger.error(new Error('Order is not saved', { cause: saveOrderError }));
 ```
 
 **Automation:** ESLint
@@ -48,7 +48,7 @@ appLogger.error('Order is not saved', saveOrderError);
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

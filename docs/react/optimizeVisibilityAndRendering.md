@@ -63,7 +63,7 @@ const Dropdown = ({ isOpen }: DropdownProps) => (
 ```scss
 .message {
   content-visibility: auto;
-  contain-intrinsic-size: auto 100px; // Expected height before the element is drawn
+  contain-intrinsic-size: auto var(--MESSAGE_HEIGHT); // Expected height before the element is drawn
 }
 ```
 

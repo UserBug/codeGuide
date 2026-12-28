@@ -1,4 +1,4 @@
-## JavaScript - Use arrow functions
+## TypeScript - Use arrow functions
 
 in all cases when you don't need context of this particular function.
 
@@ -8,21 +8,21 @@ in all cases when you don't need context of this particular function.
 
 ##### ❌ BAD
 
-```javascript
-function sum({a, b}) {
-    return a + b;
+```typescript
+function sum({price, tax}: {price: number; tax: number}) {
+    return price + tax;
 }
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const sum = ({a, b}) => (a + b); // "sum" is named arrow function which has name in stacktrace
+```typescript
+const sum = ({price, tax}: {price: number; tax: number}) => (price + tax); // "sum" is named arrow function which has name in stacktrace
 ```
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

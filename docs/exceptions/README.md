@@ -13,7 +13,7 @@ This document describes what to do in such situations, so that each exception is
 
 `eslint-disable` is allowed only in rare cases, when a rule can not be met because of external limits.  
 Follow the requirements from
-[Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/respectAllEslintRules.md#disable-a-rule-only-as-an-exception):  
+[Respect all eslint rules](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/respectAllEslintRules.md#disable-a-rule-only-as-an-exception):  
 one specific rule, the smallest part of the code, and an explanation.
 
 For example, an external API requires names in snake_case, but our rule requires camelCase.

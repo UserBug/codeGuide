@@ -60,8 +60,10 @@ import useUserProfile from './useUserProfile';
 const UserProfile = ({ userId }: UserProfileProps) => {
   const { stateUser, stateIsLoading } = useUserProfile({ userId });
 
-  return <div data-testid="UserProfile">{stateIsLoading ? 'Loading...' : stateUser?.name}</div>;
+  return <div data-testid="UserProfile">{stateIsLoading ? translate('LOADING') : stateUser?.name}</div>;
 };
+
+export default UserProfile;
 ```
 
 **Automation:** code review and instructions for code agents (`AGENTS.md`)

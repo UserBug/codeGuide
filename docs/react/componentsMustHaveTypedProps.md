@@ -15,7 +15,7 @@ Use PropTypes only in JavaScript projects with an older version of React.
 [react.dev - React 19 Upgrade Guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide#removed-deprecated-react-apis)
 
 Related:  
-[Code Guide - JavaScript - Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/preferTypeAndInterfaceOverEnum.md)  
+[Code Guide - TypeScript - Prefer type and interface over enum](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferTypeAndInterfaceOverEnum.md)  
 [Code Guide - React - Destructure props on one level](https://github.com/UserBug/codeGuide/tree/v3/docs/react/destructurePropsOnOneLevel.md)
 
 ##### ❌ BAD

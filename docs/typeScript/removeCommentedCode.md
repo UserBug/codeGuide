@@ -1,10 +1,10 @@
-## JavaScript - Remove commented code
+## TypeScript - Remove commented code
 
 Delete commented out parts of the code.  
 Blocks of code in the commentaries make it very difficult to read it and unnecessarily increase the size of the files.  
 Git keeps the history of all changes, so the deleted code can always be restored.
 
-Related: [Code Guide - JavaScript - No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript/noErrorsWarningsLogsInConsole.md)
+Related: [Code Guide - TypeScript - No errors, warnings, logs in console](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/noErrorsWarningsLogsInConsole.md)
 
 ##### ❌ BAD
 
@@ -35,7 +35,7 @@ const formatNames = (names: string[]) => (
 
 ---
 
-[Back to Code Guide - JavaScript](https://github.com/UserBug/codeGuide/tree/v3/docs/javaScript)
+[Back to Code Guide - TypeScript](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript)
 
 [Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 

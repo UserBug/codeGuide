@@ -13,7 +13,7 @@
 ##### ✔ GOOD
 
 ```scss
-myComponent .focused {
+.myComponent .focused {
 
 }
 ```
