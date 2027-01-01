@@ -35,7 +35,8 @@ The __Engineer__ can do any step of the __Agent__ manually, but not the other wa
 7. __Agent__ merges all new changes from the develop branch into the feature branch and resolves simple conflicts.  
    If a conflict affects business logic, the __Engineer__ decides how to resolve it.
 8. __Agent__ runs automated checks (linter, type check, tests) and fixes errors.
-9. __Engineer__ reads every line of the changes and checks the main scenario in the running application.
+9. __Engineer__ reviews the solution design and key quality attributes (security, maintainability, scalability),  
+   and checks the main scenario in the running application.
    * Small mistakes: return to step #6.
    * The solution is wrong: return to step #2.
 

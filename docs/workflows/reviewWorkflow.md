@@ -7,7 +7,9 @@ Roles are the same as in the [Feature workflow](https://github.com/UserBug/codeG
 ### Steps
 
 1. __Engineer__ makes sure that the Pull Request is ready for review:
-   * the __Engineer__ has read every line of the changes, also in generated code,
+   * the __Engineer__ has reviewed the solution design and
+     [key quality attributes](https://github.com/UserBug/codeGuide/tree/v3/docs/principles/wiseAgentsUsage.md#keep-eyes-on-the-road-review-of-the-solution-design):
+     security, maintainability, scalability,
    * the description explains the changes,
    * all automated checks are successful.
 2. __Agent reviewer__ checks the changes in a new session and returns a list of findings.
