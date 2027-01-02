@@ -1,36 +1,39 @@
 ## React - Do not use context
 
-One of the most important reason:  
-Parents did not know about context that need for children.  
-This can lead to a lack of updates in children.  
-Main idea of React is Components, they are "lazy" and react only on Props change.  
-(PS: That's why library called "React")
+Context is a tool of React for special cases: a value that changes rarely and is needed by many distant components.  
+Libraries use it inside, for example routers, Redux and translation libraries.  
+Most applications do not need their own context.
 
-If you want change something in child Component you should set new Props to it.
+The React documentation warns:  
+"Context is very tempting to use! However, this also means it's too easy to overuse it."
 
-* All Props are as clear and visible as possible.  
-  But the context remains hidden and unseen.  
-  This leads to a misunderstanding of code and data source on the page,  
-  which greatly increases the number of bugs and the time to resolve them.
-* Props have strict typing and involved in the life cycle of the component.
-* Passing data through props give possibility to use clear ways of memorization.
+### Disadvantages
 
-Context does not have these advantages.
+* **The data flow is hidden.** Props show which data a component uses and where it comes from. Context hides it.
+* **The component depends on its place in the tree.** It works only inside the right provider.  
+  Without the provider, it silently receives the default value.  
+  Such a component is harder to reuse, move and test.
+* **Each change renders all consumers.** React renders again every component that reads the context,  
+  and `memo` does not stop it. A component cannot subscribe to one field of the value.
+* **Context is not supported in Server Components.**
 
-Official React documentation say:  
-"If you only want to avoid passing some props through many levels, component composition is often a simpler solution
-than context."  
-[reactjs.org - Before You Use Context](https://reactjs.org/docs/context.html#before-you-use-context)
+### Use first
 
-> After the release of React 16.3, the context became much safer.
-> Despite this, the context should be used only in
-> special exceptional cases.
+1. **Props.** They make the data flow explicit.
+2. **Composition.** Pass JSX as `children`, so the data skips the components that do not use it.
+3. **Redux**, if distant components need the same data.
 
----
+[react.dev - Before you use context](https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context)  
+[react.dev - useContext, caveats](https://react.dev/reference/react/useContext#caveats)
 
-[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v2/docs/react)
-
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+**Automation:** ESLint  
+[Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 - 2027 Stas Kochenkov 

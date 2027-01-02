@@ -1,25 +1,25 @@
 ## Styles - Variables from Generic to Specific
 
-Using 3 levels of abstraction for style variables allows you to:
+Using 3 levels of abstraction for style variables has many benefits:
 
-* Remove the number of duplicate styles
-* Standardize the design system
-* Clearly describe the purpose of each variable
-* Easy to find collected in one place
-* It becomes possible to see all values at once
-* Easier to understand the system in styles
-* Easy to change values for design author
-* It's hard for a developer to hide their nonstandard styles.
-* Inconsistencies or a wide variety of meanings are immediately visible.
+* There are fewer duplicate styles.
+* The design system is standardized.
+* The purpose of each variable is clearly described.
+* Variables are easy to find, because they are collected in one place.
+* It is possible to see all values at once.
+* The system of styles is easier to understand.
+* It is easy for the designer to change values.
+* It is hard for an engineer to hide nonstandard styles.
+* Inconsistent values, or too many different values, are immediately visible.
 
 #### Level 1 - Values
 
-For encapsulating absolute values only.
+Contains only absolute values.
 
 * Stores only values
 * Variables should NOT be used directly in component styles
 
-__Name pattern__: `Adjective` `What it is ?`
+__Name pattern__: `Adjective` `What is it?`
 
 ```
 MAIN_FONT
@@ -30,12 +30,12 @@ RED_COLOR
 
 #### Level 2 - Purpose
 
-It is intended to describe the purpose.
+Describes the purpose of each value.
 
-* Get values only from "Level 1 - Values"
+* Takes values only from "Level 1 - Values"
 * Variables can be used directly in component styles
 
-__Name pattern__: `Where will be used?` `Adjective` `What it is ?`
+__Name pattern__: `Where will it be used?` `Adjective` `What is it?`
 
 ```
 ROW_MAIN_FONT
@@ -48,10 +48,10 @@ ERROR_TEXT_COLOR
 
 Describes UI component styles.
 
-* Get values only from "Level 2 - Purpose"
+* Takes values only from "Level 2 - Purpose"
 * Variables can be used directly in component styles
 
-__Name pattern__: `Component` `Where will be used?` `Adjective` `What it is ?`
+__Name pattern__: `Component` `Where will it be used?` `Adjective` `What is it?`
 
 ```
 MENU_ROW_MAIN_FONT
@@ -78,7 +78,7 @@ ERROR_POPUP_TEXT_COLOR
 }
 ```
 
-```javascript
+```typescript
 const root = {
     RED: "#c15454",
     YELLOW: "#aeae00",
@@ -102,7 +102,7 @@ const button = {
   // Level 1 - Values
   --MAIN_RED_COLOR: #c15454;
   --LIGHT_RED_COLOR: #e19494;
-  --DARCK_RED_COLOR: #4e2222;
+  --DARK_RED_COLOR: #4e2222;
   --MAIN_YELLOW_COLOR: #aeae00;
 
   // Level 2 - Purpose
@@ -146,81 +146,75 @@ const button = {
 
 .errorPopup {
   // Level 3 - Components
-  --ERROR_POPUP_TEXT_COLOR: var(--ERROR_TEXT_COLOR);
-  --ERROR_POPUP_BORDER_COLOR: var(--ERROR_FRAMING_COLOR);
+  --ERROR_POPUP_TEXT_COLOR: var(--ERROR_COLOR);
+  --ERROR_POPUP_BORDER_COLOR: var(--ERROR_BORDER_COLOR);
 
   color: var(--ERROR_POPUP_TEXT_COLOR);
   border-color: var(--ERROR_POPUP_BORDER_COLOR);
 }
 ```
 
-```javascript
-// theme/colors.js
+```typescript
+// theme/colors.ts
 
-const COLOR_VALUES = {
-  // Level 1 - Values
-  MAIN_RED_COLOR: "#c15454",
-  LIGHT_RED_COLOR: "#e19494",
-  DARCK_RED_COLOR: "#4e2222",
-  MAIN_YELLOW_COLOR: "#aeae00",
-};
+// Level 1 - Values
+const MAIN_RED_COLOR = "#c15454";
+const LIGHT_RED_COLOR = "#e19494";
 
-const COLORS = {
-  // Level 2 - Purpose
-  ERROR_COLOR: COLOR_VALUES.MAIN_RED_COLOR,
-  ERROR_BORDER_COLOR: COLOR_VALUES.LIGHT_RED_COLOR,
-  ERROR_BACKGROUND_COLOR: COLOR_VALUES.LIGHT_RED_COLOR,
+// Level 2 - Purpose
+export const ERROR_COLOR = MAIN_RED_COLOR;
+export const ERROR_BORDER_COLOR = LIGHT_RED_COLOR;
+export const ERROR_BACKGROUND_COLOR = LIGHT_RED_COLOR;
+```
+
+```typescript
+// theme/sizes.ts
+
+// Level 1 - Values
+const S_SIZE = 5;
+const M_SIZE = 10;
+const L_SIZE = 20;
+
+// Level 2 - Purpose
+export const ROW_HEIGHT = L_SIZE;
+export const ROW_VERTICAL_INDENT = M_SIZE;
+export const ROW_HORIZONTAL_INDENT = S_SIZE;
+export const BUTTON_HEIGHT = L_SIZE;
+```
+
+```typescript
+// components/button.style.ts
+import { BUTTON_HEIGHT } from "../theme/sizes";
+
+export const BUTTON_STYLE = {
+  // Level 3 - Components
+  height: BUTTON_HEIGHT,
 };
 ```
 
-```javascript
-// theme/sizes.js
+```typescript
+// components/submitButton.style.ts
+import { ERROR_BORDER_COLOR, ERROR_COLOR } from "../theme/colors";
+import { BUTTON_HEIGHT } from "../theme/sizes";
 
-const SIZE_VALUES = {
-  // Level 1 - Values
-  S_SIZE: 5,
-  M_SIZE: 10,
-  L_SIZE: 20, 
-  XL_SIZE: 40,
-};
-
-const SIZE = {
-  // Level 2 - Purpose
-  ROW_HEIGHT: SIZE_VALUES.L_SIZE,
-  ROW_VERTICAL_INDENT: SIZE_VALUES.M_SIZE,
-  ROW_HORIZONTAL_INDENT: SIZE_VALUES.S_SIZE,
-  BUTTON_HEIGHT: SIZE_VALUES.L_SIZE,
-};
-```
-
-```javascript
-// components/button.style.js
-const BUTTON_STYLE = {
+export const SUBMIT_BUTTON_STYLE = {
   // Level 3 - Components
-  height: SIZE.BUTTON_HEIGHT,
-};
-```
-
-```javascript
-// components/submitButton.style.css
-const SUBMIT_BUTTON_STYLE = {
-  // Level 3 - Components
-  height: SIZE.BUTTON_HEIGHT,
-  lineHeight: SIZE.BUTTON_HEIGHT,
+  height: BUTTON_HEIGHT,
+  lineHeight: BUTTON_HEIGHT,
 };
 
-const ERROR_POPUP_STYLE = {
+export const ERROR_POPUP_STYLE = {
   // Level 3 - Components
-  color: COLOR.ERROR_TEXT_COLOR,
-  borderColor: COLOR.ERROR_FRAMING_COLOR,
-}
+  color: ERROR_COLOR,
+  borderColor: ERROR_BORDER_COLOR,
+};
 ```
 
 ---
 
-[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v2/docs/styles)
+[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

@@ -1,12 +1,12 @@
-## Styles - Use css variables
+## Styles - Use CSS variables
 
-If the requirements of your project allow you to use pure css constants - do it.  
+If the requirements of your project allow you to use native CSS variables, use them.  
 This will allow you to:
 
 * Store style constants in one place
-* Change styles dynamically with css
+* Change styles dynamically with CSS
 
-[mozilla - CSS variables Browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties#Browser_compatibility)
+[MDN - Using CSS custom properties (variables)](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)
 
 ```scss
 // theme/colors.scss
@@ -23,9 +23,9 @@ $PRIMARY_VERY_LIGHT_COLOR: var(--PRIMARY_VERY_LIGHT_COLOR);
 
 ---
 
-[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v2/docs/styles)
+[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

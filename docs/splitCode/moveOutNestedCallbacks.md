@@ -2,37 +2,34 @@
 
 A program of any complexity will most likely need to manage several asynchronous operations at various levels of
 concurrency.  
-A common pitfall that is easy to fall into is nesting callbacks, which makes:
+A common mistake is nesting callbacks, which causes these problems:
 
-* Difficult to read code
+* The code is difficult to read.
 * It is difficult to understand from which level data is taken through closures.
 
 Therefore, it is recommended to allow only 1 level of nesting.
-Deeper nesting can be fixed by
-[Dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) through
-[Higher-order function](https://en.wikipedia.org/wiki/Higher-order_function#JavaScript).
+Deeper nesting can be fixed by:
 
-`max-nested-callbacks: ["error", 1]`  
-[eslint - max-nested-callbacks](https://eslint.org/docs/latest/rules/max-nested-callbacks)
-`consistent-function-scoping: ["error"]`  
-[eslint-plugin-unicorn - consistent-function-scoping](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-function-scoping.md)
+* `async` functions with `await` instead of chains of `then`,
+* [Dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) through
+  [Higher-order function](https://en.wikipedia.org/wiki/Higher-order_function#JavaScript).
 
 ##### ❌ BAD
 
-```javascript
-const addHandlers = (elements) => {
-    // Root level 
+```typescript
+const addHandlers = (elements: HTMLElement[]) => {
+    // Root level
     elements.forEach((element) => {
-        // Nested callback - 1 level 
-        const pageId = element.getAttribute('pageId');
+        // Nested callback - level 1
+        const pageId = element.getAttribute('pageId') ?? '';
         element.addEventListener('click', () => {
-            // Nested callback - 2 level 
+            // Nested callback - level 2
             getPageText(pageId).then((text) => {
-                // Nested callback - 3 level 
-                console.log(`Text of ${pageId}: ${text}`);
-            }).catch((error) => {
-                // Nested callback - 3 level 
-                console.error(`Fetch error for ${pageId}`, error);
+                // Nested callback - level 3
+                renderPageText({pageId, text});
+            }).catch((pageError) => {
+                // Nested callback - level 3
+                appLogger.error(`Page ${pageId} is not loaded`, pageError);
             });
         });
     });
@@ -41,43 +38,51 @@ const addHandlers = (elements) => {
 
 ##### ✔ GOOD
 
-```javascript
-const getAndSwowPage = (pageId) => {
-    // Root level 
-    getPageText(pageId).then((text) => {
-        // Nested callback - 1 level 
-        console.log(`Text of ${pageId}: ${text}`);
-    }).catch((error) => {
-        // Nested callback - 1 level 
-        console.error(`Fetch error for ${pageId}`, error);
+```typescript
+const showPage = async (pageId: string) => {
+    // Root level
+    const text = await getPageText(pageId);
+    renderPageText({pageId, text});
+};
+
+const createShowPageHandler = (pageId: string) => () => {
+    // Function created by a Higher-order function
+    showPage(pageId).catch((pageError) => {
+        // Nested callback - level 1
+        appLogger.error(new Error(`Page ${pageId} is not loaded`, {cause: pageError}));
     });
 };
 
-const createOnClickHandler = (pageId) => {
-    // Root level 
-    const onClickHandlerToShowPage = () => {
-        // Nested callback - 1 level 
-        getAndSwowPage(pageId);
-    };
-    return onClickHandlerToShowPage;
-};
-
-const addHandlers = (elements) => {
-    // Root level 
+const addHandlers = (elements: HTMLElement[]) => {
+    // Root level
     elements.forEach((element) => {
-        // Nested callback - 1 level 
-        const pageId = element.getAttribute('pageId');
-        element.addEventListener(
-            'click',
-            createOnClickHandler(pageId)
-        );
+        // Nested callback - level 1
+        const pageId = element.getAttribute('pageId') ?? '';
+        element.addEventListener('click', createShowPageHandler(pageId));
     });
 };
 ```
 
-[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/index.md)
+**Automation:** ESLint
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+The limit is 2, because wrappers like `useCallback`, `useEffect` or `describe` already use one level.  
+In tests the limit is 3, because `describe` and `it` use two levels.
+
+```javascript
+"max-nested-callbacks": ["error", { max: 2 }],
+"unicorn/consistent-function-scoping": "error",
+```
+
+[eslint - max-nested-callbacks](https://eslint.org/docs/latest/rules/max-nested-callbacks)  
+[eslint-plugin-unicorn - consistent-function-scoping](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-function-scoping.md)
+
+Related: [Code Guide - TypeScript - Prefer Promise](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/preferPromise.md)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 - 2027 Stas Kochenkov

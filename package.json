@@ -1,0 +1,33 @@
+{
+  "name": "code-guide",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Code Guide with a ready ESLint configuration",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UserBug/codeGuide.git"
+  },
+  "scripts": {
+    "lint": "eslint . --ignore-pattern .temp --ignore-pattern \"examples/*_bad.*\""
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-i18next": "^6.1.5",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-jest": "^29.18.5",
+    "eslint-plugin-no-barrel-files": "^3.0.0",
+    "eslint-plugin-prefer-arrow-functions": "^4.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-perf": "^3.4.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-testing-library": "^7.16.3",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "react": "^19.3.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

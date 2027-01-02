@@ -3,88 +3,76 @@
 Operators that increase the nesting of logic:  
 `if for while switch`  
 Each new level makes it harder to understand the code,  
-forcing you to remember the context of all the nesting boxes.
-In addition, it becomes much more difficult to track the scope of `let` and `const`.  
-It is recommended to move the logic into separate new functions and methods.
+forcing you to remember the context of all the outer blocks.
+In addition, it becomes much more difficult to track the scope of `let` and `const`.
 
-[W3.org - Avoid heavy nesting](https://www.w3.org/wiki/JavaScript_best_practices#Avoid_heavy_nesting)
+It is recommended to allow only 3 levels of nesting:
 
-`max-depth: ["error", 2]`  
-[eslint - max-depth](https://eslint.org/docs/latest/rules/max-depth)
+* Move the logic into separate new functions and methods.
+* Use guard clauses: check wrong conditions at the beginning of the function and stop it immediately.
+* Use array methods (`filter`, `map`, `forEach`) instead of loops.
+
+[SonarSource - 5 Code Quality Tips for Reducing Cognitive Complexity](https://www.sonarsource.com/blog/5-clean-code-tips-for-reducing-cognitive-complexity/)  
+[Martin Fowler - Replace Nested Conditional with Guard Clauses](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html)
 
 ##### ❌ BAD
 
-```javascript
-const moveSecondsСlockHand = (seconds) => {
-    if (document.secondsСlockHand) {
-        // Nested 1 deep
-        if (typeof seconds === 'number') {
-            // Nested 2 deep
-            if (seconds <= 0) {
-                // Nested 3 deep
-                if (seconds >= 60) {
-                    // Nested 4 deep
-                    const minutes = Math.trunc(seconds / 60);
-                    const otherSeconds = seconds = minutes * 60;
-                    moveHoursСlockHand(minutes);
-                    document.secondsСlockHand.move(otherSeconds);
-                } else {
-                    document.secondsСlockHand.move(seconds);
-                }
-            } else {
-                throw new Error('Argument must be a positive number');
-            }
-        } else {
-            throw new Error('Argument is not a number');
+```typescript
+const processOrders = ({ orders }: { orders: Order[] }) => {
+  if (orders.length > 0) {
+    // Nesting level 1
+    for (const order of orders) {
+      // Nesting level 2
+      if (order.status === 'pending') {
+        // Nesting level 3
+        if (order.products.length > 0) {
+          // Nesting level 4
+          if (checkIsInStock(order)) {
+            // Nesting level 5
+            shipOrder(order);
+          }
         }
-    } else {
-        throw new Error('secondsСlockHand is not set');
+      }
     }
+  }
 };
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const validateMoveSecondsСlockHandArguments = (seconds) => {
-    if (typeof seconds === 'number') {
-        // Nested 1 deep
-        throw new Error('Argument is not a number');
-    } else if (seconds <= 0) {
-        // Nested 1 deep
-        throw new Error('Argument must be a positive number');
-    }
+```typescript
+const processOrder = (order: Order) => {
+  // Guard clause
+  if (order.status !== 'pending' || order.products.length === 0) return;
+
+  if (checkIsInStock(order)) {
+    // Nesting level 1
+    shipOrder(order);
+  }
 };
 
-const validateIsSecondsСlockHandSet = () => {
-    if (!this.secondsСlockHand) {
-        // Nested 1 deep
-        throw new Error('secondsСlockHand is not set');
-    }
-};
-
-const moveSecondsСlockHand = (seconds) => {
-    validateIsSecondsСlockHandSet();
-    validateMoveSecondsСlockHandArguments(seconds);
-
-    let moveOnSeconds = seconds;
-    if (seconds >= 60) {
-        // Nested 1 deep
-        const minutes = Math.trunc(seconds / 60);
-        const otherSeconds = seconds = minutes * 60;
-        moveHoursСlockHand(minutes);
-    }
-
-    if (moveOnSeconds) {
-        // Nested 1 deep
-        document.secondsСlockHand.move(moveOnSeconds);
-    }
+const processOrders = ({ orders }: { orders: Order[] }) => {
+  orders.forEach((order) => processOrder(order));
 };
 ```
 
-[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v2/docs/splitCode/index.md)
+**Automation:** ESLint
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+```javascript
+"max-depth": ["error", { max: 3 }],
+"complexity": ["error", { max: 15 }],
+```
+
+[eslint - max-depth](https://eslint.org/docs/latest/rules/max-depth)  
+[eslint - complexity](https://eslint.org/docs/latest/rules/complexity)
+
+Related: [Code Guide - TypeScript - Return early](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/returnEarly.md)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Split Code](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 - 2027 Stas Kochenkov

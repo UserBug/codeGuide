@@ -1,32 +1,53 @@
 ## Naming convention - Verb in Function name
 
-Name of all methods and functions must contain a Verb.  
-Since any function performs an action, it must explicitly reflect this in the name.  
-This will allow you to easily distinguish it in the code and improve your understanding of its purpose.
+The names of all methods and functions must contain a verb.  
+Every function performs an action, so its name must clearly show this action.  
+This makes functions easy to recognize in the code and helps you understand their purpose.
 
-[Google - JS Styleguide - Naming method names](https://google.github.io/styleguide/jsguide.html#naming-method-names)  
+| Category     | Verbs                                           | Example                         |
+|--------------|-------------------------------------------------|---------------------------------|
+| Creation     | `create`, `build`, `generate`, `init`           | `createUser`, `generateReport`  |
+| Retrieval    | `get`, `fetch`, `find`, `load`                  | `getSettings`, `fetchOrders`    |
+| Modification | `set`, `update`, `modify`, `change`             | `updateProfile`, `setTheme`     |
+| Removal      | `remove`, `delete`, `clear`, `destroy`, `reset` | `removeProduct`, `clearCache`   |
+| Validation   | `validate`, `check`, `verify`, `test`           | `validateEmail`, `verifyToken`  |
+| Processing   | `process`, `parse`, `transform`, `format`       | `parseJson`, `formatDate`       |
+| Events       | `handle`, `emit`                                | `handleSubmit`, `emitEvent`     |
+
+Prefixes `is`, `has`, `should` and `can` are used for variables with a boolean value.  
+In this guide, `is` is not a verb for a function name.  
+A function that returns a boolean value, including a type guard, should start with a verb: `const isActive = checkIsActive();`
+
+Props with event handlers start with `on`. The function itself starts with `handle`: `onClick={handleClick}`.
 
 ##### ❌ BAD
 
-```javascript
+```typescript
 const click = () => {};
 const user = () => {};
 const validForm = () => {};
+const isFormValid = () => {};
+const isProduct = (value: unknown): value is Product => value instanceof Product;
 ```
 
 ##### ✔ GOOD
 
-```javascript
-const onClick = () => {};
+```typescript
+const handleClick = () => {};
 const saveUser = () => {};
-const isFormValid = () => {};
+const validateForm = () => {};
+const checkIsFormValid = () => {};
+const checkIsProduct = (value: unknown): value is Product => value instanceof Product;
 ```
 
----
-
-[Back to Code Guide - Naming convention](https://github.com/UserBug/codeGuide/tree/v2/docs/namingConvention)
-
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+**Automation:** ESLint (partially)  
+[Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+
+[Back to Code Guide - Naming convention](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention)
+
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
+
+---
+Copyright © 2017 - 2027 Stas Kochenkov

@@ -1,6 +1,6 @@
 ## Naming convention - URL
 
-All URL paths should use the kebab case in lowercase.
+All URL paths should use kebab case in lowercase.
 
 [Google Search Central - Recommended Hyphens](https://developers.google.com/search/docs/crawling-indexing/url-structure)
 
@@ -20,9 +20,9 @@ www.site.com/my-url
 
 ---
 
-[Back to Code Guide - Naming convention](https://github.com/UserBug/codeGuide/tree/v2/docs/namingConvention)
+[Back to Code Guide - Naming convention](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

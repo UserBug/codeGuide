@@ -13,16 +13,16 @@
 ##### ✔ GOOD
 
 ```scss
-myComponent .focused {
+.myComponent .focused {
 
 }
 ```
 
 ---
 
-[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v2/docs/styles)
+[Back to Code Guide - Styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles)
 
-[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v2)
+[Back to Code Guide - Readme](https://github.com/UserBug/codeGuide/tree/v3)
 
 ---
-Copyright © 2017 Stanislav Kochenkov 
+Copyright © 2017 - 2027 Stas Kochenkov 

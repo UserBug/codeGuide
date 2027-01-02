@@ -1,4 +1,4 @@
-import {hasAgentMention} from './hasAgentMention.mjs';
+import {checkHasAgentMention} from './checkHasAgentMention.mjs';
 
 const LINE_BREAK = /\r?\n/u;
 // Git ignores everything below this line (it is added by "git commit --verbose").
@@ -14,19 +14,19 @@ const CREDIT_LINE = /^\W*(?:[a-z]+(?:-[a-z]+)+:|(?:generated|created|written|mad
  * @returns {{cleanedMessage: string, removedCount: number, isAgentInTitle: boolean}}
  */
 export const removeAgentLines = (message) => {
-    const allLines = message.split(LINE_BREAK);
-    const scissorsIndex = allLines.findIndex((line) => SCISSORS_LINE.test(line));
-    const lines = scissorsIndex === -1 ? allLines : allLines.slice(0, scissorsIndex);
-    const titleIndex = lines.findIndex((line) => line.trim() !== '');
-    const title = lines[titleIndex] ?? '';
-    const isAgentInTitle = hasAgentMention(title) && !CREDIT_LINE.test(title);
-    const keptLines = lines.filter((line, index) => (
-        !hasAgentMention(line) || (index === titleIndex && isAgentInTitle)
-    ));
+  const allLines = message.split(LINE_BREAK);
+  const scissorsIndex = allLines.findIndex((line) => SCISSORS_LINE.test(line));
+  const lines = scissorsIndex === -1 ? allLines : allLines.slice(0, scissorsIndex);
+  const titleIndex = lines.findIndex((line) => line.trim() !== '');
+  const title = lines[titleIndex] ?? '';
+  const isAgentInTitle = checkHasAgentMention(title) && !CREDIT_LINE.test(title);
+  const keptLines = lines.filter((line, index) => (
+    !checkHasAgentMention(line) || (index === titleIndex && isAgentInTitle)
+  ));
 
-    return {
-        cleanedMessage: `${keptLines.join('\n').trim()}\n`,
-        removedCount: lines.length - keptLines.length,
-        isAgentInTitle,
-    };
+  return {
+    cleanedMessage: `${keptLines.join('\n').trim()}\n`,
+    removedCount: lines.length - keptLines.length,
+    isAgentInTitle,
+  };
 };
