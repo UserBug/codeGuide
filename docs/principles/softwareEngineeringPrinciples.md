@@ -476,6 +476,8 @@ React has three tools for **memoization** (saving a previous result):
 They work together: `React.memo` is useless if the parent always passes new objects and functions.  
 Memoization also uses memory and makes the code more complex, so use it only where it is really needed.
 
+In new projects this can be automated by [React Compiler](https://react.dev/learn/react-compiler).
+
 **Why it matters:** unnecessary renders are one of the most common reasons for slow React applications.  
 The same idea is important outside React, for example, for caching and finding duplicates.
 

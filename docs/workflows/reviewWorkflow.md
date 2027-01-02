@@ -2,6 +2,8 @@
 
 This workflow describes how to check a Pull Request before it is merged.  
 Agents help to find problems, but a person makes the final decision.  
+A review by an agent does not replace a review by a person:  
+the __Engineer__ validates each finding of an agent, and the __Reviewer__ gives the final approval.  
 Roles are the same as in the [Feature workflow](https://github.com/UserBug/codeGuide/tree/v3/docs/workflows/featureWorkflow.md).
 
 ### Steps
@@ -12,7 +14,8 @@ Roles are the same as in the [Feature workflow](https://github.com/UserBug/codeG
      security, maintainability, scalability,
    * the description explains the changes,
    * all automated checks are successful.
-2. __Agent reviewer__ checks the changes in a new session and returns a list of findings.
+2. __Agent reviewer__ checks the changes in a new session and returns a list of findings.  
+   These findings are suggestions with evidence, not decisions.
 3. __Engineer__ validates each finding and decides which of them should be fixed.
 4. __Agent__ fixes only confirmed problems and runs automated checks again. __Engineer__ checks the fixes.
 5. __Reviewer__ looks through the code and approves it or leaves comments in the Pull Request.  
@@ -57,11 +60,11 @@ Each finding should have a type and a priority:
 
 ### How many reviewers are needed
 
-| Changes                                                     | Review                                                                                                      |
-|-------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Small, for example a correction in documentation            | Automated checks and one reviewer. It can be an agent if the team has agreed on it                          |
-| Regular feature                                             | Automated checks, one agent and one person                                                                  |
-| Important: authorization, payments, migration of data       | Automated checks, several independent agents and a Senior Engineer                                          |
+| Changes                                               | Review                                                                                                                            |
+|-------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| Small, for example a correction in documentation      | Automated checks and one reviewer. It can be an agent if the team has agreed on it. The __Engineer__ still validates its findings |
+| Regular feature                                       | Automated checks, one agent and one person                                                                                        |
+| Important: authorization, payments, migration of data | Automated checks, several independent agents and a Senior Engineer                                                                |
 
 Choose an agent that is good at finding problems in this area.  
 If several models are equally good, use a model from a different family than the model that wrote the code:  

@@ -67,6 +67,9 @@ const TodoList = () => {
 
 Related: [Code Guide - React - Reduce function re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
 
+In new projects the `useCallback` wrapper can be automated by [React Compiler](https://react.dev/learn/react-compiler),
+but functional updates must still be written by hand.
+
 ---
 
 [Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)

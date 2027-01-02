@@ -13,6 +13,12 @@ Errors of any asynchronous code must be caught inside the handler.
 
 This applies to all handlers: components, DOM elements, timers and event emitters.
 
+A callback is not an event handler if its caller waits for the returned promise and handles its errors.  
+Such a callback can be asynchronous, for example:
+
+* React Actions: the function passed to `useActionState`, `startTransition` or the `action` property of a form.
+* Request handlers on the server, when the platform waits for the result, for example an AWS Lambda handler.
+
 [MDN Web Docs - The event listener callback](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#the_event_listener_callback)  
 [Wikipedia - Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming)  
 [Wikipedia - Event-driven architecture](https://en.wikipedia.org/wiki/Event-driven_architecture)
@@ -70,7 +76,7 @@ emitter.on('message', (message) => {
 });
 ```
 
-**Automation:** ESLint
+**Automation:** ESLint. It reports a promise only where the types expect a function that returns `void`.
 
 ```javascript
 "@typescript-eslint/no-misused-promises": ["error", {

@@ -9,7 +9,7 @@ Installation of the ESLint configuration: [How to use configurations from this g
   * **no** - the rule cannot be checked with a simple ESLint rule.
 * **In AGENTS.md** - the rule is included in the instructions for code agents: [AGENTS.md](https://github.com/UserBug/codeGuide/tree/v3/docs/AGENTS.md).
 
-Total: 89 rules. ESLint checks 29 of them, 22 are checked partially, and 38 are not checked.
+Total: 89 rules. ESLint checks 28 of them, 23 are checked partially, and 38 are not checked.
 
 ### Naming convention
 
@@ -90,7 +90,7 @@ Total: 89 rules. ESLint checks 29 of them, 22 are checked partially, and 38 are 
 | [Keep Web and Native interfaces identical](https://github.com/UserBug/codeGuide/tree/v3/docs/react/keepWebAndNativeInterfacesIdentical.md) | no | - | yes |
 | [Use Redux only for common data](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useReduxOnlyForCommonData.md) | no | - | yes |
 | [Save only plain serializable objects in Redux](https://github.com/UserBug/codeGuide/tree/v3/docs/react/saveOnlyPlainSerializableObjectsInRedux.md) | no | - | yes |
-| [Avoid Redux “connect”](https://github.com/UserBug/codeGuide/tree/v3/docs/react/avoidReduxConnect.md) | yes | `no-restricted-imports` | yes |
+| [Avoid Redux “connect”](https://github.com/UserBug/codeGuide/tree/v3/docs/react/avoidReduxConnect.md) | partially | `no-restricted-imports` | yes |
 | [Do not use context](https://github.com/UserBug/codeGuide/tree/v3/docs/react/doNotUseContext.md) | partially | `no-restricted-syntax` | yes |
 | [Basics of React Hooks](https://github.com/UserBug/codeGuide/tree/v3/docs/react/basicsOfReactHooks.md) | yes | `react-hooks/rules-of-hooks`<br>`react-hooks/exhaustive-deps` | yes |
 | [Naming template for useState, useRef, useContext](https://github.com/UserBug/codeGuide/tree/v3/docs/react/namingTemplateForUseState.md) | yes | `no-restricted-syntax` | yes |

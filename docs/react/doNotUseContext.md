@@ -1,32 +1,38 @@
 ## React - Do not use context
 
-One of the most important reasons:  
-Parent components do not know which context their children need.  
-This can lead to missing updates in the children.  
-The main idea of React is components. They are "lazy" and react only to changes in props.  
-(This is why the library is called "React".)
+Context is a tool of React for special cases: a value that changes rarely and is needed by many distant components.  
+Libraries use it inside, for example routers, Redux and translation libraries.  
+Most applications do not need their own context.
 
-If you want to change something in a child component, you should pass new props to it.
+The React documentation warns:  
+"Context is very tempting to use! However, this also means it's too easy to overuse it."
 
-* All props are as clear and visible as possible.  
-  But the context remains hidden.  
-  This makes it difficult to understand the code and the source of the data on the page,  
-  which greatly increases the number of bugs and the time to resolve them.
-* Props have strict typing and are involved in the life cycle of the component.
-* Passing data through props makes it possible to use clear ways of memoization.
+### Disadvantages
 
-Context does not have these advantages.
+* **The data flow is hidden.** Props show which data a component uses and where it comes from. Context hides it.
+* **The component depends on its place in the tree.** It works only inside the right provider.  
+  Without the provider, it silently receives the default value.  
+  Such a component is harder to reuse, move and test.
+* **Each change renders all consumers.** React renders again every component that reads the context,  
+  and `memo` does not stop it. A component cannot subscribe to one field of the value.
+* **Context is not supported in Server Components.**
 
-The official React documentation says:  
-"Just because you need to pass some props several levels deep doesn’t mean you should put that information into context."  
-It recommends passing props first, or extracting components and passing JSX as `children` to them.  
-[react.dev - Before you use context](https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context)
+### Use first
 
-> After the release of React 16.3, context became much safer.
-> Despite this, context should be used only in
-> exceptional cases.
-> In these cases, add the prefix `context` to the name of the variable:
-> [Naming template for useState, useRef, useContext](https://github.com/UserBug/codeGuide/tree/v3/docs/react/namingTemplateForUseState.md)
+1. **Props.** They make the data flow explicit.
+2. **Composition.** Pass JSX as `children`, so the data skips the components that do not use it.
+3. **Redux**, if distant components need the same data:  
+   [Code Guide - React - Use Redux only for common data](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useReduxOnlyForCommonData.md)
+
+If none of them fits, context is allowed as an [exception](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions).  
+In this case, add the prefix `context` to the name of the variable:  
+[Code Guide - React - Naming template for useState, useRef, useContext](https://github.com/UserBug/codeGuide/tree/v3/docs/react/namingTemplateForUseState.md)
+
+[react.dev - Before you use context](https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context)  
+[react.dev - useContext, caveats](https://react.dev/reference/react/useContext#caveats)
+
+**Automation:** ESLint (partially). The rule reports each call of `createContext`,
+see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
 

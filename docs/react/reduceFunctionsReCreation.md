@@ -53,7 +53,7 @@ const RoleSelect = ({ userId, onSelect }: RoleSelectProps) => {
 };
 ```
 
-**Automation:** ESLint (partially). [React Compiler](https://react.dev/learn/react-compiler) can do it automatically.
+**Automation:** ESLint (partially).
 
 ```javascript
 "react-perf/jsx-no-new-function-as-prop": "error",
@@ -62,6 +62,8 @@ const RoleSelect = ({ userId, onSelect }: RoleSelectProps) => {
 ```
 
 [eslint-plugin-react-perf](https://github.com/cvazac/eslint-plugin-react-perf)
+
+In new projects this can be automated by [React Compiler](https://react.dev/learn/react-compiler).
 
 ---
 

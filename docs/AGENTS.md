@@ -110,6 +110,9 @@ priority over this file.
 - Handle every promise: `await` it, return it, or add `.catch()`.
 - Event handlers, timers, and emitters receive a synchronous `() => void`
   function. Handle errors of async work inside it.
+- A callback can be async if its caller waits for the promise and handles its
+  errors: React Actions (`useActionState`, `startTransition`, form `action`),
+  AWS Lambda handlers.
 - No `await` in loops. Use `Promise.all()`, or `Promise.allSettled()` if some
   operations may fail. Exception: each step needs the previous result, or the
   server limits parallel requests.
@@ -141,11 +144,15 @@ priority over this file.
 
 ### State
 
-- Use local state by default. Use Redux only if data must be cached, must
-  survive unmount, or is used by components without a close common parent.
+- Use local state by default. Use Redux only if the client must store the data
+  and work with it, the data must survive unmount, or it is used by components
+  without a close common parent.
 - Store only plain serializable data in Redux. No functions, promises, class
   instances, `Date`, `Map`, or `Set`.
-- Use Redux `connect()` only for pages. Pass data down through props.
+- Read Redux data with `useSelector` and dispatch actions with `useDispatch`, in
+  components and hooks. Do not use `connect()`, it is deprecated.
+- Each component reads only the small piece of Redux data it needs. Do not read
+  a large object in a parent to pass its parts down through props.
 - Avoid context. Prefer props and composition.
 
 ### Performance
@@ -154,6 +161,8 @@ priority over this file.
   the component, use `useCallback` and `useMemo` for the others.
 - Use `React.memo` only for components that are slow to render and often receive
   the same props: large forms, charts, tables, list items.
+- If React Compiler is enabled in project add `useCallback`, `useMemo`, `React.memo` as manual
+  memoization only in special cases.
 - Hide large, often toggled components with `hidden` or `display: none`. Use
   conditional rendering for small or rarely opened ones.
 - Long lists: `content-visibility: auto` on Web, `FlatList` on Native.

@@ -256,8 +256,8 @@ const config = defineConfig([
           { name: "enzyme", message: "Use React Testing Library." },
           {
             name: "react-redux",
-            importNames: ["connect"],
-            message: "Use connect() only for pages. In this case, disable this rule and explain why.",
+            importNames: ["connect", "legacy_connect"],
+            message: "Use the hooks useSelector and useDispatch instead of connect().",
           },
         ],
       }],

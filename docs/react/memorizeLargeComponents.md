@@ -25,8 +25,8 @@ Best candidates:
 It works only if the parent does not create new functions, objects and arrays on each render:  
 [Code Guide - React - Reduce function re-creation](https://github.com/UserBug/codeGuide/tree/v3/docs/react/reduceFunctionsReCreation.md)
 
-[React Compiler](https://react.dev/learn/react-compiler) can add memoization automatically.  
-If it is enabled in your project, manual memoization is needed only in special cases.
+If [React Compiler](https://react.dev/learn/react-compiler) is enabled in your project,
+manual memoization is needed only in special cases.
 
 [react.dev - memo](https://react.dev/reference/react/memo)
 
@@ -55,6 +55,8 @@ export default React.memo(SalesChart);
 ```
 
 **Automation:** code review and instructions for code agents (`AGENTS.md`)
+
+In new projects this can be automated by [React Compiler](https://react.dev/learn/react-compiler).
 
 ---
 

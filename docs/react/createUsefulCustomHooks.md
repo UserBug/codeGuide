@@ -30,6 +30,8 @@ For memoization of components, use the standard `React.memo`:
 
 Related: [Code Guide - React - Store hooks in separate files](https://github.com/UserBug/codeGuide/tree/v3/docs/react/storeHooksInSeparatedFiles.md)
 
+In new projects memoization of functions and components can be automated by [React Compiler](https://react.dev/learn/react-compiler).
+
 ---
 
 [Back to Code Guide - React](https://github.com/UserBug/codeGuide/tree/v3/docs/react)

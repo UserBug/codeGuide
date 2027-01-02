@@ -159,5 +159,5 @@ export const renderForTest = () => shallow(<OrdersPage />);
 // [ESLint] Self-described file names: the default export has a different name than the file
 export default OrdersPage;
 
-// [ESLint] Avoid Redux "connect": this is not a page
+// [ESLint] Avoid Redux "connect": use the hooks "useSelector" and "useDispatch" instead
 export const ConnectedOrderCard = connect()(OrderCard);
