@@ -63,8 +63,9 @@ const addHandlers = (elements: HTMLElement[]) => {
 };
 ```
 
-**Automation:** ESLint. The limit is 2, because wrappers like `useCallback`, `useEffect` or `describe`  
-already use one level.  
+**Automation:** ESLint
+
+The limit is 2, because wrappers like `useCallback`, `useEffect` or `describe` already use one level.  
 In tests the limit is 3, because `describe` and `it` use two levels.
 
 ```javascript

@@ -24,13 +24,16 @@ priority over this file.
 - `kebab-case` in lowercase: URL paths.
 - Function names contain a verb: `createUser`, `fetchOrders`, `handleSubmit`.
 - Boolean variables start with `is`, `has`, `should`, or `can`. Functions do
-  not: use `checkIsActive`, not `isActive`.
+  not: use `checkIsActive`, not `isActive`. The same for type guards:
+  `checkIsProduct = (value: unknown): value is Product`.
+- Event handlers: `on` for props, `handle` for functions: `onClick={handleClick}`.
 - Use full descriptive names with at least 2 characters. Exceptions: `i`, `j`,
   `k`, `x`, `y`, `_`.
 - Banned names: `data`, `info`, `temp`, `tmp`, `val`, `item`, `obj`, `arr`,
   `str`, `num`, `cb`, `ret`, `res`, `err`, `fn`.
-- Do not start names with `new`, `for`, `class`, `await`, `let`, `var`,
-  `const`, or `_`.
+- Do not start names with `New`, `Class`, `for`, `await`, `let`, `var`, or
+  `const`. Lowercase `new` and `class` are allowed: `newPassword`, `className`.
+- Use a leading `_` only for unused arguments: `_event`.
 - Write comments only to explain **why**. Names must explain **what**.
 - TODO format: `// TODO(fullName): [TICKET-ID] Description`. No `FIXME`. Ask for
   the name and ticket if you do not know them, never invent them.
@@ -163,8 +166,9 @@ priority over this file.
   the same props: large forms, charts, tables, list items.
 - If React Compiler is enabled in project add `useCallback`, `useMemo`, `React.memo` as manual
   memoization only in special cases.
-- Hide large, often toggled components with `hidden` or `display: none`. Use
-  conditional rendering for small or rarely opened ones.
+- Hide large, often toggled components with `<Activity mode="hidden">` (React
+  19.2 and newer), it also stops their Effects. Outside of React, use the
+  `hidden` attribute. Use conditional rendering for small or rarely opened ones.
 - Long lists: `content-visibility: auto` on Web, `FlatList` on Native.
 - Use `Suspense` around slow parts instead of blocking the whole page.
 - Load pages and large optional components with `lazy()`. Preload the next pages

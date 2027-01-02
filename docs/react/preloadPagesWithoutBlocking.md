@@ -74,7 +74,7 @@ const App = () => {
 export default App;
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 Related: [Code Guide - React - Load large components only when they are needed](https://github.com/UserBug/codeGuide/tree/v3/docs/react/loadLargeComponentsWhenNeeded.md)
 

@@ -12,10 +12,13 @@ This makes functions easy to recognize in the code and helps you understand thei
 | Removal      | `remove`, `delete`, `clear`, `destroy`, `reset` | `removeProduct`, `clearCache`   |
 | Validation   | `validate`, `check`, `verify`, `test`           | `validateEmail`, `verifyToken`  |
 | Processing   | `process`, `parse`, `transform`, `format`       | `parseJson`, `formatDate`       |
-| Events       | `handle`, `on`, `emit`                          | `handleSubmit`, `emitEvent`     |
+| Events       | `handle`, `emit`                                | `handleSubmit`, `emitEvent`     |
 
 Prefixes `is`, `has`, `should` and `can` are used for variables with a boolean value.  
-A function that returns this value should start with a verb: `const isActive = checkIsActive();`
+In this guide, `is` is not a verb for a function name.  
+A function that returns a boolean value, including a type guard, should start with a verb: `const isActive = checkIsActive();`
+
+Props with event handlers start with `on`. The function itself starts with `handle`: `onClick={handleClick}`.
 
 ##### ❌ BAD
 
@@ -24,18 +27,21 @@ const click = () => {};
 const user = () => {};
 const validForm = () => {};
 const isFormValid = () => {};
+const isProduct = (value: unknown): value is Product => value instanceof Product;
 ```
 
 ##### ✔ GOOD
 
 ```typescript
-const onClick = () => {};
+const handleClick = () => {};
 const saveUser = () => {};
 const validateForm = () => {};
 const checkIsFormValid = () => {};
+const checkIsProduct = (value: unknown): value is Product => value instanceof Product;
 ```
 
-**Automation:** ESLint (partially), see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
+**Automation:** ESLint (partially)  
+[Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
 

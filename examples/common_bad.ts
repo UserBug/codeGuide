@@ -68,7 +68,7 @@ const legacyOrders = [legacyConfig, legacyResponse];
 // [ESLint] Use semicolons
 export const retryDelay = max_retries * 1000
 
-// [ESLint] Use descriptive names: "data" and "newOrder". Minimum length of names: "p"
+// [ESLint] Use descriptive names: "data". Minimum length of names: "p"
 export const mergeOrder = (data: any) => {
   const p = data.price;
   const newOrder = { ...data, price: p };

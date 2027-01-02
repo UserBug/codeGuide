@@ -82,7 +82,7 @@ const SimpleForm = ({ value, onChange, onSubmit }: SimpleFormProps) => (
 export default SimpleForm;
 ```
 
-**Automation:** code review. Common types from `types.ts` are checked by TypeScript.
+**Automation:** `AGENTS.md`, TypeScript
 
 Related: [Code Guide - React - Use onChange/value contract](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useOnChangeValueContract.md)
 

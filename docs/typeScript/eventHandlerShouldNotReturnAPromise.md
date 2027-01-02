@@ -76,7 +76,9 @@ emitter.on('message', (message) => {
 });
 ```
 
-**Automation:** ESLint. It reports a promise only where the types expect a function that returns `void`.
+**Automation:** ESLint
+
+ESLint reports a promise only where the types expect a function that returns `void`.
 
 ```javascript
 "@typescript-eslint/no-misused-promises": ["error", {

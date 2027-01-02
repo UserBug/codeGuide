@@ -23,7 +23,7 @@ const useOrders = ({ userId, orderStatus }: OrdersParams) => { /* ... */ };
 const useCommentForm = ({ defaultComment, onSubmit }: CommentFormParams) => { /* ... */ };
 ```
 
-**Automation:** ESLint (partially). The number of fields in named arguments and imports is checked during code review.
+**Automation:** ESLint (partially)
 
 ```javascript
 "max-lines-per-function": ["error", { max: 100, skipBlankLines: true, skipComments: true }],

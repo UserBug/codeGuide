@@ -19,7 +19,8 @@ userCard
     formatUserName.ts
 ```
 
-**Automation:** ESLint (partially), see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
+**Automation:** ESLint (partially)  
+[Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
 

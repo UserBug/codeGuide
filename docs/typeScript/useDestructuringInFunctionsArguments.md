@@ -46,7 +46,9 @@ calculatePrice({
 });
 ```
 
-**Automation:** ESLint. The rule checks only functions with a name.  
+**Automation:** ESLint (partially)
+
+The rule checks only functions with a name.  
 Callbacks like `reduce((sum, price) => sum + price)` are allowed, because their arguments are defined by the language.
 
 ```javascript

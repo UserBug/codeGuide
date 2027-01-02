@@ -41,7 +41,7 @@ const loadHomePage = async ({ sessionId }: { sessionId: string }) => {
 **Attention:** if you start a promise and wait for it later, an error can appear before anyone handles it.  
 Pass all started promises to one `Promise.all` to avoid it.
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 Related: [Code Guide - Async - Avoid await in loop](https://github.com/UserBug/codeGuide/tree/v3/docs/async/avoidAwaitInLoop.md)
 

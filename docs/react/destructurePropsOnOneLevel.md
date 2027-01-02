@@ -58,7 +58,7 @@ const CountButton = ({ label = translate('COUNT'), onChange }: CountButtonProps)
 };
 ```
 
-**Automation:** ESLint, nested destructuring is checked by the configuration from
+**Automation:** ESLint  
 [Avoid nested destructuring](https://github.com/UserBug/codeGuide/tree/v3/docs/typeScript/avoidNestedDestruction.md)
 
 ---

@@ -21,18 +21,13 @@ The React documentation warns:
 
 1. **Props.** They make the data flow explicit.
 2. **Composition.** Pass JSX as `children`, so the data skips the components that do not use it.
-3. **Redux**, if distant components need the same data:  
-   [Code Guide - React - Use Redux only for common data](https://github.com/UserBug/codeGuide/tree/v3/docs/react/useReduxOnlyForCommonData.md)
-
-If none of them fits, context is allowed as an [exception](https://github.com/UserBug/codeGuide/tree/v3/docs/exceptions).  
-In this case, add the prefix `context` to the name of the variable:  
-[Code Guide - React - Naming template for useState, useRef, useContext](https://github.com/UserBug/codeGuide/tree/v3/docs/react/namingTemplateForUseState.md)
+3. **Redux**, if distant components need the same data.
 
 [react.dev - Before you use context](https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context)  
 [react.dev - useContext, caveats](https://react.dev/reference/react/useContext#caveats)
 
-**Automation:** ESLint (partially). The rule reports each call of `createContext`,
-see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
+**Automation:** ESLint  
+[Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 ---
 

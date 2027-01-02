@@ -23,11 +23,11 @@ class UserSession {}
 type UserProfile = { name: string };
 ```
 
-**Automation:** ESLint, see the [common naming configuration](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/README.md#eslint-configuration)
+**Automation:** ESLint  
+[Common naming configuration](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/README.md#eslint-configuration)
 
 ```javascript
 "new-cap": ["error", {
-  // eslint-disable-next-line unicorn/no-keyword-prefix -- "newIsCap" is the name of the option in ESLint
   newIsCap: true,
   capIsNew: false, // React functional components are called without "new"
   properties: true,

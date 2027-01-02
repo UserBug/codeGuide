@@ -22,6 +22,13 @@ This rule needs [type information](https://typescript-eslint.io/getting-started/
   // Variables, functions, arguments, properties
   { selector: "default", format: ["camelCase"] },
   { selector: "import", format: ["camelCase", "PascalCase"] },
+  // Permit: (_event, context) => {}
+  {
+    selector: "parameter",
+    modifiers: ["unused"],
+    format: ["camelCase"],
+    leadingUnderscore: "allow",
+  },
   // Global constants
   {
     selector: "variable",

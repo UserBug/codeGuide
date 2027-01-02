@@ -14,7 +14,10 @@ Do not worry about saving horizontal space
 as it is far more important to make your code immediately understandable by a new reader.  
 Do not use abbreviations that are ambiguous or unfamiliar to readers outside your project,  
 and do not abbreviate by deleting letters within a word.  
-Do not use words that fit any value, such as "data", "info" or "item".
+Do not use words that fit any value, such as "data", "info" or "item".  
+Do not start names of classes, types and components with "New" or "Class": `Order`, not `NewOrder` or `ClassOrder`.  
+In camelCase names these words are allowed: `newPassword`, `className`.  
+Start a name with an underscore only if it is an unused argument: `_event`.
 
 [Google - TS Styleguide - Descriptive names](https://google.github.io/styleguide/tsguide.html#descriptive-names)  
 [Airbnb - JS Styleguide - Naming descriptive](https://github.com/airbnb/javascript#naming--descriptive)
@@ -32,6 +35,8 @@ const data = { id: 1 };
 const arr: string[] = [];
 const cb = (e: Event) => {};
 saveOnServer().catch((err) => {});
+class ClassOrder {}
+type NewOrder = { id: string };
 ```
 
 ```css
@@ -47,13 +52,15 @@ const userProfile = { id: 1 };
 const userIds: string[] = [];
 const handleSubmitButtonClick = (event: Event) => {};
 saveOnServer().catch((saveOnServerError) => {});
+class Order {}
+type OrderDraft = { id: string };
 ```
 
 ```css
 .defaultLinkViewForArticles {}
 ```
 
-**Automation:** ESLint
+**Automation:** ESLint (partially)
 
 ```javascript
 "id-denylist": [
@@ -63,7 +70,7 @@ saveOnServer().catch((saveOnServerError) => {});
   "cb", "ret", "res", "err", "fn",
 ],
 "unicorn/no-keyword-prefix": ["error", {
-  disallowedPrefixes: ["new", "for", "class", "await", "let", "var", "const", "_"],
+  disallowedPrefixes: ["New", "Class", "for", "await", "let", "var", "const"],
 }],
 ```
 

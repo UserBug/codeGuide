@@ -46,7 +46,7 @@ const DepartmentOverview = ({ departmentName, budgeted, spent = 0 }: DepartmentO
 );
 ```
 
-**Automation:** TypeScript in the strict mode (`"strict": true`)
+**Automation:** ESLint (partially), TypeScript (`"strict": true`)
 
 ---
 

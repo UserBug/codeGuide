@@ -46,7 +46,8 @@ fix/JIRA-3333-typo-in-page-title
 hotfix/JIRA-4444-login-is-not-available
 ```
 
-**Automation:** GitHub Action or another check of the Pull Request that compares the name with the template:
+**Automation:** `AGENTS.md`, GitHub Action  
+Template for the check of the branch name:
 
 ```
 ^(feature|bug|fix|hotfix)/[A-Z]+-[0-9]+(-[a-z0-9]+)+$

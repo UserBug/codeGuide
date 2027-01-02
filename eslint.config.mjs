@@ -219,10 +219,9 @@ const config = defineConfig([
         "cb", "ret", "res", "err", "fn",
       ],
       "id-length": ["error", { min: 2, exceptions: ["i", "j", "k", "x", "y", "_"], properties: "never" }],
-      // eslint-disable-next-line unicorn/no-keyword-prefix -- "newIsCap" is the name of the option in ESLint
       "new-cap": ["error", { newIsCap: true, capIsNew: false, properties: true }],
       "unicorn/no-keyword-prefix": ["error", {
-        disallowedPrefixes: ["new", "for", "class", "await", "let", "var", "const", "_"],
+        disallowedPrefixes: ["New", "Class", "for", "await", "let", "var", "const"],
       }],
 
       // Files
@@ -308,6 +307,8 @@ const config = defineConfig([
         // Variables, functions, arguments, properties
         { selector: "default", format: ["camelCase"] },
         { selector: "import", format: ["camelCase", "PascalCase"] },
+        // Permit: (_event, context) => {}
+        { selector: "parameter", modifiers: ["unused"], format: ["camelCase"], leadingUnderscore: "allow" },
         // Global constants
         { selector: "variable", modifiers: ["const", "global"], format: ["camelCase", "UPPER_CASE"] },
         {

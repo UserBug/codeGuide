@@ -105,8 +105,7 @@ const useRemoveUser = ({ userId }: { userId: string }) => {
 export default useRemoveUser;
 ```
 
-**Automation:** ESLint (partially). The rule finds imports of `connect`.  
-How much data a component reads is checked during code review.
+**Automation:** ESLint (partially)
 
 ```javascript
 "no-restricted-imports": ["error", {

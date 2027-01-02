@@ -46,7 +46,7 @@ const RegistrationForm = () => { /* about 100 lines of code */ };
 export default RegistrationForm;
 ```
 
-**Automation:** ESLint, the configuration is described in the related rules.
+**Automation:** ESLint (partially)
 
 Related:  
 [Code Guide - Split Code - Shorten Files](https://github.com/UserBug/codeGuide/tree/v3/docs/splitCode/shortenFiles.md)  

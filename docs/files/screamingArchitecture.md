@@ -55,7 +55,7 @@ src
             services
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 ---
 

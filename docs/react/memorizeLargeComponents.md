@@ -54,7 +54,7 @@ const SalesChart = ({ sales }: SalesChartProps) => {
 export default React.memo(SalesChart);
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 In new projects this can be automated by [React Compiler](https://react.dev/learn/react-compiler).
 

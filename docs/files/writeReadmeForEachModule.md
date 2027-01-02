@@ -62,7 +62,7 @@ Shows the profile of the user and allows the user to edit it.
 - Changes are visible in all parts of the application immediately after saving.
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 Related:  
 [Code Guide - Files - Screaming Architecture](https://github.com/UserBug/codeGuide/tree/v3/docs/files/screamingArchitecture.md)  

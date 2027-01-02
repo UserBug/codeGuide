@@ -50,7 +50,8 @@ const UserCard = ({ name, testID = 'UserCard' }: UserCardProps) => (
 );
 ```
 
-**Automation:** ESLint (partially), see [Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
+**Automation:** ESLint (partially)  
+[Rules automation](https://github.com/UserBug/codeGuide/tree/v3/docs/standardsAutomation/rulesAutomation.md)
 
 Related: [Code Guide - React - Keep Web and Native interfaces identical](https://github.com/UserBug/codeGuide/tree/v3/docs/react/keepWebAndNativeInterfacesIdentical.md)
 

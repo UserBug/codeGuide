@@ -103,7 +103,7 @@ const getPage = async (pageId: string) => {
 export default getPage;
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 ---
 

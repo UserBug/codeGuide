@@ -53,7 +53,7 @@ const createVendor = ({ firstName, lastName }: PersonName) => ({
 });
 ```
 
-**Automation:** SonarQube
+**Automation:** ESLint (partially), SonarQube
 
 [SonarQube - Metric - Duplications](https://docs.sonarsource.com/sonarqube-server/user-guide/code-metrics/metrics-definition#duplication)
 

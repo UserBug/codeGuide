@@ -35,7 +35,7 @@ Related: [Code Guide - Exceptions - Handle large blocks of legacy code](https://
 // TODO(alanSmithee): [JIRA-1111] Split this function to simplify unit tests
 ```
 
-**Automation:** ESLint with a small custom rule
+**Automation:** ESLint
 
 ```javascript
 // eslintRules/todoFormat.js

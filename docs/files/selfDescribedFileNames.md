@@ -38,7 +38,7 @@ withAuthorization.tsx
 loggingMiddleware.ts
 ```
 
-**Automation:** ESLint
+**Automation:** ESLint (partially)
 
 ```javascript
 "unicorn/filename-case": ["error", {

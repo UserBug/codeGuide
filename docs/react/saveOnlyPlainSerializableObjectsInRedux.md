@@ -20,7 +20,7 @@ dispatch(saveUser({ createdAt: new Date(), onUpdate: () => {} }));
 dispatch(saveUser({ createdAt: new Date().toISOString() }));
 ```
 
-**Automation:** Redux Toolkit shows a warning about such data in development mode:  
+**Automation:** `AGENTS.md`, Redux Toolkit  
 [Redux Toolkit - Serializability Middleware](https://redux.js.org/toolkit/api/serializabilityMiddleware)
 
 ---

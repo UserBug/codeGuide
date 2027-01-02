@@ -23,7 +23,7 @@ In all other cases, use the local state of the component.
 [redux.js - Using local component state is fine](https://redux.js.org/faq/organizing-state#do-i-have-to-put-all-my-state-into-redux-should-i-ever-use-reacts-usestate-or-usereducer)  
 [redux.js - Performance](https://redux.js.org/faq/performance)
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 ---
 

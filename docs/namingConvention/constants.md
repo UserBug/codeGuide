@@ -34,7 +34,8 @@ const userSettings = loadUserSettings();
 const calculatePrice = () => {};
 ```
 
-**Automation:** ESLint, see the [common naming configuration](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/README.md#eslint-configuration).
+**Automation:** ESLint  
+[Common naming configuration](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/README.md#eslint-configuration)
 
 ESLint checks the type of a value, but not where the value comes from.  
 A function result at the top level of a file is also reported if it is a string, a number, or a boolean.  

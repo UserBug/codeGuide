@@ -46,7 +46,7 @@ const calculateActiveRevenueWithTax = ({ transactions, taxRate }: RevenueParams)
 };
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 ---
 

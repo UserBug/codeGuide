@@ -42,7 +42,7 @@ Loading can fail because of a bad connection.
 Use an [Error Boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary)
 to show a clear message in this case.
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 Related: [Code Guide - React - Preload pages without blocking](https://github.com/UserBug/codeGuide/tree/v3/docs/react/preloadPagesWithoutBlocking.md)
 

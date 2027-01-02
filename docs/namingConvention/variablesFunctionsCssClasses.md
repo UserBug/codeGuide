@@ -37,8 +37,8 @@ const sendOrder = () => {
 .someCssClass {}
 ```
 
-**Automation:** ESLint, see the [common naming configuration](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/README.md#eslint-configuration).  
-CSS class names are checked during code review.
+**Automation:** ESLint (partially)  
+[Common naming configuration](https://github.com/UserBug/codeGuide/tree/v3/docs/namingConvention/README.md#eslint-configuration)
 
 ---
 

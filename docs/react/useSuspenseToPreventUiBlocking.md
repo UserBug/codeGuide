@@ -49,7 +49,7 @@ const UserPage = ({ userId }: UserPageProps) => (
 );
 ```
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 Related: [Code Guide - Async - Prevent waterfall chains](https://github.com/UserBug/codeGuide/tree/v3/docs/async/preventWaterfallChains.md)
 

@@ -38,8 +38,7 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 ```
 
-**Automation:** ESLint. The rule finds barrel files in your project.  
-Imports from the main file of a library are checked during code review.
+**Automation:** ESLint (partially)
 
 ```javascript
 "no-barrel-files/no-barrel-files": "error",

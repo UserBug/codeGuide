@@ -53,7 +53,7 @@ const RoleSelect = ({ userId, onSelect }: RoleSelectProps) => {
 };
 ```
 
-**Automation:** ESLint (partially).
+**Automation:** ESLint (partially)
 
 ```javascript
 "react-perf/jsx-no-new-function-as-prop": "error",

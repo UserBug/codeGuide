@@ -6,14 +6,18 @@ The way you hide and show elements affects the speed of the page and memory usag
 
 For example: menus, tabs, modal windows.  
 Conditional rendering (`isOpen ? <Menu /> : null`) removes the component and creates it again each time.  
-It is slow, and the state of the component is lost.  
-Hide the component with styles or with the `hidden` attribute instead.
+It is slow, and the state of the component is lost. Hide the component instead:
+
+* **In React** (19.2 and newer) - use `<Activity mode="hidden">`.  
+  It keeps the state and the DOM, and cleans up Effects, so timers and subscriptions created in them stop.
+* **Outside of React** - use the `hidden` attribute.  
+  It only hides the element: timers and subscriptions continue to work.
 
 Conditional rendering is still the right choice if the component is small, opened rarely,  
-or should start with a clean state. A hidden component continues to use memory, and its effects continue to work.
+or should start with a clean state. A hidden component continues to use memory.
 
-Since React 19.2, the [Activity](https://react.dev/reference/react/Activity) component can also hide a part of the page:  
-it saves the state, but stops effects.
+[react.dev - Activity](https://react.dev/reference/react/Activity)  
+[MDN - hidden](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden)
 
 ##### ❌ BAD
 
@@ -28,26 +32,21 @@ const Dropdown = ({ isOpen }: DropdownProps) => (
 ##### ✔ GOOD
 
 ```tsx
-// Web
+// React
 const Dropdown = ({ isOpen }: DropdownProps) => (
-  <div data-testid="Dropdown" hidden={!isOpen}>
-    <LargeMenu />
+  <div data-testid="Dropdown">
+    <Activity mode={isOpen ? 'visible' : 'hidden'}>
+      <LargeMenu />
+    </Activity>
   </div>
 );
 ```
 
-```tsx
-// React Native
-const styles = StyleSheet.create({
-  visible: { display: 'flex' },
-  hidden: { display: 'none' },
-});
-
-const Dropdown = ({ isOpen }: DropdownProps) => (
-  <View testID="Dropdown" style={isOpen ? styles.visible : styles.hidden}>
-    <LargeMenu />
-  </View>
-);
+```typescript
+// Outside of React
+const toggleMenu = (menu: HTMLElement, isOpen: boolean) => {
+  menu.hidden = !isOpen;
+};
 ```
 
 ### Long lists
@@ -82,7 +81,7 @@ const MessageList = ({ messages }: MessageListProps) => (
 [MDN - content-visibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility)  
 [React Native - FlatList](https://reactnative.dev/docs/flatlist)
 
-**Automation:** code review and instructions for code agents (`AGENTS.md`)
+**Automation:** `AGENTS.md`
 
 Related: [Code Guide - Styles - Do not use inline styles](https://github.com/UserBug/codeGuide/tree/v3/docs/styles/doNotUseInlineStyles.md)
 
